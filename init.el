@@ -46,8 +46,7 @@
        (org                ; organize your plain life in plain text
         +roam
         +pomodoro
-        +dragndrop
-        +gtd)
+        +dragndrop)
        plantuml            ; diagrams for confusing people more
 
        :config
