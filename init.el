@@ -9,8 +9,6 @@
        :completion
        (corfu +orderless)  ; complétion dans le buffer (remplace company +fuzzy)
        vertico             ; complétion du minibuffer (remplace helm)
-       ;;(company +fuzzy)  ; ancien
-       ;;helm              ; ancien
 
        :ui
        deft                ; notational velocity for Emacs
