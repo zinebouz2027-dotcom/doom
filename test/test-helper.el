@@ -10,6 +10,11 @@
                         (file-name-directory (or load-file-name buffer-file-name)))))
 (add-to-list 'load-path (expand-file-name "test/stubs" test-root))
 
+;; Fige le répertoire courant AVANT de changer HOME : un « ~/… » abrégé
+;; pointerait sinon vers le HOME temporaire.
+(setq default-directory (file-truename default-directory)
+      command-line-default-directory default-directory)
+
 ;; Bac à sable : HOME, TEMP et cache temporaires ; profil Linux / PERSO.
 (defconst test-home (make-temp-file "doom-test-home-" t))
 (setenv "HOME" test-home)
