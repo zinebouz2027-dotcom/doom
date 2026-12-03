@@ -75,7 +75,7 @@
               "* Output\n** ancien\n")
       (fab/trie-inbox-mail)
       (let ((s (buffer-string)))
-        (should (string-prefix-p "** DELEGATED Réunion :@Bob:\n*** Body\nVoir le doc.\n" s))
+        (should (string-prefix-p "** TESTDELEGATED Réunion :@Bob:\n*** Body\nVoir le doc.\n" s))
         (should (string-match-p "^\\* Output\n\\*\\* OK — " s))
         (should-not (string-match-p "ancien" s))))))
 
