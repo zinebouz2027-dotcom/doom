@@ -19,7 +19,7 @@
 (ert-deftest my-navigation/id-introuvable ()
   (cl-letf (((symbol-function 'org-id-find) (lambda (&rest _) nil)))
     (should (equal (mon/org-goto-fin-noeud-par-id "xyz")
-                   "Nœud avec l'ID xyz introuvable"))))
+                   (format-message "Nœud avec l'ID %s introuvable" "xyz")))))
 
 (ert-deftest my-navigation/fin-du-noeud-par-id ()
   (with-org-buffer "* A\n** A1\ntexte\n* B\n"
