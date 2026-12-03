@@ -36,7 +36,7 @@
 ;;;; Michael's Preferences                  *** -------------------------------
 (setq kill-whole-line t)                   ;;; Killing line also deletes \n
 (setq next-line-add-newlines nil)          ;;; Down arrow won't add \n at end
-(setq require-final-newline t)             ;;; Put \n at end of last line
+(setq-default require-final-newline t)           ;;; Put \n at end of last line
 (setq make-backup-files t)                 ;;; Make backup files (t = oui !)
 (setq line-number-mode t)                  ;;; Put line number in display
 (setq default-major-mode 'text-mode)       ;;; New buffers are text mode

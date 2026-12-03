@@ -83,10 +83,7 @@
   (should kill-whole-line))
 
 (ert-deftest my-editing/final-newline-global ()
-  "BUG connu : `require-final-newline' devient buffer-local quand on le setq ;
-le (setq require-final-newline t) de my-editing.el ne touche donc que le
-buffer où la config est chargée. Correction : setq-default."
-  :expected-result :failed
+  "`require-final-newline' devient buffer-local au setq : il faut setq-default."
   (should (eq t (default-value 'require-final-newline))))
 
 (ert-deftest my-editing/apostrophe-est-ponctuation ()

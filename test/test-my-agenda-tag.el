@@ -23,8 +23,7 @@
     (should (equal (cadr (nth 9 b)) "Bob-@Bob+DEADLINE<=\"<+15d>\""))))
 
 (ert-deftest my-agenda-tag/bloc-non-planifie-avec-arobase ()
-  "BUG connu : le 6e bloc filtre « @Bobs » au lieu de « @Bob » (format \"%ss\")."
-  :expected-result :failed
+  "Le 6e bloc filtre bien le tag avec @ (régression : ancien format \"%ss\")."
   (should (equal (cadr (nth 5 (test-agenda-tag-blocs "@Bob"))) "@Bob")))
 
 (ert-deftest my-agenda-tag/sous-journal ()
