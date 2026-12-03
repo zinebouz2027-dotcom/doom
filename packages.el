@@ -53,4 +53,3 @@
 
 (package! org-drill)
 
-(package! org-gtd)
