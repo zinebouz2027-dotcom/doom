@@ -51,7 +51,7 @@
 
              (list
               'tags-todo
-              (format "%ss" name)
+              (format "%s" name)
               '((org-agenda-skip-function
                  '(org-agenda-skip-entry-if
                    'deadline
