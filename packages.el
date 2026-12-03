@@ -51,9 +51,6 @@
 (unpin! org-roam)
 (package! org-roam-ui)
 
-(unpin! org-ai)
-(package! org-ai)
-
 (package! org-drill)
 
 (package! org-gtd)
