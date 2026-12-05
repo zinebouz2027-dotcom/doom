@@ -1,0 +1,52 @@
+#+TITLE: Contexte borné 1 — Intégrité du référentiel GTD (cœur)
+#+STARTUP: content
+
+* Contexte borné 1 — Intégrité du référentiel GTD (cœur)
+Module : =gtd-audit.el= · Point d'entrée : ~gtd-audit-buffer~, ~gtd-audit-mode~.
+
+** Agrégat : Référentiel GTD (un fichier Org)
+- Racine :: le buffer Org analysé (~org-element-parse-buffer~).
+- Entités :: Heading (identité = position, matérialisée par un marqueur).
+- Objets-valeur ::
+  - =SemaineAudit= (lundi, lundi+7) — ~gtd-audit--week~ ;
+  - =Planification= = {SCHEDULED, DEADLINE} (valeurs brutes) ;
+  - =Violation= = (marqueur, règle, message) — ~gtd-audit--issue~ ;
+  - =Tag=, =TagActeur= (tag commençant par =@= de type =personne=).
+
+** Règles métier (invariants vérifiés)
+Exclusion préalable : tout descendant d'un =TOREVIEW= est ignoré (INV-AUD-0).
+
+| Règle (identifiant code)                   | S'applique à                    | Énoncé                                                                 |
+|--------------------------------------------+---------------------------------+------------------------------------------------------------------------|
+| =RULE-TAG-TagDeclareDansListe=             | tout heading (tags locaux)      | Tout tag doit figurer dans =allTag.csv= ; un acteur =@X= accepte aussi =X= |
+| =RULE-AREA-ObjectifUniqueEnPremier=        | AREA                            | Exactement un OBJECTIF enfant, en *premier* enfant direct              |
+| =RULE-PROJECT-ObjectifUniqueEnPremier=     | PROJET                          | idem                                                                   |
+| =RULE-OBJECTIF-CorpsNonVide=               | OBJECTIF                        | Corps non vide (hors tiroirs, planning, =#+=)                          |
+| =RULE-OBJECTIF-SansPlanification=          | OBJECTIF                        | Ni SCHEDULED ni DEADLINE                                               |
+| =RULE-OBJECTIF-SansChildren=               | OBJECTIF                        | Aucun enfant                                                           |
+| =RULE-PROJECT-SansAreaEnfant=              | PROJET                          | Aucune AREA descendante                                                |
+| =RULE-HABIT-ProjetPasUniquementHabit=      | PROJET                          | Au moins une HeadingAction descendante (HABIT ne compte pas)           |
+| =RULE-NEXT-PlanificationFuturObligatoire=  | NEXT                            | Toute date présente doit être ≥ lundi prochain                         |
+| =RULE-TODO-Planification=                  | TODO                            | Au moins une date, toutes ≥ lundi prochain                             |
+| =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | délégation           | Exactement un TagActeur, *héritage inclus*                             |
+| =RULE-{WAITING,DELEGATED,TODELEGATE}-PlanificationObligatoire= | délégation  | SCHEDULED ou DEADLINE requis                                           |
+| =RULE-SOMEDAY-SansPlanification=           | SOMEDAY                         | Aucune date                                                            |
+| =RULE-HABIT-ScheduledAvecRepetition=       | HABIT                           | SCHEDULED avec répéteur =+N=, =++N= ou =.+N= (h/d/w/m/y)               |
+| =RULE-TOREVIEW-Format=                     | TOREVIEW                        | Titre de la forme =[AAAA-MM-JJ …]texte=                                |
+| =RULE-TOREVIEW-DateReview=                 | TOREVIEW                        | La date du titre est dans la semaine courante                          |
+
+Règle de dégradation : si =allTag.csv= est illisible, les règles dépendant des tags (TAG, TagActeurUnique) sont *suspendues* et une ligne =CONFIG|CSV|…= est émise (INV-AUD-CSV).
+
+** Services de domaine
+- ~gtd-audit--check~ :: évalue un heading → liste de Violations (fonction pure à semaine et tags connus donnés).
+- ~gtd-audit--known-tags~, ~gtd-audit--actor-p~ :: interrogent le Référentiel Tags.
+- ~gtd-audit--body-p~ :: définit ce qu'est un « corps non vide ».
+
+** Événements
+- Entrant :: =FichierOrgSauvegardé= (~after-save-hook~, si ~gtd-audit-mode~ est actif).
+- Sortant :: =RapportAuditProduit= → buffer =*GTD-Error*= (lignes =lien|règle|message=).
+
+** Couche application / présentation
+- ~gtd-audit-error-mode~ : =n= / =p= (naviguer), =f= (suivi), =RET= (aller à la source) ; aperçu automatique façon agenda via ~post-command-hook~.
+- ~my-display-all-tag~ : consultation du référentiel chargé.
+

@@ -1,0 +1,23 @@
+#+TITLE: Contexte borné 4 — Ingestion InboxMail (soutien, ACL)
+#+STARTUP: content
+
+* Contexte borné 4 — Ingestion InboxMail (soutien, ACL)
+Module : =inbox-mail.el= · Commande : ~fab/trie-inbox-mail~.
+
+** Modèle
+- Entrée :: buffer InboxMail dont les mails sont des titres =** TODO titre adr1@x adr2@y= avec des sous-titres « Body ».
+- Objets-valeur :: =AdresseMail= (regex ~fab-inbox--mail-re~), =Changement= (texte du journal des modifications).
+- Table de traduction :: mail (en minuscules) → tag, lue dans =allTag.csv=.
+
+** Règles
+- INV-INB-1 :: les adresses en fin de titre sont extraites ; chaque adresse connue avec un tag non vide ajoute ce tag (sans =:= parasites, dédoublonné).
+- INV-INB-2 :: au moins un tag → =DELEGATED= ; aucun → =NEXT=.
+- INV-INB-3 :: une adresse inconnue est *conservée* dans le titre et signalée (« ATTENTION »).
+- INV-INB-4 :: une adresse connue avec un tag vide est retirée sans tag.
+- INV-INB-5 :: nettoyage des lignes de corps : en-têtes =#+=, lignes exactes (bannière EXTERNAL), motifs ~fab-inbox-delete-patterns~ (signature, « De/Envoyé/Objet », formules de politesse) ; lignes vides supprimées seulement dans un « Body ».
+- INV-INB-6 :: un « Body » vide est supprimé, ainsi que le sous-titre du dessus s'il est de niveau ≥ 3.
+- INV-INB-7 :: le traitement s'arrête à la section =* Output=, qui est réécrite à chaque exécution (statut OK/ÉCHEC, horodatage, liste des changements).
+- INV-INB-8 :: une erreur ne laisse jamais sans compte rendu : =ÉCHEC= + message dans =* Output=.
+
+*Lien avec l'Audit* : les =DELEGATED= produits n'ont pas de date, ils violeront donc =RULE-DELEGATED-PlanificationObligatoire= jusqu'à leur planification. C'est cohérent avec GTD (« à clarifier »), mais à savoir.
+

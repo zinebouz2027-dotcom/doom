@@ -1,0 +1,10 @@
+#+TITLE: Pistes de refactorisation guidées par le DDD
+#+STARTUP: content
+
+* Pistes de refactorisation guidées par le DDD
+1. *Module « Modèle GTD »* (=gtd-model.el=) : états, groupes (actions, délégation, conteneurs), priorités. C'est le Shared Kernel explicite, réutilisé par l'audit, l'agenda, l'inbox et la capture.
+2. *Module « Référentiel tags »* : un seul lecteur de =allTag.csv=, avec cache et invalidation sur la date de modification.
+3. *Règles d'audit déclaratives* : table =(état . (règle prédicat message))= plutôt qu'un grand ~cond~, ce qui facilite l'ajout et le test d'une règle isolée.
+4. *Profil comme seule source des chemins* : supprimer les chemins codés en dur (navigation, drill).
+5. *Événement de domaine nommé* : un hook =gtd-after-save-hook= déclenché seulement pour les fichiers d'~org-agenda-files~, auquel s'abonnent l'audit et le commit.
+6. *Tests* : les ERT existants couvrent déjà les modules ; ajouter un test par =RULE-…= manquante et un test de cohérence entre les listes d'états.

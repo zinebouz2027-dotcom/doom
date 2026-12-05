@@ -1,0 +1,18 @@
+#+TITLE: Constats et dette de modèle (relevés pendant l'analyse)
+#+STARTUP: content
+
+* Constats et dette de modèle (relevés pendant l'analyse)
+** Incohérences de langage
+- [ ] Deux listes d'« actions » divergentes : ~gtd-audit--actions~ (avec =SOMEDAY=, sans =HABIT=) et ~my/agenda--etats-actions~ (avec =HABIT=, sans =SOMEDAY=). Il faut décider du terme métier puis centraliser.
+- [ ] La sémantique NEXT/TODO de l'audit (date ≥ *lundi prochain*) est à confirmer : une NEXT planifiée aujourd'hui est signalée « Date non future ».
+- [ ] ~org-todo-keywords~ n'est défini nulle part dans le code : le vocabulaire GTD dépend des en-têtes des fichiers.
+** Défauts techniques
+- [ ] =my-navigation.el= : ~dogear-remember~ (sans « s ») dans deux hooks, et ~dogear-idle-timer~ etc. sont des symboles inexistants (le paquet est =dogears=). Les hooks lèveront une erreur au suivi d'un lien.
+- [ ] Chemins Windows codés en dur dans ~switch-to-inboxmail~ et ~switch-to-mesprojet~ : ils contournent le Profil d'environnement.
+- [ ] ~org-drill-directory~ est codé =GTD/RoamNotes= au lieu d'utiliser ~org-directory~ (faux pour les profils Perso et Travail Linux).
+- [ ] ~generate-org-agenda-command~ empile une nouvelle entrée =TMP= dans ~org-agenda-custom-commands~ à chaque appel.
+- [ ] ~org-archive-location~ est horodaté *au démarrage* : un fichier d'archive par session Emacs.
+- [ ] ~setq-default message-log-max nil~ désactive =*Messages*= (ce qui rend l'autocommit dépendant de son propre fichier de traces).
+- [ ] Commentaire de =config.el= : « M-p M-a » alors que les touches réelles sont =M-a= / =M-A= ; =M-p= sert à ~fpe-paste-personnes~.
+- [ ] =inbox-mail.el= fait ~(provide 'fab-inbox-mail)~ alors que le fichier s'appelle =inbox-mail.el=.
+

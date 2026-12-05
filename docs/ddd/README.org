@@ -1,0 +1,32 @@
+#+TITLE: Spécification DDD — configuration Doom Emacs
+#+STARTUP: content
+
+Point d'entrée de la documentation DDD du dépôt.
+
+* Conception stratégique
+- [[file:strategique/01-objet-et-perimetre.org][Objet et périmètre]]
+- [[file:strategique/02-vision-du-domaine.org][Vision du domaine]]
+- [[file:strategique/03-langage-omnipresent.org][Langage omniprésent (Ubiquitous Language)]]
+- [[file:strategique/04-sous-domaines.org][Sous-domaines]]
+- [[file:strategique/05-carte-des-contextes.org][Carte des contextes (Context Map)]]
+
+* Contextes bornés — cœur
+- [[file:contextes/coeur/audit-gtd.org][Contexte borné 1 — Intégrité du référentiel GTD (cœur)]]
+- [[file:contextes/coeur/pilotage-agenda.org][Contexte borné 2 — Pilotage de l'attention (cœur)]]
+
+* Contextes bornés — soutien
+- [[file:contextes/soutien/capture-journal.org][Contexte borné 3 — Capture et Journal (soutien)]]
+- [[file:contextes/soutien/ingestion-inboxmail.org][Contexte borné 4 — Ingestion InboxMail (soutien, ACL)]]
+- [[file:contextes/soutien/referentiel-tags.org][Contexte borné 5 — Référentiel des tags (soutien)]]
+- [[file:contextes/soutien/profil-environnement.org][Contexte borné 6 — Profil d'environnement (soutien)]]
+
+* Contextes bornés — génériques
+- [[file:contextes/generique/versionnement-git.org][Contexte borné 7 — Versionnement automatique (générique)]]
+- [[file:contextes/generique/connaissance.org][Contexte borné 8 — Connaissance (générique)]]
+- [[file:contextes/generique/poste-de-travail.org][Contexte générique — Poste de travail]]
+
+* Transverse
+- [[file:transverse/invariants-architecture.org][Invariants d'architecture]]
+- [[file:transverse/dette-de-modele.org][Constats et dette de modèle (relevés pendant l'analyse)]]
+- [[file:transverse/refactorisation.org][Pistes de refactorisation guidées par le DDD]]
+

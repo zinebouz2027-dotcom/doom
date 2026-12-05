@@ -1,0 +1,9 @@
+#+TITLE: Contexte borné 5 — Référentiel des tags (soutien)
+#+STARTUP: content
+
+* Contexte borné 5 — Référentiel des tags (soutien)
+- Source unique :: =org-directory/allTag.csv=, séparateur =;=, sans en-tête (une ligne =Tag= est tolérée).
+- Schéma :: =Tag ; Mail ; Type ; extras…= ; =Type = personne= qualifie un acteur.
+- Consommateurs :: Audit (liste de lignes ~my-variable-all-tag~, chargée une fois ; ~gtd-audit-load-tags~ pour recharger) ; Ingestion (table de hachage relue à chaque tri).
+- Recommandation :: en faire un module unique (=gtd-tags.el=) offrant ~tag-known-p~, ~tag-actor-p~, ~mail->tag~, afin de supprimer la double lecture.
+

@@ -1,0 +1,35 @@
+#+TITLE: Carte des contextes (Context Map)
+#+STARTUP: content
+
+* Carte des contextes (Context Map)
+#+begin_src text
+                        ┌──────────────────────────┐
+                        │  Profil d'environnement  │  (Open Host : variables
+                        │  my-env / my-org-late    │   org-directory, *-file)
+                        └────────────┬─────────────┘
+          ┌──────────────┬───────────┼──────────────┬───────────────┐
+          ▼              ▼           ▼              ▼               ▼
+   ┌────────────┐ ┌────────────┐ ┌─────────┐ ┌────────────┐ ┌──────────────┐
+   │  Capture   │ │  Pilotage  │ │  Audit  │ │ Ingestion  │ │ Connaissance │
+   │  & Journal │ │  (agenda)  │ │   GTD   │ │  InboxMail │ │  (roam/drill)│
+   └─────┬──────┘ └─────┬──────┘ └────┬────┘ └─────┬──────┘ └──────────────┘
+         │              │             │            │
+         │   Shared Kernel : « Modèle GTD » (mots-clés, tags, priorités)
+         └──────────────┴──────┬──────┴────────────┘
+                               │ Conformist (lecture CSV)
+                     ┌─────────▼──────────┐
+                     │ Référentiel Tags   │  allTag.csv
+                     └────────────────────┘
+   Événement « Fichier sauvegardé » ──► Audit GTD (after-save-hook)
+                                   └──► Versionnement git (after-save-hook)
+   Outlook (externe) ──[ACL]──► Ingestion InboxMail
+   Doom Emacs (upstream) ──[Conformist + override phase 2]──► tous les contextes
+#+end_src
+
+** Relations
+- Shared Kernel « Modèle GTD » :: mots-clés et priorités partagés implicitement par Capture, Pilotage, Audit, Ingestion. *Risque* : aucune définition centrale (~org-todo-keywords~ n'est pas défini dans le code ; les états viennent sans doute des =#+TODO:= des fichiers). Les listes d'états sont dupliquées dans ~gtd-audit--actions~ et ~my/agenda--etats-actions~, et elles *diffèrent* (=SOMEDAY= vs =HABIT=).
+- Conformist vers Doom :: l'ordre de chargement en deux phases, séparées par ~(require 'org-drill)~, existe pour écraser les valeurs de Doom (~org-capture-templates~, ~org-default-notes-file~, ~org-roam-node-display-template~). C'est un invariant d'architecture (INV-ARCH-1).
+- Anti-Corruption Layer :: =inbox-mail.el= traduit le format Outlook (signatures, en-têtes « De/Envoyé/Objet », bannières) vers des =NEXT= / =DELEGATED= tagués.
+- Conformist vers allTag.csv :: deux lecteurs indépendants du même fichier, avec des modèles différents (liste de lignes pour l'audit ; table mail → tag pour l'ingestion).
+- Événement partagé :: « Fichier sauvegardé » déclenche deux abonnés sans couplage entre eux.
+

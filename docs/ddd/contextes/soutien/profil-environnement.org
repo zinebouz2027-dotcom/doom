@@ -1,0 +1,29 @@
+#+TITLE: Contexte borné 6 — Profil d'environnement (soutien)
+#+STARTUP: content
+
+* Contexte borné 6 — Profil d'environnement (soutien)
+Modules : =my-env.el=, =my-org-late.el=, =my-log.el=.
+
+** Objet-valeur : Profil
+Clé (Windows ?, Perso ?) → (racine, sous-dossier GTD, sous-dossiers séparés ?, base roam, fichier orgids).
+
+| Windows (=MSYSTEM=MINGW64=) | =MY_ENV=PERSO= | Racine                          | GTD        | Séparé |
+|-----------------------------+----------------+---------------------------------+------------+--------|
+| oui                         | oui            | =d:/Repos/=                     | =Perso/=   | non    |
+| oui                         | non            | =~/OneDrive - Diagnostica Stago/= | =GTD/=   | oui    |
+| non                         | oui            | =~/Repos/=                      | =Perso/=   | non    |
+| non                         | non            | =~/Repos/=                      | =Travail/= | non    |
+
+** Variables publiées (Open Host Service)
+=user-directory= → =gtd-directory= → =org-directory= (=RoamNotes/=) → =org-tmp/perso/data-directory=, puis en phase 2 :
+- ~org-default-notes-file~ = =Tmp/InboxMail.txt= ;
+- ~org-default-travail-file~ = =Tmp/AClasser.txt= ;
+- ~org-default-point-file~ = =Tmp/journal.txt= ;
+- ~org-agenda-files~ = tous les =*.txt= de =org-directory= (récursif) ;
+- ~org-archive-location~ = =Archive/<fichier>_archive::<horodatage du démarrage>.txt=.
+
+** Modes
+- =MY_ENV= ∈ {=WHITE=, =RO=} :: thème clair.
+- =MY_ENV= = =RO= :: tout fichier ouvert passe en lecture seule.
+- Journal de démarrage :: ~mylog~ → =$TEMP/init.log=.
+

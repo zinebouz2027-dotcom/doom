@@ -1,0 +1,16 @@
+#+TITLE: Sous-domaines
+#+STARTUP: content
+
+* Sous-domaines
+| Sous-domaine                  | Type       | Modules                                   | Justification                                              |
+|-------------------------------+------------+-------------------------------------------+------------------------------------------------------------|
+| Intégrité du référentiel GTD  | *Cœur*     | =gtd-audit.el=                            | règles métier propres, invisibles dans Org standard        |
+| Pilotage de l'attention       | *Cœur*     | =my-agenda.el=, =my-agenda-tag.el=        | Eisenhower, bilans de projets, revue par acteur            |
+| Capture et journal            | Soutien    | =my-capture.el=                           | modèles métier, mais mécanisme Org standard                |
+| Ingestion des mails           | Soutien    | =inbox-mail.el=                           | traduction Outlook → GTD (couche anti-corruption)          |
+| Référentiel acteurs/tags      | Soutien    | =allTag.csv= (lu par audit et inbox)      | donnée partagée                                            |
+| Profil d'environnement        | Soutien    | =my-env.el=, =my-org-late.el=, =my-log.el= | multi-poste (Windows/Linux, perso/travail)                 |
+| Versionnement automatique     | Générique  | =my-autocommit.el=                        | git, aucun savoir GTD                                      |
+| Base de connaissance          | Générique  | =my-roam.el=, org-drill                   | Org-roam / répétition espacée                              |
+| Poste de travail              | Générique  | =my-ui.el=, =my-editing.el=, =my-navigation.el= | ergonomie                                          |
+

@@ -1,0 +1,8 @@
+#+TITLE: Objet et périmètre
+#+STARTUP: content
+
+* Objet et périmètre
+- Source analysée :: =config.el=, =packages.el=, les 14 modules de =lisp/=, et les 9 suites ERT de =test/= (≈ 81 tests) pour confirmer les comportements attendus.
+- Méthode :: Domain-Driven Design — vision du domaine, langage omniprésent, sous-domaines, contextes bornés, carte des contextes, puis modèle tactique (agrégats, entités, objets-valeur, règles, services, événements) par contexte.
+- Lecture :: les identifiants Lisp sont entre ~tildes~ ; les règles portent l'identifiant exact du code (=RULE-…=) quand il existe, sinon un identifiant =INV-…= attribué ici.
+
