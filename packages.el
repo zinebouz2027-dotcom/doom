@@ -53,3 +53,6 @@
 
 (package! org-drill)
 
+
+;; Couche MCP (lisp/mcp/) : expose les services du Domain GTD aux clients MCP.
+(package! mcp-server-lib)

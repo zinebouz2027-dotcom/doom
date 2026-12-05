@@ -90,9 +90,9 @@ Avec EXCLURE : les saute, ainsi que les entrées planifiées ou avec échéance.
             (and dedans suivant))
       (unless dedans suivant))))
 
-(defconst my/agenda--etats-actions
-  '("NEXT" "DELEGATED" "TODELEGATE" "WAITING" "HABIT")
-  "États TODO considérés comme des actions de projet.")
+(require 'gtd-modele)
+(defconst my/agenda--etats-actions gtd-modele-heading-suivi
+  "États TODO considérés comme des actions de projet (HeadingSuivi, noyau partagé).")
 
 (defvar my/agenda-actions-sans-date t
   "Si non nil, les actions de projet sans SCHEDULED ni DEADLINE sont affichées.

@@ -27,6 +27,9 @@ Point d'entrée de la documentation DDD du dépôt.
 - [[file:contextes/generique/connaissance.org][Contexte borné 8 — Connaissance (générique)]]
 - [[file:contextes/generique/poste-de-travail.org][Contexte générique — Poste de travail]]
 
+* Couche application
+- [[file:contextes/couche-mcp.org][Couche MCP — Open Host Service du Domain GTD]]
+
 * Transverse
 - [[file:transverse/invariants-architecture.org][Invariants d'architecture]]
 - [[file:transverse/dette-de-modele.org][Constats et dette de modèle (relevés pendant l'analyse)]]

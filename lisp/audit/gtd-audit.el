@@ -11,7 +11,8 @@
 (defvar gtd-audit--source-buffer nil)
 (defvar-local gtd-audit--follow-enabled t)
 (defvar-local gtd-audit--last-target nil)
-(defconst gtd-audit--actions '("WAITING" "DELEGATED" "TODELEGATE" "NEXT" "SOMEDAY"))
+(require 'gtd-modele)
+(defconst gtd-audit--actions gtd-modele-heading-action "HeadingAction (noyau partagé).")
 
 (defun gtd-audit-load-tags ()
   "Read allTag.csv once; supports the real headerless CSV."

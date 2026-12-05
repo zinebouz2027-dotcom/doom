@@ -8,7 +8,7 @@ dans ce contexte. Le jugement sur le *sens* relève du contexte [[file:revue-cri
 
 - Spécification normative :: [[file:../../references/ReglesAuditGTD-BasicRule.md][ReglesAuditGTD-BasicRule.md]]
 - Exigences d'implémentation :: [[file:../../references/ReglesAuditGTD-Code.md][ReglesAuditGTD-Code.md]]
-- Implémentation :: =lisp/gtd-audit.el= · tests : =test/test-gtd-audit.el= (15 tests ERT)
+- Implémentation :: =lisp/audit/gtd-audit.el= · tests : =test/audit/test-gtd-audit.el= (15 tests ERT) · MCP : =lisp/mcp/gtd-audit-mcp.el=
 - Vocabulaire :: [[file:../../strategique/03-langage-omnipresent.org][langage omniprésent]]
 
 * Modèle

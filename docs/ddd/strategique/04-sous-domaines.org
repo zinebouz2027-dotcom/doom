@@ -67,3 +67,5 @@ Lecture :
 | Base de connaissance          | Générique  | =my-roam.el=, org-drill                   | Org-roam / répétition espacée                              |
 | Poste de travail              | Générique  | =my-ui.el=, =my-editing.el=, =my-navigation.el= | ergonomie                                          |
 
+Dans le dépôt, chaque sous-domaine a son dossier : =lisp/<sous-domaine>/= et =test/<sous-domaine>/= (=audit=, =pilotage=, =capture=, =ingestion=, =environnement=, =noyau=, =versionnement=, =connaissance=, =poste-de-travail=), plus =lisp/mcp/= pour la couche MCP.
+

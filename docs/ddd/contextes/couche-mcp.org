@@ -1,0 +1,35 @@
+#+TITLE: Couche MCP — Open Host Service du Domain GTD
+#+STARTUP: content
+
+* Rôle
+Publier les services de domaine des contextes bornés vers des clients IA, par le Model Context Protocol.
+Ce n'est pas un sous-domaine : c'est une *couche application*, avec la relation DDD *Open Host Service*
+(un protocole ouvert, exprimé dans le langage omniprésent).
+
+- Code :: =lisp/mcp/= · Tests :: =test/mcp/=, =test/integration/=
+- Mode d'emploi :: [[file:../../mcp.org][docs/mcp.org]]
+
+* Correspondance serveurs / contextes bornés
+| Serveur        | Contexte(s) publié(s)                         | Lecture / écriture |
+|----------------+-----------------------------------------------+--------------------|
+| =gtd-audit=    | [[file:coeur/audit-gtd.org][AuditFormel]]       | lecture            |
+| =gtd-pilotage= | [[file:coeur/pilotage-agenda.org][Pilotage]] + [[file:soutien/referentiel-tags.org][Référentiel des tags]] | lecture |
+| =gtd-revue=    | [[file:coeur/revue-critique-ia.org][Revue critique (AuditIA)]] | lecture   |
+| =gtd-saisie=   | [[file:soutien/capture-journal.org][Capture]] + [[file:soutien/ingestion-inboxmail.org][Ingestion InboxMail]] | *écriture* |
+
+Critère de découpage : un serveur par contexte qui a un service à publier ; les génériques et le
+Profil d'environnement n'en publient aucun ; les contextes qui écrivent sont isolés dans un seul serveur,
+pour qu'un interrupteur unique couvre toute écriture.
+
+* Invariants
+- INV-MCP-1 :: aucune règle métier dans la couche : elle appelle le code des contextes.
+- INV-MCP-2 :: périmètre limité à =org-directory= (=mcp-gtd-commun-fichier=).
+- INV-MCP-3 :: =ExclusionToReview= : aucun titre ni contenu sous un =HeadingToReview= n'est renvoyé.
+- INV-MCP-4 :: pas d'outil d'évaluation de code ; les outils de lecture sont annotés =read-only=.
+- INV-MCP-5 :: toute écriture est suivie d'une sauvegarde (AuditFormel et commit git).
+- INV-MCP-6 :: les noms d'outils, de paramètres et de réponses suivent le langage omniprésent (=tag_acteur=, =BilanProjet=, =TagContributeur=…).
+
+* Rôle particulier de l'AuditIA
+Dans ce contexte, l'auditeur *est le client*. =gtd-revue= ne contient aucune intelligence : il fournit
+le référentiel (=gtd://regles/ia=), les conventions à respecter (=gtd://regles/basic=) et la mémoire
+(=weekly_derniere=). Les faits viennent de =gtd-audit= et =gtd-pilotage=, ce qui met en œuvre =INV-IA-4= (preuve).
