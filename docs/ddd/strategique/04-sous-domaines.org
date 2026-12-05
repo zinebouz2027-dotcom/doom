@@ -1,6 +1,58 @@
 #+TITLE: Sous-domaines
 #+STARTUP: content
 
+* Organisation des sous-domaines
+#+begin_src text
+╔═══════════════════════════════════════════════════════════════════════════════════╗
+║                 DOMAIN : Pilotage GTD personnel dans Org mode                     ║
+╠═══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                   ║
+║   ┌──────────────────────────── CŒUR (Core) ─────────────────────────────────┐    ║
+║   │                                                                          │    ║
+║   │  ┌──────────────────┐   Partenariat   ┌───────────────────────────────┐  │    ║
+║   │  │ 1. AuditFormel   │◄──(forme/sens)─►│ 9. Revue critique (AuditIA)   │  │    ║
+║   │  │ RULE-… BasicRule │                 │ Observation, WeeklyReview     │  │    ║
+║   │  │ gtd-audit.el     │                 │ ReglesAuditGTD-IA.md          │  │    ║
+║   │  └────────┬─────────┘                 └───────────────┬───────────────┘  │    ║
+║   │           │        ┌───────────────────────────┐      │                  │    ║
+║   │           └───────►│ 2. Pilotage de l'attention│◄─────┘                  │    ║
+║   │                    │ Eisenhower, BilanProjet,  │                         │    ║
+║   │                    │ revue par TagActeur       │                         │    ║
+║   │                    └───────────────────────────┘                         │    ║
+║   │      ▲ Noyau partagé : TodoKeyword, HeadingAction, HeadingSuivi,         │    ║
+║   │      │                 priorités A-D                                     │    ║
+║   └──────┼───────────────────────────────────────────────────────────────────┘    ║
+║          │                                                                        ║
+║   ┌──────┴──────────────────────── SOUTIEN (Supporting) ─────────────────────┐    ║
+║   │  ┌───────────────┐ ┌──────────────────┐ ┌────────────────┐ ┌───────────┐ │    ║
+║   │  │ 3. Capture &  │ │ 4. Ingestion     │ │ 5. Référentiel │ │ 6. Profil │ │    ║
+║   │  │    Journal    │ │    InboxMail     │ │    des tags    │ │ d'environ-│ │    ║
+║   │  │ my-capture.el │ │ inbox-mail.el    │ │ FichierAllTag  │ │ nement    │ │    ║
+║   │  └───────────────┘ └────────┬─────────┘ └───────┬────────┘ └─────┬─────┘ │    ║
+║   │                             │  lit Mail→TagActeur│               │       │    ║
+║   │                             └───────────────────►┘ ◄── lu aussi  │       │    ║
+║   │                                                  par l'AuditFormel       │    ║
+║   └──────────────────────────────────────────────────────────────────┼───────┘    ║
+║          chemins, org-directory, Fichier… publiés pour tous  ◄────────┘           ║
+║                                                                                   ║
+║   ┌──────────────────────────── GÉNÉRIQUE (Generic) ─────────────────────────┐    ║
+║   │  ┌────────────────────┐  ┌──────────────────┐  ┌──────────────────────┐  │    ║
+║   │  │ 7. Versionnement   │  │ 8. Connaissance  │  │ Poste de travail     │  │    ║
+║   │  │ my-autocommit.el   │  │ Org-roam, drill  │  │ UI, édition, dogears │  │    ║
+║   │  └────────────────────┘  └──────────────────┘  └──────────────────────┘  │    ║
+║   └──────────────────────────────────────────────────────────────────────────┘    ║
+║                                                                                   ║
+╚═══════════════════════════════════════════════════════════════════════════════════╝
+ Extérieur : Outlook ──[couche anti-corruption]──► 4. Ingestion InboxMail
+             Doom Emacs ──[conformiste, écrasé en phase 2]──► tous les contextes
+ Événement « FichierSauvegardé » ──► 1. AuditFormel  +  7. Versionnement
+#+end_src
+
+Lecture :
+- *Cœur* : ce qui fait la singularité de la méthode ; à investir et à tester en priorité.
+- *Soutien* : nécessaire et propre au Domain, mais sans avantage distinctif.
+- *Générique* : remplaçable par un paquet existant sans changer la méthode GTD.
+
 * Sous-domaines
 | Sous-domaine                  | Type       | Modules                                   | Justification                                              |
 |-------------------------------+------------+-------------------------------------------+------------------------------------------------------------|
