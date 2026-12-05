@@ -16,3 +16,10 @@
 - [ ] Commentaire de =config.el= : « M-p M-a » alors que les touches réelles sont =M-a= / =M-A= ; =M-p= sert à ~fpe-paste-personnes~.
 - [ ] =inbox-mail.el= fait ~(provide 'fab-inbox-mail)~ alors que le fichier s'appelle =inbox-mail.el=.
 
+** Écarts entre les références et le code (2026-12-05)
+- [ ] =RULE-TODO-Planification= : la référence *interdit* les dates, le code les *exige*.
+- [ ] =RULE-PROJECT-Deadline= : non implémentée.
+- [ ] =RULE-HABIT-ScheduledAvecRepetition= : =DEADLINE= avec répéteur refusé à tort.
+- [ ] =RULE-HABIT-AreaUniquementHabitAutorise= : en conflit avec =RULE-AREA-TousTodoKeywordsAutorises= ; à trancher (voir [[file:../contextes/coeur/audit-gtd.org][audit formel]]).
+- [ ] ~gtd-audit-mode~ n'est jamais activé dans =config.el= : l'audit après sauvegarde ne tourne pas.
+- [ ] Les types de tags =place=, =temps= et =context= sont définis mais ne sont utilisés par aucune règle.

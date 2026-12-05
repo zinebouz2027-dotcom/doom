@@ -1,0 +1,82 @@
+#+TITLE: Contexte borné 9 — Revue critique (Audit IA)
+#+STARTUP: content
+
+* Rôle
+Un agent IA joue le rôle de *partenaire critique* pendant la revue hebdomadaire. Il juge le *fond* :
+le sens des textes, la cohérence de l'organisation, la pertinence des objectifs, des projets et des actions.
+Ses conclusions sont des *interprétations argumentées et contestables*, pas des verdicts.
+
+- Spécification :: [[file:../../references/ReglesAuditGTD-IA.md][ReglesAuditGTD-IA.md]]
+- Implémentation :: hors Emacs. L'agent reçoit les fichiers et produit un fichier Org.
+- Type de sous-domaine :: cœur. Il prolonge l'audit formel sur la question du sens.
+
+* Frontière avec l'audit formel (relation : Partenariat, sans chevauchement)
+| Audit formel ([[file:audit-gtd.org][contexte 1]])           | Revue critique (ce contexte)                                    |
+|-------------------------------------------+-----------------------------------------------------------------|
+| forme, structure, dates, tags             | sens, cohérence, pertinence                                     |
+| déterministe, à chaque sauvegarde         | interprétatif, une fois par semaine                             |
+| violation = erreur                        | observation = question à discuter                               |
+| règles =RULE-<MOT-CLÉ>-<Nom>=             | critères =RULE-<MOT-CLÉ>-NN= et axes d'analyse                   |
+Invariants de frontière :
+- INV-IA-1 :: l'agent ne signale *jamais* une violation des règles formelles et ne propose jamais de les modifier ; il peut écrire « relève de BasicRule ».
+- INV-IA-2 :: les contrôles de dates (retards, relances échues) relèvent de l'audit formel.
+- INV-IA-3 :: le fichier de revue produit n'est pas un fichier GTD ; aucun des deux audits ne l'analyse.
+
+* Modèle
+** Agrégat : Revue hebdomadaire (=WeeklyReview-AAAA-Www.org=)
+Fichier *autoporteur* : seul le dernier fichier est nécessaire pour la semaine suivante.
+| Élément                 | Nature       | Identité / format                                                            |
+|-------------------------+--------------+------------------------------------------------------------------------------|
+| Revue                   | Racine       | semaine ISO =AAAA-Www= ; =#+PRECEDENTE:= donne la revue précédente ou =AUCUNE= |
+| Observation             | Entité       | =OBS-AAAAWww-nn=, attribué à la création et stable tant qu'elle vit          |
+| Consigne permanente     | Entité       | =CP-nn= + semaine de création                                                |
+| Décision volontaire     | Entité       | lien vers l'observation d'origine + motif recopié mot pour mot               |
+| Instantané des projets  | Objet-valeur | projet → état déduit (actif / en veille / clos), chemin d'avancement, confiance |
+| Importance              | Objet-valeur | =P0= à =P3= : la gravité des conséquences, pas la certitude                  |
+| Confiance               | Objet-valeur | Élevée / Moyenne / Faible, avec sa raison                                    |
+
+** Cycle de vie d'une observation (mots-clés propres au fichier)
+#+begin_src text
+   (création) ──► A_DISCUTER ──► EN_COURS ──┬──► RESOLU     (affichée une seule semaine)
+                     │  ▲                   ├──► VOLONTAIRE (registre, plus jamais soulevée sans fait nouveau)
+                     │  └── rouverte si     └──► ECARTE     (interprétation erronée)
+                     │      RESOLU non vérifié
+                     └── sans réponse depuis 3 revues (P1 à P3) ──► « Questions en suspens »
+#+end_src
+Déclaration : =#+TODO: A_DISCUTER EN_COURS | RESOLU VOLONTAIRE ECARTE=. Seul l'utilisateur change le statut ;
+l'agent peut seulement *proposer* un statut (« à confirmer »).
+
+** Règles
+- INV-IA-4 Preuve :: chaque observation repose sur un élément réellement présent dans les fichiers. Elle sépare le *fait*, la *règle*, l'*interprétation* et la *recommandation*. Sans données suffisantes : écrire exactement « NON VERIFIABLE AVEC LES DONNEES FOURNIES ».
+- INV-IA-5 Volume :: au plus 7 nouvelles observations par semaine, plus les =P0= ; le reste va « En réserve ». Un ou deux *zooms* par semaine, en rotation.
+- INV-IA-6 Anti-répétition :: les réponses de l'utilisateur sont recopiées *telles quelles* ; une observation =ECARTE= ou =VOLONTAIRE= n'est jamais reposée sans fait nouveau ; une =P0= n'est jamais réduite à cause de son ancienneté.
+- INV-IA-7 P0 :: une observation =P0= exige une confiance Élevée.
+- INV-IA-8 Minimalisme :: l'agent ne propose aucun nouveau tag, état, fichier, propriété ou automatisation, sauf si cela retire plus de complexité que cela n'en ajoute.
+- INV-IA-9 Consignes :: =PERM := devient une consigne permanente =CP-nn= ; =SEMAINE := vaut pour une seule revue ; =ANNULE CP-nn= retire une consigne. En cas de conflit, la plus récente l'emporte et l'agent le signale.
+- INV-IA-10 Pas d'inférence personnelle :: l'agent ne déduit jamais le chronotype ni l'état cognitif ou personnel ; il pose la question.
+- À ignorer :: mots de passe, =LOGBOOK= et historique des états, contenu des =TOREVIEW= (ils peuvent être listés en =P3=).
+
+** Critères de questionnement (par mot-clé)
+| Mot-clé      | Critères                                                                                   |
+|--------------+--------------------------------------------------------------------------------------------|
+| =NEXT=       | 01 directement exécutable · 02 formulation concrète · 03 n'est pas un projet déguisé       |
+| =TODO=       | 01 représente un élément non clarifié · 02 ne cache pas la vraie prochaine action           |
+| =WAITING=    | 01 dépend d'un événement extérieur · 02 a une date de contrôle · la personne est-elle bien hors de mon autorité ? (sinon : =DELEGATED=) |
+| =DELEGATED=  | 02 réellement confiée · 03 relançable · 04 sans risque d'attente indéfinie                  |
+| =TODELEGATE= | 02 décrit l'acte de délégation restant à faire                                              |
+| =SOMEDAY=    | 01 ne cache pas un engagement actif                                                         |
+| =HABIT=      | 01 comportement récurrent, pas un résultat fini                                             |
+| Inbox        | 01 ne contient que des éléments à clarifier, pas d'anciens engagements                      |
+Analyses supplémentaires :
+- *cohérence verticale* : AREA → OBJECTIF → PROJET → action ;
+- *analyse transversale* : dispersion, cohérence, priorisation, charge, dépendances, redondance, obsolescence, facilité des revues ;
+- *dette organisationnelle*, avec la question obligatoire : « qu'est-ce qui cassera en premier dans dix ans ? ».
+
+* Entrées et sorties
+- Entrées :: =MesProjets.txt= en priorité, puis les autres fichiers GTD, BasicRule, et la revue précédente.
+- Sorties :: =WeeklyReview-AAAA-Www.org=, selon le gabarit strict de la spécification, plus un résumé de 10 lignes au maximum.
+- Boucle :: analyse → réponses de l'utilisateur → clôture (l'agent régénère le fichier avec les décisions) → archivage. *Une décision qui n'est écrite nulle part dans le fichier est perdue.*
+
+* Événements
+- Entrant :: =RevueHebdomadaireDémarrée= (après la vue =ew= et la check-list =w=).
+- Sortants :: =ObservationÉmise=, =StatutProposé=, =DécisionVolontaireEnregistrée=, =ConsignePermanenteAjoutée/Annulée=.

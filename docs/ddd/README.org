@@ -9,10 +9,12 @@ Point d'entrée de la documentation DDD du dépôt.
 - [[file:strategique/03-langage-omnipresent.org][Langage omniprésent (Ubiquitous Language)]]
 - [[file:strategique/04-sous-domaines.org][Sous-domaines]]
 - [[file:strategique/05-carte-des-contextes.org][Carte des contextes (Context Map)]]
+- [[file:strategique/06-processus-gtd.org][Processus GTD — du capturé au terminé]]
 
 * Contextes bornés — cœur
-- [[file:contextes/coeur/audit-gtd.org][Contexte borné 1 — Intégrité du référentiel GTD (cœur)]]
+- [[file:contextes/coeur/audit-gtd.org][Contexte borné 1 — Audit formel du référentiel GTD (cœur)]]
 - [[file:contextes/coeur/pilotage-agenda.org][Contexte borné 2 — Pilotage de l'attention (cœur)]]
+- [[file:contextes/coeur/revue-critique-ia.org][Contexte borné 9 — Revue critique (Audit IA)]]
 
 * Contextes bornés — soutien
 - [[file:contextes/soutien/capture-journal.org][Contexte borné 3 — Capture et Journal (soutien)]]
@@ -30,3 +32,9 @@ Point d'entrée de la documentation DDD du dépôt.
 - [[file:transverse/dette-de-modele.org][Constats et dette de modèle (relevés pendant l'analyse)]]
 - [[file:transverse/refactorisation.org][Pistes de refactorisation guidées par le DDD]]
 
+* Références (sources normatives, fournies par l'utilisateur)
+- [[file:references/ReglesAuditGTD-BasicRule.md][ReglesAuditGTD-BasicRule.md]] — règles formelles (audit Emacs)
+- [[file:references/ReglesAuditGTD-Code.md][ReglesAuditGTD-Code.md]] — exigences d'implémentation de l'audit
+- [[file:references/ReglesAuditGTD-IA.md][ReglesAuditGTD-IA.md]] — référentiel de l'Audit IA (revue hebdomadaire)
+
+En cas de divergence : *les références priment sur le code* ; le langage omniprésent prime sur les noms utilisés dans les références.
