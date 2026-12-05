@@ -31,7 +31,7 @@ Fichier *autoporteur* : seul le dernier fichier est nécessaire pour la semaine 
 | Observation             | Entité       | =OBS-AAAAWww-nn=, attribué à la création et stable tant qu'elle vit          |
 | Consigne permanente     | Entité       | =CP-nn= + semaine de création                                                |
 | Décision volontaire     | Entité       | lien vers l'observation d'origine + motif recopié mot pour mot               |
-| Instantané des projets  | Objet-valeur | projet → état déduit (actif / en veille / clos), chemin d'avancement, confiance |
+| Instantané des projets  | Objet-valeur | projet → =ProjetActif= / =ProjetInactif= / =ProjetFerme=, chemin d'avancement, confiance |
 | Importance              | Objet-valeur | =P0= à =P3= : la gravité des conséquences, pas la certitude                  |
 | Confiance               | Objet-valeur | Élevée / Moyenne / Faible, avec sa raison                                    |
 

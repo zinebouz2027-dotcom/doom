@@ -29,12 +29,12 @@ Règle : *tout ce qui est capturé est à clarifier*. Un =TODO= ne porte pas de 
 * 2. Clarifier (pendant les revues)
 Question GTD : « Est-ce actionnable ? »
 - Non :: supprimer ; ranger en référence (=Reference*.txt=, Org-roam) ; ou =SOMEDAY= (sans date).
-- Oui, en plusieurs actions :: =PROJET= avec un =OBJECTIF= en premier enfant et une =DEADLINE= ≥ semaine courante.
+- Oui, en plusieurs actions :: =PROJET= avec un =OBJECTIF= en premier enfant et une =DEADLINE= ≥ =SemaineCourante=.
 - Oui, en une action ::
   - moins de 2 minutes : la faire, puis =DONE= ;
   - je la fais moi-même : =NEXT= (date facultative ; si elle est datée, la date doit être après cette semaine) ;
-  - je la confie à quelqu'un sur qui j'ai autorité : =TODELEGATE= (avant la délégation) puis =DELEGATED= (après), avec un acteur =@Nom= et une date ;
-  - elle dépend de quelqu'un sur qui je n'ai pas autorité : =WAITING=, avec un acteur et une date ;
+  - je la confie à quelqu'un sur qui j'ai autorité : =TODELEGATE= (avant la délégation) puis =DELEGATED= (après), avec un =TagActeur= =@Nom= et une date ;
+  - elle dépend de quelqu'un sur qui je n'ai pas autorité : =WAITING=, avec un =TagActeur= et une date ;
   - c'est un comportement à répéter : =HABIT=, avec répéteur.
 - Note de réunion (=TOREVIEW=) :: transformer son contenu en éléments GTD, puis la marquer =REVU [date]= (~M-A~) ou la supprimer.
 
@@ -42,7 +42,7 @@ Question GTD : « Est-ce actionnable ? »
 | Niveau      | Mot-clé           | Où                         | Règles formelles clés                                  |
 |-------------+-------------------+----------------------------+--------------------------------------------------------|
 | Domaine     | =AREA=            | =MesProjets.txt=           | OBJECTIF unique en premier ; pas sous un PROJET        |
-| Projet      | =PROJET=          | =MesProjets.txt=           | OBJECTIF en premier ; DEADLINE ; ≥ 1 action unitaire   |
+| Projet      | =PROJET=          | =MesProjets.txt=           | OBJECTIF en premier ; DEADLINE ; ≥ 1 =HeadingAction=   |
 | Action      | =NEXT= …          | sous un projet, ou Inbox   | voir [[file:../contextes/coeur/audit-gtd.org][audit formel]] |
 | Personnes   | tags =@Nom= / =Nom= | =allTag.csv=, =Personnes.txt= | tag déclaré ; un seul acteur par délégation       |
 | Contextes   | =@P=, =@T=, =@Detente=, durées | tags            | tag déclaré                                            |
@@ -55,14 +55,14 @@ Question GTD : « Est-ce actionnable ? »
  (inbox)   │                 ▲                │
            ├──► TODELEGATE ──┴──► DELEGATED ──┤──► DONE
            ├──► WAITING ──────────────────────┘──► DONE / NEXT (quand l'attente prend fin)
-           ├──► PROJET ──► DONE (projet clos, retiré à la revue suivante)
+           ├──► PROJET ──► DONE (=ProjetFerme=, retiré à la revue suivante)
            └──► HABIT (ne se termine pas : le répéteur le replanifie)
 
  TOREVIEW ──► REVU [date]   (ou supprimé une fois clarifié)
 #+end_src
 Transitions *déduites* (le code ne définit pas =org-todo-keywords= ; les états viennent des =#+TODO:= des fichiers) :
-- Toute transition vers =DELEGATED=, =TODELEGATE= ou =WAITING= exige un acteur unique et une date.
-- Le passage vers =NEXT= ou =SOMEDAY= exige de retirer toute date de la semaine courante ou du passé (=NEXT=), ou toute date tout court (=SOMEDAY=).
+- Toute transition vers =DELEGATED=, =TODELEGATE= ou =WAITING= exige un =TagActeur= unique et une date.
+- Le passage vers =NEXT= ou =SOMEDAY= exige de retirer toute date de la =SemaineCourante= ou du passé (=NEXT=), ou toute date tout court (=SOMEDAY=).
 - *À valider* : la séquence de mots-clés recommandée pour l'en-tête des fichiers :
 #+begin_src org
 ,#+TODO: TODO NEXT TODELEGATE DELEGATED WAITING SOMEDAY HABIT PROJET AREA OBJECTIF TOREVIEW | DONE

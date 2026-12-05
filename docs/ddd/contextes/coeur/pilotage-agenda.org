@@ -19,7 +19,7 @@ Modules : =my-agenda.el=, =my-agenda-tag.el=.
 - INV-PIL-5 :: couleur des lignes PROJET : actif → ~success~, futur → ~shadow~, aucune → ~error~.
 - INV-PIL-6 :: le travail « hors détente » exclut =@Detente= ; la détente est triée par durée (=@10min=, =@20min=, =@30min=, sans durée) puis par priorité.
 - INV-PIL-7 :: les blocs vides sont supprimés de l'affichage (~org-agenda-delete-empty-blocks~).
-- Horizon :: ~my/agenda-date~ N = dimanche de la semaine courante + N semaines.
+- Horizon :: ~my/agenda-date~ N = dimanche de la =SemaineCourante= + N semaines.
 
 ** Catalogue des vues
 | Touche | Vue                       | Contenu                                                                                         |

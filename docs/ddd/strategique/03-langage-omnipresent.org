@@ -1,99 +1,131 @@
 #+TITLE: Langage omniprésent (Ubiquitous Language)
 #+STARTUP: content
 
-Vocabulaire unique du système. Les définitions reprennent celles de
-[[file:../references/ReglesAuditGTD-BasicRule.md][BasicRule]] et de
-[[file:../references/ReglesAuditGTD-IA.md][Audit IA]]. Elles sont alignées sur le
-vocabulaire d'Org mode (=org-element=) et sur la méthode GTD de David Allen.
-Quand un terme a été renommé ou précisé, l'ancien nom est indiqué dans la colonne « Ancien terme ».
+* Convention de nommage
+- Les concepts du Domain sont écrits en *PascalCase*. Leur nom est composé : le *préfixe* donne la nature Org ou technique, la *suite* donne le sens métier.
+  - =TagActeur= = un *Tag* au sens Org mode, qui désigne un *Acteur* au sens du Domain.
+  - =HeadingAction= = un *Heading* Org, qui est une *Action* GTD.
+  - =DateFutur= = une *Date* Org, classée *Futur* par rapport à la =SemaineCourante=.
+- Préfixes réservés : =Heading…=, =Tag…=, =Date…=, =TodoKeyword…=, =Fichier…=, =Rule…= / =RULE-…=, =Projet…= (état déduit).
+- Les mots-clés d'état Org restent en MAJUSCULES, comme dans les fichiers (=NEXT=, =PROJET=…).
+- Un concept PascalCase s'utilise *tel quel* dans le code, les règles et la documentation, sans traduction.
+
+Sources : [[file:../references/ReglesAuditGTD-BasicRule.md][BasicRule]], [[file:../references/ReglesAuditGTD-IA.md][Audit IA]].
+Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondante.
 
 * Structure Org
-| Terme                | Définition                                                                                                      | Org mode                          | Ancien terme     |
-|----------------------+-----------------------------------------------------------------------------------------------------------------+-----------------------------------+------------------|
-| Mot-clé d'état       | Mot-clé déclaré par =#+TODO:= (ou ~org-todo-keywords~). Ceux placés avant =|= sont *ouverts*, ceux placés après sont *terminés* | ~:todo-keyword~, ~:todo-type~     | TodoKeyword      |
-| Titre                | Ligne commençant par une ou plusieurs étoiles suivies d'un espace, avec ou sans mot-clé d'état                  | élément ~headline~                | Heading          |
-| Nœud GTD             | Titre portant un mot-clé d'état reconnu, suivi d'un texte non vide                                               | ~headline~ avec ~:todo-keyword~   | HeadingDefini    |
-| Entrée               | Un nœud GTD avec sa planification, ses tiroirs et son corps, sans ses sous-titres                                | /entry/                           | Entry            |
-| Corps                | Texte propre au nœud, hors planification, tiroirs, mots-clés =#+=, et hors sous-titres. Un lien Org suffit à le rendre non vide | ~section~ du ~headline~ | Body             |
-| Métadonnées          | Ligne de planification, tiroirs =PROPERTIES= et =LOGBOOK=                                                        | ~planning~, ~property-drawer~, ~drawer~ | —          |
-| Enfants              | Sous-titres *directs*, avec ou sans mot-clé                                                                      | ~headline~ enfants                | Children         |
-| Sous-arbre           | Le nœud et tous ses descendants, à tous les niveaux                                                              | /subtree/                         | Subtree          |
-| Contenu du sous-arbre | Le sous-arbre sans le titre du nœud lui-même                                                                    | ~org-element-contents~            | SubtreeContent   |
-| Planification        | =SCHEDULED= (date de début ou de relance) et =DEADLINE= (date d'échéance)                                        | ~:scheduled~, ~:deadline~         | —                |
-| Répéteur             | Suffixe =+N=, =++N= ou =.+N= suivi d'une unité h, d, w, m ou y dans un horodatage                                | ~:repeater-type~                  | —                |
+| Concept              | Définition                                                                                               | Org / GTD                       |
+|----------------------+----------------------------------------------------------------------------------------------------------+---------------------------------|
+| =TodoKeyword=        | Mot-clé d'état déclaré par =#+TODO:= (ou ~org-todo-keywords~)                                              | ~:todo-keyword~                 |
+| =TodoKeywordOuvert=  | =TodoKeyword= placé avant =\|= dans =#+TODO:= (travail restant)                                            | ~:todo-type todo~               |
+| =TodoKeywordTermine= | =TodoKeyword= placé après =\|= (=DONE=)                                                                    | ~:todo-type done~               |
+| =Heading=            | Titre : une ou plusieurs étoiles suivies d'un espace, avec ou sans =TodoKeyword=                           | ~headline~                      |
+| =HeadingDefini=      | =Heading= portant un =TodoKeyword= reconnu, suivi d'un espace et d'un texte non vide                        | ~headline~ + ~:todo-keyword~    |
+| =Entry=              | Un =HeadingDefini= avec ses =Metadonnee= et son =Body=, sans ses =Children=                                 | /entry/                         |
+| =Body=               | Texte propre au =Heading=, hors =Metadonnee=, mots-clés =#+= et sous-titres. Un lien Org suffit à le rendre non vide | ~section~              |
+| =Metadonnee=         | =Planification= et tiroirs (=PROPERTIES=, =LOGBOOK=). Une =Metadonnee= seule ne rend pas un =Body= non vide | ~planning~, ~drawer~           |
+| =Children=           | Sous-titres *directs* d'un =HeadingDefini=, avec ou sans =TodoKeyword=                                      | ~headline~ enfants              |
+| =Subtree=            | Le =HeadingDefini= et tous ses descendants, à tous les niveaux                                             | /subtree/                       |
+| =SubtreeContent=     | Le =Subtree= sans le =HeadingDefini= parent (=Metadonnee=, sous-titres et leur contenu)                     | ~org-element-contents~          |
+| =Planification=      | =SCHEDULED= (début ou relance) et/ou =DEADLINE= (échéance)                                                 | ~:scheduled~, ~:deadline~       |
+| =Repeteur=           | Suffixe d'horodatage =+N=, =++N= ou =.+N= suivi de h, d, w, m ou y                                          | ~:repeater-type~                |
 
 * Temps
-| Terme                | Définition                                                                       | Ancien terme    |
-|----------------------+----------------------------------------------------------------------------------+-----------------|
-| Semaine courante     | Du lundi 00:00 au dimanche 23:59 inclus                                          | Semaine         |
-| Date passée          | Date strictement antérieure au lundi de la semaine courante                       | DatePass        |
-| Date de la semaine   | Date comprise dans la semaine courante, bornes incluses                           | DateCurrentWeek |
-| Date future          | Date strictement postérieure au dimanche de la semaine courante                   | DateFutur       |
-| Date échue (agenda)  | Date antérieure ou égale à aujourd'hui (sert aux vues d'agenda, pas à l'audit)    | « due »         |
+| Concept             | Définition                                                                         |
+|---------------------+------------------------------------------------------------------------------------|
+| =SemaineCourante=   | Du lundi 00:00 au dimanche 23:59, bornes incluses. /Ancien terme : Semaine./       |
+| =DatePass=          | Date strictement antérieure au lundi de la =SemaineCourante=                        |
+| =DateCurrentWeek=   | Date comprise dans la =SemaineCourante=                                             |
+| =DateFutur=         | Date strictement postérieure au dimanche de la =SemaineCourante=                    |
+| =DateEchue=         | Date ≤ aujourd'hui. Sert aux vues d'agenda, *pas* à l'audit (dans le code : =due=) |
+| =ToReviewDate=      | Date entre crochets en tête du titre d'un =HeadingToReview=. /Ancien terme : TOREVIEW_Date./ |
 
-* Horizons GTD (niveaux)
-| Terme     | Définition GTD                                                                                         | Mot-clé    |
-|-----------+--------------------------------------------------------------------------------------------------------+------------|
-| Domaine   | Responsabilité permanente à maintenir, sans état final naturel (/Area of focus/, horizon 2)            | =AREA=     |
-| Objectif  | Résultat mesurable et vérifiable qui dit *où arriver*, et non ce qu'il faut faire. Premier enfant d'un domaine ou d'un projet | =OBJECTIF= |
-| Projet    | Résultat fini qui demande au moins une action, avec une situation observable qui permet de dire « terminé » (horizon 1) | =PROJET= |
+* Heading par TodoKeyword
+| Concept              | TodoKeyword    | Définition (Domain + GTD)                                                                                           |
+|----------------------+----------------+---------------------------------------------------------------------------------------------------------------------|
+| =HeadingArea=        | =AREA=         | Responsabilité permanente à maintenir, sans état final (GTD : /Area of focus/, horizon 2)                           |
+| =HeadingObjectif=    | =OBJECTIF=     | Résultat mesurable et vérifiable qui dit *où arriver*, pas quoi faire. Premier des =Children= d'une =HeadingArea= ou d'un =HeadingProjet= |
+| =HeadingProjet=      | =PROJET=       | Résultat fini qui demande au moins une action, avec une situation observable « terminé » (GTD : horizon 1)          |
+| =HeadingTodo=        | =TODO=         | Élément *capturé mais pas encore clarifié* (GTD : /stuff/). Il est clarifié à la =WeeklyReview=, donc il n'a pas de date |
+| =HeadingNext=        | =NEXT=         | Prochaine action physique, exécutable sans clarification. Sans date : à faire dans la =SemaineCourante=              |
+| =HeadingToDelegate=  | =TODELEGATE=   | Acte de délégation qui reste à faire vers un =TagActeur= ; reste sous mon contrôle jusqu'à la délégation              |
+| =HeadingDelegated=   | =DELEGATED=    | Action confiée à un =TagActeur= *sur qui j'ai autorité*. =SCHEDULED= = relance ; =DEADLINE= = fin attendue           |
+| =HeadingWaiting=     | =WAITING=      | Attente d'un événement ou d'un =TagActeur= *sur qui je n'ai pas autorité* (GTD : /Waiting For/)                     |
+| =HeadingSomeday=     | =SOMEDAY=      | Action non engagée (GTD : /Someday/Maybe/), formulée comme un =HeadingNext=                                         |
+| =HeadingRecurrent=   | =HABIT=        | Comportement récurrent, sans fin après une occurrence réussie                                                       |
+| =HeadingToReview=    | =TOREVIEW=     | Note de réunion ou de journal à clarifier en =DailyReview= ou =WeeklyReview=. Présent uniquement dans le =FichierJournal= |
+| =HeadingDone=        | =DONE=         | Engagement terminé, sans action ni suivi restant                                                                    |
+| =HeadingRevu=        | =REVU [date]=  | =HeadingToReview= relu et laissé dans le Journal (résultat de ~fpe-org-agenda-tag-copy~). Ce n'est pas un =TodoKeyword= |
 
-État déduit d'un projet (ce n'est pas un mot-clé ; il est calculé par l'Audit IA) :
-- *Projet actif* :: a un chemin d'avancement concret, c'est-à-dire au moins une action que je peux faire.
-- *Projet en veille* :: n'a que des actions en attente ou non engagées. /Ancien terme : PROJETInactif./
-- *Projet clos* :: résultat atteint et engagements terminés ; il doit disparaître à la revue suivante. /Ancien terme : PROJETFerme./
+* Groupes de Heading
+| Concept             | Membres                                                    | Usage                                                                                     |
+|---------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------------|
+| =HeadingAction=     | =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY=    | Catégorie de l'audit. =TODO=, =HABIT= et =PROJET= en sont exclus volontairement (=RULE-HABIT-ProjetPasUniquementHabit=) |
+| =HeadingDelegation= | =TODELEGATE=, =DELEGATED=, =WAITING=                       | Chacun exige un =TagActeur= unique et une =Planification=                                 |
+| =HeadingSuivi=      | =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =HABIT=      | Ce qui compte dans le =BilanProjet= de l'agenda. *Différent* de =HeadingAction= : =SOMEDAY= n'y est pas, =HABIT= y est |
+| =HeadingStructure=  | =AREA=, =OBJECTIF=, =PROJET=                               | Ossature verticale : =HeadingArea= → =HeadingObjectif= → =HeadingProjet= → =HeadingAction= |
 
-Bilan d'un projet dans l'agenda (calculé par ~my/agenda--bilan-projet~) : =actif= | =futur= | =aucune=. Ce bilan est distinct de l'état déduit par l'IA.
-
-* Actions (horizon 0)
-| Mot-clé      | Définition GTD                                                                                       | Catégorie          |
-|--------------+------------------------------------------------------------------------------------------------------+--------------------|
-| =TODO=       | Élément *capturé mais pas encore clarifié* (stuff de GTD). Il est clarifié à la prochaine revue      | À clarifier        |
-| =NEXT=       | Prochaine action physique, concrète, exécutable sans clarification. Sans date, elle est à faire dans la semaine | Action unitaire |
-| =TODELEGATE= | Action de déléguer, qui reste à faire, à une personne identifiée                                     | Action unitaire    |
-| =DELEGATED=  | Action confiée à une personne sur qui j'ai autorité. Je la suis : =SCHEDULED= = date de relance, =DEADLINE= = date de fin attendue | Action unitaire |
-| =WAITING=    | Attente d'un événement ou d'une personne *sur qui je n'ai pas autorité* (/Waiting For/)              | Action unitaire    |
-| =SOMEDAY=    | Action non engagée (/Someday/Maybe/), formulée comme une =NEXT=                                      | Action unitaire    |
-| =HABIT=      | Comportement récurrent, sans fin après une occurrence réussie                                        | Récurrente         |
-| =TOREVIEW=   | Note de réunion ou de journal à relire et à clarifier lors de la revue quotidienne ou hebdomadaire   | Note à clarifier   |
-| =DONE=       | Engagement terminé, sans action ni suivi restant (mot-clé *terminé*)                                 | Terminé            |
-| =REVU [date]= | Note =TOREVIEW= relue et laissée dans le Journal (résultat de ~fpe-org-agenda-tag-copy~)            | Terminé            |
-
-Groupes nommés (à utiliser dans le code et la documentation) :
-- *Action unitaire* :: =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY=. C'est le « HeadingAction » de BasicRule (ancien terme). =TODO=, =HABIT= et =PROJET= en sont exclus volontairement. Utilisé par =RULE-HABIT-ProjetPasUniquementHabit=.
-- *Action de délégation* :: =TODELEGATE=, =DELEGATED=, =WAITING=. Chacune exige un acteur unique et une date.
-- *Action suivie (agenda)* :: =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =HABIT=. Ce sont les actions qui comptent dans le bilan d'un projet. *Ce groupe diffère volontairement du précédent* : =SOMEDAY= n'y est pas, =HABIT= y est.
+* États déduits d'un HeadingProjet
+Ce ne sont pas des =TodoKeyword=. Deux calculs distincts existent :
+| Concept          | Calculé par    | Définition                                                                  |
+|------------------+----------------+-----------------------------------------------------------------------------|
+| =ProjetActif=    | Audit IA       | A un chemin d'avancement concret. /Ancien terme : PROJETActif./             |
+| =ProjetInactif=  | Audit IA       | En veille : n'a que des actions en attente ou non engagées. /Ancien terme : PROJETInactif./ |
+| =ProjetFerme=    | Audit IA       | Résultat atteint ; doit disparaître à la =WeeklyReview= suivante. /Ancien terme : PROJETFerme./ |
+| =BilanProjet=    | Agenda (~my/agenda--bilan-projet~) | =actif= / =futur= / =aucune=, selon les =DateEchue= de ses =HeadingSuivi= directs |
 
 * Tags
-| Terme                     | Définition                                                                     | Exemple                   | Ancien terme     |
-|---------------------------+--------------------------------------------------------------------------------+---------------------------+------------------|
-| Tag                       | Tag Org (=:tag:= en fin de titre). Pour les règles métier, *les tags hérités comptent* | —                   | —                |
-| Liste des tags            | =org-directory/allTag.csv= : =Tag;Mail;Type;=, chargée au démarrage dans ~my-variable-all-tag~ | — | —                |
-| Acteur                    | Tag de type =personne= sous sa forme =@Nom= : la personne responsable de l'action | =@AbdelhalimBENJMILA=   | TagActeur        |
-| Contributeur              | Tag de type =personne= sous sa forme sans =@= : une personne associée sans en être responsable | =AbdelhalimBENJMILA= | TagContributeur |
-| Lieu                      | Tag de type =place=                                                            | —                         | TagLocalisation  |
-| Durée                     | Tag de type =temps=                                                            | =@10min=                  | TagTemps         |
-| Contexte                  | Tag de type =context= (contexte GTD : où ou avec quoi l'action est faisable)   | =@P=, =@T=, =@Detente=    | TagContext       |
+| Concept            | Définition                                                                                   | Exemple                  |
+|--------------------+----------------------------------------------------------------------------------------------+--------------------------|
+| =Tag=              | Tag Org (=:tag:= en fin de =Heading=). Pour les règles métier, *les tags hérités comptent*    | —                        |
+| =ListeTag=         | Contenu de =FichierAllTag=, chargé *au démarrage* dans ~my-variable-all-tag~ (consultable avec ~my-display-all-tag~) | — |
+| =TypeTag=          | 3^e colonne de =FichierAllTag= : =personne=, =place=, =temps= ou =context=                   | —                        |
+| =TagActeur=        | =Tag= de =TypeTag= =personne=, forme =@Nom= (le =@= est obligatoire) : la personne *responsable* | =@AbdelhalimBENJMILA= |
+| =TagContributeur=  | =Tag= de =TypeTag= =personne=, forme sans =@= : une personne *associée*, non responsable      | =AbdelhalimBENJMILA=     |
+| =TagLocalisation=  | =Tag= de =TypeTag= =place=                                                                   | —                        |
+| =TagTemps=         | =Tag= de =TypeTag= =temps= (durée estimée)                                                   | =@10min=                 |
+| =TagContext=       | =Tag= de =TypeTag= =context= (contexte GTD : où ou avec quoi l'action est faisable)          | =@P=, =@T=, =@Detente=   |
+| =Mail=             | 2^e colonne de =FichierAllTag= ; fait correspondre un expéditeur à un =TagActeur= (InboxMail) | —                        |
 
-* Fichiers et lieux
-| Terme          | Fichier                         | Rôle                                                       |
-|----------------+---------------------------------+------------------------------------------------------------|
-| Mes projets    | =MesProjets.txt=                | Tous les projets ; cible principale des revues             |
-| Personnes      | =Personnes.txt=                 | Fiches des personnes (pointage, délégation)                |
-| Références     | =ReferenceGeneral.txt=, =ReferenceStago.txt= | Matériel de référence non actionnable (GTD)   |
-| Inbox          | =Tmp/AClasser.txt= > « Inbox »  | Boîte de collecte                                          |
-| InboxMail      | =Tmp/InboxMail.txt=             | Mails exportés d'Outlook, à trier                          |
-| Journal        | =Tmp/journal.txt= > « Journal » | Arbre hebdomadaire des points, revues et pointages         |
+* Fichiers
+| Concept                    | Fichier                                         | Rôle                                                   |
+|----------------------------+-------------------------------------------------+--------------------------------------------------------|
+| =FichierAllTag=            | =org-directory/allTag.csv= (=Tag;Mail;TypeTag;=) | Source de la =ListeTag=                                |
+| =FichierMesProjets=        | =MesProjets.txt=                                | Tous les =HeadingProjet= ; cible principale des revues |
+| =FichierPersonnes=         | =Personnes.txt=                                 | Fiches des personnes                                   |
+| =FichierReference=         | =ReferenceGeneral.txt=, =ReferenceStago.txt=    | Matériel de référence non actionnable (GTD)            |
+| =FichierInbox=             | =Tmp/AClasser.txt= > « Inbox »                  | Collecte                                               |
+| =FichierInboxMail=         | =Tmp/InboxMail.txt=                             | Mails Outlook à trier                                  |
+| =FichierJournal=           | =Tmp/journal.txt= > « Journal » (arbre hebdomadaire) | Points, revues, pointage du temps                 |
+| =FichierWeeklyReview=      | =WeeklyReview-AAAA-Www.org=                     | Livrable de l'=AuditIA= ; ce n'est *pas* un fichier GTD |
 
-* Revues et audit
-| Terme                  | Définition                                                                                                |
-|------------------------+-----------------------------------------------------------------------------------------------------------|
-| Revue quotidienne      | Rituel de 10 à 15 min (modèle de capture =D=)                                                              |
-| Revue hebdomadaire     | Rituel de 45 à 90 min (modèle =w=, vue =ew=), *suivie* de l'Audit IA                                      |
-| Audit formel           | Contrôle automatique et déterministe des règles =RULE-…= de BasicRule, lancé à chaque sauvegarde          |
-| Violation              | Écart à une règle formelle : (lien, règle, explication)                                                   |
-| Exclusion TOREVIEW     | Le contenu du sous-arbre d'un =TOREVIEW= est exclu de *tous* les contrôles, même ceux faits depuis un ancêtre |
-| Audit IA               | Analyse critique du *sens* (pas de la forme) par un agent, lors de la revue hebdomadaire                  |
-| Observation            | Constat de l'Audit IA, discutable : fait, interprétation, question, proposition, importance, confiance    |
-| Consigne permanente    | Instruction durable donnée à l'agent (=CP-nn=)                                                            |
-| Décision volontaire    | Choix confirmé par l'utilisateur, que l'agent ne soulève plus                                             |
+* Revues et audits
+| Concept               | Définition                                                                                               |
+|-----------------------+----------------------------------------------------------------------------------------------------------|
+| =DailyReview=         | Rituel quotidien de 10 à 15 min (modèle de capture =D=)                                                    |
+| =WeeklyReview=        | Rituel hebdomadaire de 45 à 90 min (modèle =w=, vue =ew=), suivi de l'=AuditIA=                           |
+| =AuditFormel=         | Contrôle automatique et déterministe des =RULE-…= de BasicRule, à chaque sauvegarde                      |
+| =Violation=           | Écart à une règle de l'=AuditFormel= : =lien\|RULE-…\|explication=                                        |
+| =ExclusionToReview=   | Le =SubtreeContent= d'un =HeadingToReview= est exclu de *tous* les contrôles, même ceux faits depuis un ancêtre ; règle prioritaire |
+| =ErreurConfiguration= | =FichierAllTag= absent, illisible ou invalide : une seule erreur, et les règles de =Tag= sont suspendues |
+| =AuditIA=             | Analyse critique du *sens*, faite par un agent pendant la =WeeklyReview=                                 |
+| =Observation=         | Constat discutable de l'=AuditIA= (=OBS-AAAAWww-nn=) : fait, interprétation, question, proposition, =Importance=, =Confiance= |
+| =StatutObservation=   | =A_DISCUTER=, =EN_COURS= (ouverts) ; =RESOLU=, =VOLONTAIRE=, =ECARTE= (fermés)                             |
+| =Importance=          | =P0= à =P3= : la gravité des conséquences possibles                                                       |
+| =Confiance=           | Élevée, Moyenne ou Faible : la certitude, avec sa raison                                                  |
+| =ConsignePermanente=  | Instruction durable donnée à l'agent (=CP-nn=)                                                            |
+| =DecisionVolontaire=  | Choix confirmé par l'utilisateur, que l'=AuditIA= ne soulève plus                                         |
+| =CheminAvancement=    | =HeadingAction= qui fait concrètement avancer un =HeadingProjet= (sert à juger =ProjetActif=)             |
+
+* Correspondance avec la version précédente de ce glossaire
+| Terme francisé (abandonné)            | Concept retenu                         |
+|---------------------------------------+----------------------------------------|
+| Mot-clé d'état / ouvert / terminé     | =TodoKeyword= / =TodoKeywordOuvert= / =TodoKeywordTermine= |
+| Titre, Nœud GTD, Entrée, Corps        | =Heading=, =HeadingDefini=, =Entry=, =Body= |
+| Enfants, Sous-arbre, Contenu du sous-arbre | =Children=, =Subtree=, =SubtreeContent= |
+| Date passée / de la semaine / future  | =DatePass= / =DateCurrentWeek= / =DateFutur= |
+| Action unitaire                       | =HeadingAction=                        |
+| Action de délégation                  | =HeadingDelegation=                    |
+| Action suivie (agenda)                | =HeadingSuivi=                         |
+| Acteur, Contributeur, Lieu, Durée, Contexte | =TagActeur=, =TagContributeur=, =TagLocalisation=, =TagTemps=, =TagContext= |
+| Projet actif / en veille / clos       | =ProjetActif= / =ProjetInactif= / =ProjetFerme= |

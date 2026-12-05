@@ -14,7 +14,7 @@ dans ce contexte. Le jugement sur le *sens* relève du contexte [[file:revue-cri
 * Modèle
 ** Agrégat : Fichier GTD
 - Racine :: le buffer Org analysé (~org-element-parse-buffer~).
-- Entités :: les nœuds GTD, identifiés par leur position (marqueur).
+- Entités :: les =HeadingDefini=, identifiés par leur position (marqueur).
 - Objets-valeur ::
   - =SemaineCourante= : (lundi 00:00, lundi suivant 00:00) — ~gtd-audit--week~ ;
   - =Planification= : {SCHEDULED, DEADLINE} ;
@@ -26,7 +26,7 @@ dans ce contexte. Le jugement sur le *sens* relève du contexte [[file:revue-cri
 - Si le fichier est absent, illisible ou invalide : une seule erreur de configuration (=CONFIG|CSV|…=). Les règles qui dépendent des tags sont *suspendues*, au lieu de produire une violation pour chaque tag.
 
 * Règles normatives
-Règle de priorité absolue : *Exclusion TOREVIEW*. Tout ce qui se trouve dans le contenu du sous-arbre
+Règle de priorité absolue : *Exclusion TOREVIEW*. Tout ce qui se trouve dans le =SubtreeContent=
 d'un =TOREVIEW= est ignoré par tous les contrôles, y compris ceux faits depuis un ancêtre (par
 exemple, une =AREA= sous un =TOREVIEW= ne compte pas pour =RULE-PROJECT-SansAreaEnfant=). Le
 =TOREVIEW= lui-même reste soumis à ses propres règles.
@@ -36,7 +36,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 ** Domaines et objectifs
 | Règle                                   | Énoncé                                                                                     | Code |
 |-----------------------------------------+--------------------------------------------------------------------------------------------+------|
-| =RULE-AREA-ObjectifUniqueEnPremier=     | Une =AREA= a exactement un =OBJECTIF= parmi ses enfants directs, en premier                 | ✅   |
+| =RULE-AREA-ObjectifUniqueEnPremier=     | Une =AREA= a exactement un =OBJECTIF= parmi ses =Children=, en premier                 | ✅   |
 | =RULE-AREA-TousTodoKeywordsAutorises=   | Une =AREA= peut contenir tous les mots-clés, sous réserve des autres règles                  | —    |
 | =RULE-HABIT-AreaUniquementHabitAutorise= | Une =AREA= ne contient que son =OBJECTIF= et des =HABIT= (voir conflit ci-dessous)          | ❌   |
 | =RULE-OBJECTIF-CorpsNonVide=            | Le corps d'un =OBJECTIF= est non vide ; un lien suffit, les métadonnées seules ne suffisent pas | ✅ |
@@ -46,19 +46,19 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 ** Projets
 | Règle                                       | Énoncé                                                                                | Code |
 |---------------------------------------------+---------------------------------------------------------------------------------------+------|
-| =RULE-PROJECT-ObjectifUniqueEnPremier=      | Exactement un =OBJECTIF= parmi les enfants directs, en premier                         | ✅   |
+| =RULE-PROJECT-ObjectifUniqueEnPremier=      | Exactement un =OBJECTIF= parmi les =Children=, en premier                         | ✅   |
 | =RULE-PROJECT-AppartenanceAreaFacultative=  | Un projet peut être ou non sous une =AREA=                                             | —    |
-| =RULE-PROJECT-SansAreaEnfant=               | Aucune =AREA= dans le contenu du sous-arbre (hors exclusion TOREVIEW)                  | ✅   |
-| =RULE-PROJECT-Deadline=                     | =DEADLINE= obligatoire, dans la semaine courante ou dans le futur                       | ❌   |
-| =RULE-HABIT-ProjetPasUniquementHabit=       | Au moins une *action unitaire* dans le contenu du sous-arbre, en plus de l'=OBJECTIF=  | ✅   |
+| =RULE-PROJECT-SansAreaEnfant=               | Aucune =AREA= dans le =SubtreeContent= (hors exclusion TOREVIEW)                  | ✅   |
+| =RULE-PROJECT-Deadline=                     | =DEADLINE= obligatoire, dans la =SemaineCourante= ou dans le futur                       | ❌   |
+| =RULE-HABIT-ProjetPasUniquementHabit=       | Au moins un =HeadingAction= dans le =SubtreeContent=, en plus de l'=OBJECTIF=  | ✅   |
 
 ** Actions
 | Règle                                           | Énoncé                                                                        | Code |
 |-------------------------------------------------+-------------------------------------------------------------------------------+------|
 | =RULE-TODO-Planification=                       | Un =TODO= n'a *ni* =SCHEDULED= *ni* =DEADLINE= (il n'est pas encore clarifié)  | ❌   |
 | =RULE-NEXT-SansDate=                            | Les dates sont facultatives                                                   | ✅   |
-| =RULE-NEXT-PlanificationFuturObligatoire=       | Chaque date présente est une *date future* (après le dimanche courant)         | ✅   |
-| =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | Exactement un *acteur*, tags hérités compris ; les autres types de tags restent autorisés | ✅ |
+| =RULE-NEXT-PlanificationFuturObligatoire=       | Chaque date présente est une =DateFutur= (après le dimanche courant)         | ✅   |
+| =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | Exactement un =TagActeur=, tags hérités compris ; les autres types de tags restent autorisés | ✅ |
 | =RULE-{WAITING,DELEGATED,TODELEGATE}-PlanificationObligatoire= | =SCHEDULED= ou =DEADLINE= obligatoire                         | ✅   |
 | =RULE-SOMEDAY-SansPlanification=                | Ni =SCHEDULED= ni =DEADLINE=                                                  | ✅   |
 | =RULE-HABIT-ScheduledAvecRepetition=            | =SCHEDULED= *ou* =DEADLINE= avec un répéteur (=+=, =++=, =.+=)                 | ⚠    |
@@ -68,8 +68,8 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | Règle                            | Énoncé                                                                   | Code |
 |----------------------------------+--------------------------------------------------------------------------+------|
 | =RULE-TOREVIEW-Format=           | Titre de la forme =TOREVIEW [date]texte=, quel que soit le niveau         | ✅   |
-| =RULE-TOREVIEW-DateReview=       | La date du titre (=TOREVIEW_Date=) est dans la semaine courante           | ✅   |
-| =RULE-TOREVIEW-BodyAucuneRegle=  | Aucune règle sur le corps ni sur le contenu du sous-arbre (exclusion prioritaire) | ✅ |
+| =RULE-TOREVIEW-DateReview=       | La date du titre (=TOREVIEW_Date=) est dans la =SemaineCourante=           | ✅   |
+| =RULE-TOREVIEW-BodyAucuneRegle=  | Aucune règle sur le corps ni sur le =SubtreeContent= (exclusion prioritaire) | ✅ |
 
 ** Tags
 | Règle                          | Énoncé                                                                                   | Code |
@@ -91,8 +91,8 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 =RULE-HABIT-AreaUniquementHabitAutorise= (« seulement OBJECTIF et HABIT ») se contredisent si on les lit à la lettre.
 Lecture proposée, cohérente avec GTD (un domaine se maintient avec des habitudes ; un résultat fini devient un projet) :
 #+begin_quote
-Les *enfants directs* d'une AREA sont : son OBJECTIF (en premier), des HABIT et des PROJET.
-Aucune action unitaire ni TODO directement sous une AREA : une action qui n'appartient à aucun projet
+Les *=Children=* d'une AREA sont : son OBJECTIF (en premier), des HABIT et des PROJET.
+Aucune =HeadingAction= ni TODO directement sous une AREA : une action qui n'appartient à aucun projet
 va dans un projet ou dans l'Inbox. Plus bas dans les projets, tous les mots-clés restent permis.
 #+end_quote
 *À valider* avant de coder la règle.
