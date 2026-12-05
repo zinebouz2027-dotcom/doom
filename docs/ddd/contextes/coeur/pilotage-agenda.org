@@ -1,0 +1,40 @@
+#+TITLE: Contexte borné 2 — Pilotage de l'attention (cœur)
+#+STARTUP: content
+
+* Contexte borné 2 — Pilotage de l'attention (cœur)
+Modules : =my-agenda.el=, =my-agenda-tag.el=.
+
+** Concepts
+- Vue :: commande d'agenda (~org-agenda-custom-commands~) composée de Blocs.
+- Bloc :: requête =tags-todo= + réglages (~my/agenda-p-std~, ~my/agenda-p-skip~).
+- Bilan de projet (objet-valeur) :: =actif= | =futur= | =aucune=.
+- État de date d'une action (objet-valeur) :: =due= | =futur= | =sans-date=.
+- Contexte de vue :: =A= (tout), =P= (=+@P=), =T= (=+@T=).
+
+** Règles
+- INV-PIL-1 :: une action est =due= si SCHEDULED ou DEADLINE ≤ aujourd'hui ; =futur= si elle est datée et non due ; sinon =sans-date=.
+- INV-PIL-2 :: le bilan d'un PROJET ne compte que ses actions directes (le sous-projet et ses actions sont ignorés). =actif= dès qu'une action n'est pas =futur= ; =futur= si toutes sont futures ; =aucune= sinon.
+- INV-PIL-3 :: dans les blocs projets, un PROJET au bilan =futur= est masqué ; une action future est masquée ; une action sans date est affichée si ~my/agenda-actions-sans-date~ est non nil.
+- INV-PIL-4 :: la priorité d'une action est celle du PROJET ancêtre le plus proche (~my/agenda--prio-projet~).
+- INV-PIL-5 :: couleur des lignes PROJET : actif → ~success~, futur → ~shadow~, aucune → ~error~.
+- INV-PIL-6 :: le travail « hors détente » exclut =@Detente= ; la détente est triée par durée (=@10min=, =@20min=, =@30min=, sans durée) puis par priorité.
+- INV-PIL-7 :: les blocs vides sont supprimés de l'affichage (~org-agenda-delete-empty-blocks~).
+- Horizon :: ~my/agenda-date~ N = dimanche de la semaine courante + N semaines.
+
+** Catalogue des vues
+| Touche | Vue                       | Contenu                                                                                         |
+|--------+---------------------------+-------------------------------------------------------------------------------------------------|
+| =ea=   | Eisenhower — tout         | Projets A+B, NEXT/DELEGATED A, B, Projets C, échus, semaine, échéances, détente planifiée         |
+| =ep=   | Eisenhower — Personnel    | idem filtré =+@P=                                                                               |
+| =et=   | Eisenhower — Travail      | idem filtré =+@T=                                                                               |
+| =ec=   | Projets C                 | projets de priorité C et leurs actions                                                          |
+| =ew=   | Revue hebdomadaire        | TOREVIEW, =@ATrier=, priorité D non datée, planifié/échu (hors HABIT), échéances à 1 et 4 semaines |
+| =ed=   | Détente                   | =@Detente= par priorité et par durée                                                            |
+| =TMP=  | Vue par acteur (générée)  | pour un tag =@X= : priorités A/B/C, échéance ≤ 15 j, planifié ≤ 7 j, non daté ; puis la même chose pour =X= sans =@= |
+
+** Cas d'usage « Revue par acteur » (~fpe-org-agenda-tag-copy~, =M-A=)
+1. Choisir un tag ; générer la vue =TMP=.
+2. Copier *intégralement* chaque sous-arbre trouvé (dédoublonné par buffer+position) au point d'appel.
+3. Pour chaque nœud situé sous un ancêtre « Journal », remplacer le mot-clé par =REVU [date du jour]= (événement =CompteRenduRevu=).
+4. Sauvegarder les fichiers modifiés (ce qui déclenche l'audit et le commit).
+

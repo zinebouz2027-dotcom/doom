@@ -1,0 +1,7 @@
+#+TITLE: Contexte borné 8 — Connaissance (générique)
+#+STARTUP: content
+
+* Contexte borné 8 — Connaissance (générique)
+- Org-roam :: =org-roam-directory= = =org-directory= ; extensions =org= et =txt= ; liens par ID ; affichage hiérarchique ; =org-roam-ui= synchronisé et ouvert au démarrage.
+- org-drill :: portée = répertoire =GTD/RoamNotes=.
+

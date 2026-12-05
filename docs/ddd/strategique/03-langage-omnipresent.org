@@ -1,0 +1,29 @@
+#+TITLE: Langage omniprésent (Ubiquitous Language)
+#+STARTUP: content
+
+* Langage omniprésent (Ubiquitous Language)
+| Terme                  | Définition métier                                                                 | Représentation technique                                  |
+|------------------------+-----------------------------------------------------------------------------------+-----------------------------------------------------------|
+| Heading / Nœud         | Élément du référentiel GTD                                                        | titre Org (~headline~ de ~org-element~)                   |
+| AREA                   | Domaine de responsabilité durable                                                 | mot-clé TODO =AREA=                                       |
+| PROJET                 | Résultat à atteindre nécessitant plusieurs actions                                | mot-clé =PROJET=                                          |
+| OBJECTIF               | Énoncé du résultat attendu d'une AREA ou d'un PROJET                              | mot-clé =OBJECTIF=, premier enfant direct                 |
+| HeadingAction          | Action concrète d'un projet                                                       | =NEXT=, =WAITING=, =DELEGATED=, =TODELEGATE=, =SOMEDAY=   |
+| Action de projet       | (vue agenda) action comptée pour l'état d'un projet                               | =NEXT=, =DELEGATED=, =TODELEGATE=, =WAITING=, =HABIT=     |
+| TODO                   | Tâche planifiée dans le futur (non encore « prochaine action »)                   | mot-clé =TODO=                                            |
+| HABIT                  | Action récurrente                                                                 | =HABIT= + SCHEDULED à répétition (=+1w=, =.+1d=…)         |
+| TOREVIEW               | Compte rendu (point, réunion) à relire dans la semaine                            | =TOREVIEW= + titre =[date]texte=                          |
+| REVU [date]            | Compte rendu relu et archivé dans le Journal                                      | remplacement textuel du mot-clé                           |
+| Acteur (TagActeur)     | Personne à qui on délègue / dont on attend                                        | tag =@Nom= de type =personne= dans =allTag.csv=           |
+| Contexte               | Lieu/sphère d'exécution                                                           | tags =@P= (Perso), =@T= (Travail), =@Detente=, =@10min=…  |
+| Priorité               | Importance A > B > C > D (D par défaut)                                           | ~org-default-priority~ = =?D=                             |
+| Référentiel des tags   | Liste déclarée des tags autorisés, avec mail et type                              | =allTag.csv= : =Tag;Mail;Type;…=                          |
+| Journal                | Arbre chronologique hebdomadaire des points et revues                             | datetree semaine dans =journal.txt=, sous « Journal »     |
+| Point                  | Réunion ou entretien individuel, capturé et pointé                                | modèles de capture =T*=, =p=, =f=                         |
+| Inbox / A classer      | Entrée brute de tâches                                                            | =AClasser.txt= > « Inbox »                                |
+| InboxMail              | Export Outlook brut à trier                                                       | =InboxMail.txt=                                           |
+| Semaine d'audit        | Lundi 00:00 inclus → lundi suivant exclu                                          | ~gtd-audit--week~                                         |
+| Violation              | Écart à une règle d'intégrité, localisé                                           | triplet (marqueur, règle, message)                        |
+| Profil d'environnement | Combinaison (Windows ?, Perso ?) qui fixe les chemins                             | ~my/env-profils~, variable =MY_ENV=                       |
+| Projet actif/futur/aucune | Bilan d'un projet selon la date de ses actions                                 | ~my/agenda--bilan-projet~                                 |
+

@@ -1,0 +1,18 @@
+#+TITLE: Contexte générique — Poste de travail
+#+STARTUP: content
+
+* Contexte générique — Poste de travail
+- UI :: police monospace 20, pas de numéros de ligne, fenêtre maximisée.
+- Édition :: =cua-mode=, complétion =flex= insensible à la casse, auto-revert global, =.txt= ouvert en Org.
+- Navigation :: =dogears= (historique des positions), raccourcis d'accès direct :
+| Touche  | Action                                         |
+|---------+------------------------------------------------|
+| =C-à=   | buffer =*Org Agenda*=                          |
+| =C-)=   | fin du nœud « Points » (par ID)                |
+| =C-ç=   | InboxMail                                      |
+| =C-è=   | MesProjets                                     |
+| =C--=   | Inbox (~org-default-notes-file~)               |
+| =C-x C-b= | ~org-roam-node-find~                         |
+| =M-a= / =M-A= | vue par acteur / revue par acteur        |
+| =M-p=   | coller des personnes en liens roam             |
+

@@ -1,0 +1,13 @@
+#+TITLE: Contexte borné 7 — Versionnement automatique (générique)
+#+STARTUP: content
+
+* Contexte borné 7 — Versionnement automatique (générique)
+Module : =my-autocommit.el=.
+- Déclencheur :: =FichierSauvegardé= (tout fichier, pas seulement Org).
+- Règles ::
+  - INV-GIT-1 : si ~my/autocommit-roots~ est non nil, seuls les fichiers situés sous ces dossiers sont concernés ;
+  - INV-GIT-2 : le dépôt est le =.git= le plus proche ; =git add -A= sur *tout* le dépôt ;
+  - INV-GIT-3 : pas de commit si l'arbre est propre ;
+  - INV-GIT-4 : message = nombre de fichiers + =status --porcelain= + diff complet.
+- Traces :: ~my/autocommit-debug~ ou =--debug-init= → =~/.cache/my-autocommit.log=.
+

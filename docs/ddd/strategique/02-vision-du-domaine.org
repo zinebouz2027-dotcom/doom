@@ -1,0 +1,13 @@
+#+TITLE: Vision du domaine
+#+STARTUP: content
+
+* Vision du domaine
+Le système est un *poste de pilotage GTD personnel* bâti sur Org mode. Il permet de :
+1. *capturer* sans friction (réunions, points individuels, revues, tâches) avec pointage du temps automatique ;
+2. *garantir l'intégrité* du référentiel GTD (chaque projet a un objectif, chaque action déléguée a un acteur et une date…) ;
+3. *piloter* l'attention via des vues d'agenda (matrice d'Eisenhower, revue hebdomadaire, vue par acteur) ;
+4. *ingérer* des mails exportés d'Outlook en actions GTD qualifiées ;
+5. *ne jamais perdre* une donnée (commit git automatique à chaque sauvegarde).
+
+Le *cœur de métier* (ce qui distingue ce système d'un Doom standard) est le couple *Audit d'intégrité GTD* + *Pilotage par agenda*. Le reste est soutien ou générique.
+

@@ -1,0 +1,8 @@
+#+TITLE: Invariants d'architecture
+#+STARTUP: content
+
+* Invariants d'architecture
+- INV-ARCH-1 :: ordre de chargement en deux phases (voir =config.el=) ; tout réglage qui doit écraser Doom va en phase 2.
+- INV-ARCH-2 :: les modules ne partagent que des variables globales Org (pas d'API explicite).
+- INV-ARCH-3 :: deux abonnés indépendants à ~after-save-hook~ : Audit (si le mode est actif) et Autocommit.
+

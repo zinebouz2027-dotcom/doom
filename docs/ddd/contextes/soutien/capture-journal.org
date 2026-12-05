@@ -1,0 +1,29 @@
+#+TITLE: Contexte borné 3 — Capture et Journal (soutien)
+#+STARTUP: content
+
+* Contexte borné 3 — Capture et Journal (soutien)
+Module : =my-capture.el=.
+
+** Agrégat : Journal (=journal.txt=, ~org-default-point-file~)
+- Structure :: arbre de dates *hebdomadaire* sous le titre « Journal ».
+- Entrée de journal :: horodatée (=%U=), avec un ID unique (~org-id-uuid~) pour la plupart des modèles.
+- Invariant INV-CAP-1 :: toute capture de « point » démarre le pointage (=:clock-in t=) et le conserve après validation (=:clock-keep t=).
+
+** Modèles (fabrique : ~my/capture--point-hebdo~)
+| Touche          | Nom                      | Cible                         | Particularités                                       |
+|-----------------+--------------------------+-------------------------------+------------------------------------------------------|
+| =TX TN TH TC TV TD= | Point individuel (6 personnes) | Journal, semaine        | =TOREVIEW=, lien =id:= vers la fiche roam de la personne |
+| =Sk Sd Sm Ss=   | Suivi (pause, détente, mail, texte libre) | Journal, semaine | pointé                                         |
+| =t=             | Todo                     | =AClasser.txt= > Inbox        | =TODO=, =%i= et =%a=                                 |
+| =n=             | NEXT                     | =AClasser.txt= > Inbox        | =NEXT=                                               |
+| =j=             | Journal                  | datetree *quotidien*          | pointé                                               |
+| =p=             | Point                    | Journal, semaine              | =TOREVIEW= + questionnaire de préparation de réunion |
+| =f=             | Point FUTUR              | Journal, semaine              | demande la date ; *non* pointé                       |
+| =D=             | DailyReview              | Journal, semaine              | check-list GTD quotidienne                           |
+| =w=             | WeeklyReview             | Journal, semaine              | check-list GTD hebdomadaire                          |
+
+*Interaction avec l'Audit* : les modèles =TOREVIEW= produisent =* TOREVIEW [horodatage]texte=, ce qui satisfait =RULE-TOREVIEW-Format= et, la semaine de la capture, =RULE-TOREVIEW-DateReview=.
+
+** Service annexe
+- ~fpe-paste-personnes~ (=M-p=) :: convertit =NOM, Prénom; …= (presse-papiers) en liens =[[roam:PrénomNOM]]=, en retirant le suffixe =(EXT)=.
+
