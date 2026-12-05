@@ -2,8 +2,8 @@
 #+STARTUP: content
 
 * En une phrase
-Quatre serveurs MCP tournent *dans mon Emacs* et exposent mes services GTD (audit, pilotage,
-revue, saisie) à un assistant IA. L'IA utilise mes règles ; elle ne les recode pas et ne les contourne pas.
+Cinq serveurs MCP tournent *dans mon Emacs* et exposent mes services GTD (audit, pilotage,
+revue, tags perso et pro, saisie) à un assistant IA. L'IA utilise mes règles ; elle ne les recode pas et ne les contourne pas.
 
 * Principes
 - *Un serveur par groupe de contextes bornés*, séparés selon qu'ils lisent ou écrivent.
@@ -40,6 +40,14 @@ revue, saisie) à un assistant IA. L'IA utilise mes règles ; elle ne les recode
 | ressource | =gtd://weekly/{semaine}= | weekly d'une semaine (=2026-W49=)               |
 Les weeklies sont rangées dans =gtd-directory/WeeklyReview/= (variable =gtd-revue-mcp-weekly-dir=).
 
+** =gtd-tags= — Tags dans MesProjets perso et pro (lecture)
+Ce serveur cherche dans les *deux* espaces, quel que soit le profil (=MY_ENV=) d'Emacs. Les chemins sont calculés depuis =my/env-profils= pour le système courant (variable =gtd-tags-mcp-espaces=, modifiable). Le client ne donne jamais de chemin.
+| Outil            | Paramètres                                     | Réponse                                                       |
+|------------------+------------------------------------------------+---------------------------------------------------------------|
+| =espaces=        | —                                              | =espace\|chemin de MesProjets\|présent ou absent=             |
+| =rechercher_tag= | =tag= (exact : =@Bob= ≠ =Bob=), =espace= (=perso=, =pro=, =tous=) | =espace\|état\|titre\|local ou hérité\|SCHEDULED\|DEADLINE\|ligne= |
+| =lister_tags=    | =espace=                                       | =espace\|tag\|nombre\|déclaré ou NON déclaré= (selon l'=allTag.csv= de l'espace) |
+
 ** =gtd-saisie= — Capture et Ingestion (*écriture*)
 | Outil              | Paramètres         | Effet                                                   |
 |--------------------+--------------------+---------------------------------------------------------|
@@ -50,9 +58,9 @@ Les weeklies sont rangées dans =gtd-directory/WeeklyReview/= (variable =gtd-rev
 1. =packages.el= contient déjà =(package! mcp-server-lib)=. Lancer =doom sync=, puis redémarrer Emacs.
 2. =M-x mcp-server-lib-install= : installe le script =emacs-mcp-stdio.sh= (son chemin s'affiche).
 3. =M-x mcp-server-lib-start= : démarre l'écoute dans Emacs. Le serveur Emacs (=server-start=) doit tourner.
-4. Déclarer les serveurs auprès du client, par exemple Claude Code. Remplacer =SCRIPT= par le chemin de l'étape 2 :
+4. =M-x mcp-gtd-commandes-claude= : affiche les commandes =claude mcp add= prêtes à copier, avec le bon chemin du script. Avec =C-u=, le serveur d'écriture est inclus. Équivalent manuel, en remplaçant =SCRIPT= par le chemin de l'étape 2 :
 #+begin_src sh
-for s in audit pilotage revue; do
+for s in audit pilotage revue tags; do
   claude mcp add -s user -t stdio gtd-$s -- SCRIPT --server-id=gtd-$s \
     --init-function=gtd-$s-mcp-enable --stop-function=gtd-$s-mcp-disable
 done
@@ -61,6 +69,14 @@ claude mcp add -s user -t stdio gtd-saisie -- SCRIPT --server-id=gtd-saisie \
   --init-function=gtd-saisie-mcp-enable --stop-function=gtd-saisie-mcp-disable
 #+end_src
 Sous Windows (MSYS2/MINGW64), =emacs-mcp-stdio.sh= doit être lancé par =bash=.
+
+* Catalogue (=lisp/mcp/mcp-gtd.el=)
+| Commande                     | Effet                                                                  |
+|------------------------------+------------------------------------------------------------------------|
+| =M-x mcp-gtd-commandes-claude= | commandes =claude mcp add= de tous les serveurs de lecture (=C-u= : plus =gtd-saisie=) |
+| =M-x mcp-gtd-etat=           | quels serveurs sont enregistrés                                        |
+| =M-x mcp-gtd-activer-tous=   | enregistre les serveurs de lecture, pour un test depuis Emacs (=C-u= : tous) |
+| =M-x mcp-gtd-desactiver-tous= | les retire                                                            |
 
 * Exemple : WeeklyReview avec l'IA
 1. Je fais ma revue hebdomadaire (capture =w=, vue =ew=).
@@ -75,6 +91,8 @@ Sous Windows (MSYS2/MINGW64), =emacs-mcp-stdio.sh= doit être lancé par =bash=.
 | =lisp/mcp/gtd-audit-mcp.el=           | serveur =gtd-audit=                            | =test/mcp/test-gtd-audit-mcp.el= (8)    |
 | =lisp/mcp/gtd-pilotage-mcp.el=        | serveur =gtd-pilotage=                         | =test/mcp/test-gtd-pilotage-mcp.el= (9) |
 | =lisp/mcp/gtd-revue-mcp.el=           | serveur =gtd-revue=                            | =test/mcp/test-gtd-revue-mcp.el= (6)    |
+| =lisp/mcp/gtd-tags-mcp.el=            | serveur =gtd-tags=                             | =test/mcp/test-gtd-tags-mcp.el= (10)    |
 | =lisp/mcp/gtd-saisie-mcp.el=          | serveur =gtd-saisie=                           | =test/mcp/test-gtd-saisie-mcp.el= (6)   |
+| =lisp/mcp/mcp-gtd.el=                 | catalogue des 5 serveurs                       | =test/mcp/test-mcp-gtd.el= (5)          |
 | =test/stubs/mcp-server-lib.el=        | bouchon de la bibliothèque, pour les tests unitaires | —                                 |
-| =test/integration/integration-mcp.el= | 6 tests JSON-RPC avec la vraie bibliothèque     | si =MCP_SERVER_LIB_DIR= est défini      |
+| =test/integration/integration-mcp.el= | 7 tests JSON-RPC avec la vraie bibliothèque     | si =MCP_SERVER_LIB_DIR= est défini      |

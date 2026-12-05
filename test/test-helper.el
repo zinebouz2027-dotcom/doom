@@ -65,7 +65,8 @@
 ;; d'intégration a déjà chargé la vraie bibliothèque.
 (require 'mcp-server-lib)
 (dolist (m '("mcp/mcp-gtd-commun" "mcp/gtd-audit-mcp" "mcp/gtd-pilotage-mcp"
-             "mcp/gtd-revue-mcp" "mcp/gtd-saisie-mcp"))
+             "mcp/gtd-revue-mcp" "mcp/gtd-tags-mcp" "mcp/gtd-saisie-mcp"
+             "mcp/mcp-gtd"))
   (test-load-module m))
 
 ;; Le hook d'autocommit ne doit pas s'activer pendant les autres tests.
@@ -159,5 +160,30 @@
   "Plist des outils enregistrés pour le serveur ID (bouchon), clé = :id."
   (mapcar (lambda (spec) (cons (plist-get (cdr spec) :id) (cdr spec)))
           (plist-get (gethash id mcp-stub-serveurs) :tools)))
+
+(defmacro with-espaces-perso-pro (&rest body)
+  "BODY avec deux espaces (perso, pro), chacun avec MesProjets.txt et allTag.csv."
+  (declare (indent 0))
+  `(let* ((racine (file-name-as-directory (make-temp-file "espaces-" t)))
+          (perso (file-name-as-directory (expand-file-name "Perso/RoamNotes" racine)))
+          (pro (file-name-as-directory (expand-file-name "Travail/RoamNotes" racine)))
+          (org-directory pro)
+          (gtd-tags-mcp-espaces (list (cons "perso" perso) (cons "pro" pro)))
+          (make-backup-files nil))
+     (test-write-file perso "allTag.csv" "@P;;context\nSport;;tag\n@Bob;bob@x.com;personne\n")
+     (test-write-file perso "MesProjets.txt"
+                      (concat test-mcp-todo
+                              "* PROJET Courir un semi :Sport:\n** OBJECTIF Finir\nOk\n"
+                              "** NEXT Acheter des chaussures :@P:\n"
+                              "* NEXT Appeler Bob :@Bob:\n"))
+     (test-write-file pro "allTag.csv" "@Bob;bob@x.com;personne\n@T;;context\n")
+     (test-write-file pro "MesProjets.txt"
+                      (concat test-mcp-todo
+                              "* PROJET Migration :@T:\n** OBJECTIF Fini\nOk\n"
+                              "** DELEGATED Tests de charge :@Bob:\nSCHEDULED: " (test-date 10) "\n"
+                              "** NEXT Revue avec bob :bob:\n"
+                              "* TOREVIEW " (format-time-string "[%Y-%m-%d %a]") "Réunion\n"
+                              "** NEXT Secret :@Bob:\n"))
+     ,@body))
 
 (provide 'test-helper)

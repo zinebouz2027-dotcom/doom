@@ -74,3 +74,12 @@
                       "capturer" 5 '(("modele" . "n") ("texte" . "Via JSON-RPC")))
                      "gtd-saisie")
       (should (string-match-p "^\\*\\* NEXT Via JSON-RPC$" (test-mcp-contenu "Tmp/AClasser.txt"))))))
+
+(ert-deftest integ-mcp/tags-perso-pro ()
+  (with-espaces-perso-pro
+    (integ-avec-serveur gtd-tags-mcp-enable gtd-tags-mcp-disable
+      (let ((txt (integ-texte (integ-requete (mcp-server-lib-create-tools-call-request
+                                              "rechercher_tag" 6 '(("tag" . "@Bob") ("espace" . "tous")))
+                                             "gtd-tags"))))
+        (should (string-match-p "^perso|NEXT|Appeler Bob" txt))
+        (should (string-match-p "^pro|DELEGATED|Tests de charge" txt))))))

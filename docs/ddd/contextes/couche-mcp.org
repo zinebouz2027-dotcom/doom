@@ -15,6 +15,7 @@ Ce n'est pas un sous-domaine : c'est une *couche application*, avec la relation 
 | =gtd-audit=    | [[file:coeur/audit-gtd.org][AuditFormel]]       | lecture            |
 | =gtd-pilotage= | [[file:coeur/pilotage-agenda.org][Pilotage]] + [[file:soutien/referentiel-tags.org][Référentiel des tags]] | lecture |
 | =gtd-revue=    | [[file:coeur/revue-critique-ia.org][Revue critique (AuditIA)]] | lecture   |
+| =gtd-tags=     | [[file:soutien/referentiel-tags.org][Référentiel des tags]], à travers les espaces perso et pro | lecture |
 | =gtd-saisie=   | [[file:soutien/capture-journal.org][Capture]] + [[file:soutien/ingestion-inboxmail.org][Ingestion InboxMail]] | *écriture* |
 
 Critère de découpage : un serveur par contexte qui a un service à publier ; les génériques et le
@@ -23,7 +24,7 @@ pour qu'un interrupteur unique couvre toute écriture.
 
 * Invariants
 - INV-MCP-1 :: aucune règle métier dans la couche : elle appelle le code des contextes.
-- INV-MCP-2 :: périmètre limité à =org-directory= (=mcp-gtd-commun-fichier=).
+- INV-MCP-2 :: périmètre limité à =org-directory= (=mcp-gtd-commun-fichier=) ; seul =gtd-tags= lit aussi l'autre espace, uniquement par les chemins déclarés dans =gtd-tags-mcp-espaces=, jamais par un chemin donné par le client.
 - INV-MCP-3 :: =ExclusionToReview= : aucun titre ni contenu sous un =HeadingToReview= n'est renvoyé.
 - INV-MCP-4 :: pas d'outil d'évaluation de code ; les outils de lecture sont annotés =read-only=.
 - INV-MCP-5 :: toute écriture est suivie d'une sauvegarde (AuditFormel et commit git).
