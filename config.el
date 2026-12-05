@@ -4,6 +4,7 @@
 ;; sync' after modifying this file!
 ;;
 ;; Ce fichier ne fait que charger les modules de lisp/, DANS UN ORDRE PRÉCIS.
+;; lisp/ est organisé par sous-domaine (voir README.org et docs/ddd/).
 ;;
 ;; ┌──────────────────────────────────────────────────────────────────────────┐
 ;; │ L'ORDRE COMPTE. La configuration se déroule en deux phases séparées par   │
@@ -24,23 +25,33 @@
 
 ;;;; ── Phase 1 : avant le chargement d'Org ──────────────────────────────────
 
-(load! "lisp/my-log")          ; journal de démarrage (fonction `mylog')
-(load! "lisp/my-env")          ; MY_ENV, répertoires, thème, mode lecture seule
-(load! "lisp/my-ui")           ; polices, affichage, fenêtre
-(load! "lisp/my-editing")      ; comportement de l'édition
-(load! "lisp/my-org")          ; réglages Org de base
-(load! "lisp/my-agenda")       ; vues d'agenda personnalisées
-(load! "lisp/my-navigation")   ; dogears, raccourcis, accès rapide aux fichiers
-(load! "lisp/my-roam")         ; Org-roam et org-roam-ui
+(load! "lisp/environnement/my-log")          ; journal de démarrage (fonction `mylog')
+(load! "lisp/environnement/my-env")          ; MY_ENV, répertoires, thème, mode lecture seule
+(load! "lisp/poste-de-travail/my-ui")        ; polices, affichage, fenêtre
+(load! "lisp/poste-de-travail/my-editing")   ; comportement de l'édition
+(load! "lisp/noyau/gtd-modele")              ; noyau partagé : groupes de TodoKeyword
+(load! "lisp/noyau/my-org")                  ; réglages Org de base
+(load! "lisp/pilotage/my-agenda")            ; vues d'agenda personnalisées
+(load! "lisp/poste-de-travail/my-navigation") ; dogears, raccourcis, accès rapide aux fichiers
+(load! "lisp/connaissance/my-roam")          ; Org-roam et org-roam-ui
 
 ;;;; ── Phase 2 : après le chargement d'Org ──────────────────────────────────
 
 ;; ⚠ Charge Org (et donc la configuration Org / Org-roam de Doom).
 (require 'org-drill)
 
-(load! "lisp/my-org-late")     ; fichiers Org, org-drill, org-roam (écrase Doom)
-(load! "lisp/my-capture")      ; modèles de capture
-(load! "lisp/my-agenda-tag")   ; agenda à la volée pour un tag (M-p M-a)
-(load! "lisp/my-autocommit")   ; commit git automatique à chaque sauvegarde
-(load! "lisp/gtd-audit")
-(load! "lisp/inbox-mail")   ; nettoyage des inbox
+(load! "lisp/environnement/my-org-late")     ; fichiers Org, org-drill, org-roam (écrase Doom)
+(load! "lisp/capture/my-capture")            ; modèles de capture
+(load! "lisp/pilotage/my-agenda-tag")        ; agenda par TagActeur (M-a / M-A)
+(load! "lisp/versionnement/my-autocommit")   ; commit git automatique à chaque sauvegarde
+(load! "lisp/audit/gtd-audit")               ; AuditFormel (RULE-…)
+(load! "lisp/ingestion/inbox-mail")          ; tri de l'InboxMail
+
+;;;; ── Couche MCP (Open Host Service) ───────────────────────────────────────
+;; Ne démarre rien : définit 4 serveurs que le client MCP active via
+;; emacs-mcp-stdio.sh --init-function=… (voir docs/mcp.org).
+(load! "lisp/mcp/mcp-gtd-commun")
+(load! "lisp/mcp/gtd-audit-mcp")      ; lecture : AuditFormel
+(load! "lisp/mcp/gtd-pilotage-mcp")   ; lecture : Pilotage + Référentiel des tags
+(load! "lisp/mcp/gtd-revue-mcp")      ; lecture : règles et weekly pour l'AuditIA
+(load! "lisp/mcp/gtd-saisie-mcp")     ; ÉCRITURE : Capture + Ingestion InboxMail

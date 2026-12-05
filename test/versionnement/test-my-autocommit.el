@@ -24,7 +24,7 @@
 (ert-deftest my-autocommit/hook-installe ()
   ;; Retiré par test-helper ; on vérifie que le module l'avait bien ajouté.
   (let ((after-save-hook nil))
-    (load (expand-file-name "lisp/my-autocommit" test-root) nil 'nomessage)
+    (load (expand-file-name "lisp/versionnement/my-autocommit" test-root) nil 'nomessage)
     (should (memq 'my/autocommit-after-save after-save-hook))))
 
 (ert-deftest my-autocommit/racine ()

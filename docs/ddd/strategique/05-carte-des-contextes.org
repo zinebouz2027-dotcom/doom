@@ -30,6 +30,7 @@
 ** Relations
 - Shared Kernel « Modèle GTD » :: mots-clés et priorités partagés implicitement par Capture, Pilotage, Audit, Ingestion. *Risque* : aucune définition centrale (~org-todo-keywords~ n'est pas défini dans le code ; les états viennent sans doute des =#+TODO:= des fichiers). Les listes d'états sont dupliquées dans ~gtd-audit--actions~ et ~my/agenda--etats-actions~, et elles *diffèrent* (=SOMEDAY= vs =HABIT=).
 - Partenariat Audit formel / Revue critique :: même vocabulaire, responsabilités disjointes : la forme d'un côté, le sens de l'autre. L'IA ne contredit jamais l'audit formel.
+- Open Host Service (couche MCP) :: 4 serveurs MCP publient les services des contextes cœur et soutien vers les clients IA ; voir [[file:../contextes/couche-mcp.org][couche MCP]].
 - Conformist vers Doom :: l'ordre de chargement en deux phases, séparées par ~(require 'org-drill)~, existe pour écraser les valeurs de Doom (~org-capture-templates~, ~org-default-notes-file~, ~org-roam-node-display-template~). C'est un invariant d'architecture (INV-ARCH-1).
 - Anti-Corruption Layer :: =inbox-mail.el= traduit le format Outlook (signatures, en-têtes « De/Envoyé/Objet », bannières) vers des =NEXT= / =DELEGATED= tagués.
 - Conformist vers allTag.csv :: deux lecteurs indépendants du même fichier, avec des modèles différents (liste de lignes pour l'audit ; table mail → tag pour l'ingestion).

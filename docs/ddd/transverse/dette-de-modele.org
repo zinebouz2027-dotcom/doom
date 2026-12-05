@@ -23,3 +23,6 @@
 - [ ] =RULE-HABIT-AreaUniquementHabitAutorise= : en conflit avec =RULE-AREA-TousTodoKeywordsAutorises= ; à trancher (voir [[file:../contextes/coeur/audit-gtd.org][audit formel]]).
 - [ ] ~gtd-audit-mode~ n'est jamais activé dans =config.el= : l'audit après sauvegarde ne tourne pas.
 - [ ] Les types de tags =place=, =temps= et =context= sont définis mais ne sont utilisés par aucune règle.
+** Résolu (2026-12-05)
+- [X] Listes d'états dupliquées : centralisées dans =lisp/noyau/gtd-modele.el= (=gtd-modele-heading-action=, =gtd-modele-heading-suivi=…), réutilisées par l'audit et l'agenda.
+- [X] Organisation du code : =lisp/= et =test/= sont rangés par sous-domaine.

@@ -50,13 +50,22 @@
   (load (expand-file-name (concat "lisp/" name) test-root) nil 'nomessage)
   (push name test-loaded-modules))
 
-;; Même ordre que config.el.
-(dolist (m '("my-log" "my-env" "my-ui" "my-editing" "my-org" "my-agenda"
-             "my-navigation" "my-roam"))
+;; Même ordre que config.el (lisp/ est organisé par sous-domaine).
+(dolist (m '("environnement/my-log" "environnement/my-env"
+             "poste-de-travail/my-ui" "poste-de-travail/my-editing"
+             "noyau/gtd-modele" "noyau/my-org" "pilotage/my-agenda"
+             "poste-de-travail/my-navigation" "connaissance/my-roam"))
   (test-load-module m))
 (require 'org-drill)
-(dolist (m '("my-org-late" "my-capture" "my-agenda-tag" "my-autocommit"
-             "gtd-audit" "inbox-mail"))
+(dolist (m '("environnement/my-org-late" "capture/my-capture"
+             "pilotage/my-agenda-tag" "versionnement/my-autocommit"
+             "audit/gtd-audit" "ingestion/inbox-mail"))
+  (test-load-module m))
+;; Couche MCP : avec le bouchon test/stubs/mcp-server-lib.el, sauf si le test
+;; d'intégration a déjà chargé la vraie bibliothèque.
+(require 'mcp-server-lib)
+(dolist (m '("mcp/mcp-gtd-commun" "mcp/gtd-audit-mcp" "mcp/gtd-pilotage-mcp"
+             "mcp/gtd-revue-mcp" "mcp/gtd-saisie-mcp"))
   (test-load-module m))
 
 ;; Le hook d'autocommit ne doit pas s'activer pendant les autres tests.
@@ -92,5 +101,62 @@
     (make-directory (file-name-directory f) t)
     (with-temp-file f (insert content))
     f))
+
+;;; Fixture GTD pour la couche MCP (test/mcp/)
+
+(defvar org-default-travail-file nil)
+(defvar org-default-notes-file nil)
+(defvar gtd-directory nil)
+
+(defconst test-mcp-todo
+  "#+TODO: TODO NEXT TODELEGATE DELEGATED WAITING SOMEDAY HABIT PROJET AREA OBJECTIF TOREVIEW | DONE\n")
+
+(defun test-mcp-org-dir ()
+  "org-directory temporaire : allTag.csv, MesProjets.txt, Tmp/AClasser.txt, Tmp/InboxMail.txt."
+  (let ((dir (file-name-as-directory (make-temp-file "mcp-gtd-" t))))
+    (test-write-file dir "allTag.csv"
+                     "@Bob;bob@x.com;personne\n@Alice;alice@x.com;personne\nprojet1;;tag\n")
+    (test-write-file
+     dir "MesProjets.txt"
+     (concat test-mcp-todo
+             "* PROJET [#A] Projet actif :projet1:\nDEADLINE: " (test-date 20) "\n"
+             "** OBJECTIF But\nUn corps.\n"
+             "** NEXT Agir avec Bob :Bob:\n"
+             "** DELEGATED Faire relire :@Bob:\nSCHEDULED: " (test-date 10) "\n"
+             "* PROJET Projet sans action\n** OBJECTIF But B\ncorps\n** Note\n"
+             "* TOREVIEW " (format-time-string "[%Y-%m-%d %a %H:%M]") "Réunion\n"
+             "** NEXT Secret sous toreview :@Bob:\n"
+             "* TODO Tag inconnu :inconnu:\n"))
+    (test-write-file dir "Tmp/AClasser.txt" (concat test-mcp-todo "* Inbox\n** NEXT Existant\n* Autre\n"))
+    (test-write-file dir "Tmp/InboxMail.txt"
+                     "** TODO Sujet mail bob@x.com\n*** Body\nBonjour\nTexte utile\n")
+    dir))
+
+(defmacro with-mcp-gtd (&rest body)
+  "Exécute BODY avec un org-directory de test complet et des tags rechargés."
+  (declare (indent 0))
+  `(let* ((org-directory (test-mcp-org-dir))
+          (gtd-directory org-directory)
+          (org-agenda-files (list (expand-file-name "MesProjets.txt" org-directory)
+                                  (expand-file-name "Tmp/AClasser.txt" org-directory)))
+          (org-default-travail-file (expand-file-name "Tmp/AClasser.txt" org-directory))
+          (org-default-notes-file (expand-file-name "Tmp/InboxMail.txt" org-directory))
+          (fab-inbox-alltag-file (expand-file-name "allTag.csv" org-directory))
+          (gtd-revue-mcp-weekly-dir (expand-file-name "WeeklyReview/" org-directory))
+          (make-backup-files nil)
+          my-variable-all-tag gtd-audit--csv-error gtd-audit--csv-loaded)
+     (gtd-audit-load-tags)
+     ,@body))
+
+(defun test-mcp-contenu (relatif)
+  "Contenu du fichier RELATIF à org-directory."
+  (with-temp-buffer
+    (insert-file-contents (expand-file-name relatif org-directory))
+    (buffer-string)))
+
+(defun test-mcp-outils (id)
+  "Plist des outils enregistrés pour le serveur ID (bouchon), clé = :id."
+  (mapcar (lambda (spec) (cons (plist-get (cdr spec) :id) (cdr spec)))
+          (plist-get (gethash id mcp-stub-serveurs) :tools)))
 
 (provide 'test-helper)

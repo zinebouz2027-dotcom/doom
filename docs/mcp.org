@@ -1,0 +1,80 @@
+#+TITLE: Couche MCP du système GTD
+#+STARTUP: content
+
+* En une phrase
+Quatre serveurs MCP tournent *dans mon Emacs* et exposent mes services GTD (audit, pilotage,
+revue, saisie) à un assistant IA. L'IA utilise mes règles ; elle ne les recode pas et ne les contourne pas.
+
+* Principes
+- *Un serveur par groupe de contextes bornés*, séparés selon qu'ils lisent ou écrivent.
+- *Aucune règle métier dans =lisp/mcp/=* : les outils appellent =gtd-audit=, =my-agenda=, =my-capture=, =inbox-mail=.
+- *Périmètre* : seuls les fichiers sous =org-directory= sont accessibles.
+- *=ExclusionToReview=* : rien de ce qui est sous un =HeadingToReview= (notes de réunion) ne sort.
+- *Pas d'outil =eval=* : l'IA ne peut pas exécuter de code arbitraire.
+- *Écriture tracée* : chaque écriture est sauvegardée, ce qui déclenche l'AuditFormel (si =gtd-audit-mode= est actif) et un commit git.
+
+* Les serveurs et leurs outils
+** =gtd-audit= — AuditFormel (lecture)
+| Outil           | Paramètre | Réponse                                         |
+|-----------------+-----------+-------------------------------------------------|
+| =audit_fichier= | =chemin=  | =fichier:ligne\|RULE-…\|explication=, une par ligne |
+| =audit_tous=    | —         | idem pour tous les fichiers GTD, avec un total  |
+| =regles=        | —         | identifiants des règles contrôlées              |
+
+** =gtd-pilotage= — Pilotage et référentiel des tags (lecture)
+| Outil                | Paramètre    | Réponse                                                        |
+|----------------------+--------------+----------------------------------------------------------------|
+| =lister_projets=     | —            | =fichier\|titre\|priorité\|BilanProjet\|DEADLINE=              |
+| =actions_par_acteur= | =tag_acteur= | =état\|titre\|TagActeur ou TagContributeur\|SCHEDULED\|DEADLINE\|fichier= |
+| =chercher_tag=       | =texte=      | =Tag;Mail;TypeTag= (ListeTag)                                  |
+| =vue_agenda=         | =touche=     | texte de la vue =ea=, =ep=, =et=, =ec=, =ew= ou =ed=           |
+
+** =gtd-revue= — AuditIA (lecture)
+| Type      | Nom                      | Contenu                                         |
+|-----------+--------------------------+-------------------------------------------------|
+| outil     | =nom_weekly_courante=    | =WeeklyReview-AAAA-Www.org= de la semaine        |
+| outil     | =weekly_derniere=        | dernière weekly archivée, ou =AUCUNE=            |
+| ressource | =gtd://regles/basic=     | =ReglesAuditGTD-BasicRule.md=                   |
+| ressource | =gtd://regles/ia=        | =ReglesAuditGTD-IA.md=                          |
+| ressource | =gtd://weekly/derniere=  | dernière weekly                                 |
+| ressource | =gtd://weekly/{semaine}= | weekly d'une semaine (=2026-W49=)               |
+Les weeklies sont rangées dans =gtd-directory/WeeklyReview/= (variable =gtd-revue-mcp-weekly-dir=).
+
+** =gtd-saisie= — Capture et Ingestion (*écriture*)
+| Outil              | Paramètres         | Effet                                                   |
+|--------------------+--------------------+---------------------------------------------------------|
+| =capturer=         | =modele=, =texte=  | =t= → =HeadingTodo=, =n= → =HeadingNext=, dans l'Inbox   |
+| =trier_inbox_mail= | —                  | lance =fab/trie-inbox-mail= et renvoie la section Output |
+
+* Installation
+1. =packages.el= contient déjà =(package! mcp-server-lib)=. Lancer =doom sync=, puis redémarrer Emacs.
+2. =M-x mcp-server-lib-install= : installe le script =emacs-mcp-stdio.sh= (son chemin s'affiche).
+3. =M-x mcp-server-lib-start= : démarre l'écoute dans Emacs. Le serveur Emacs (=server-start=) doit tourner.
+4. Déclarer les serveurs auprès du client, par exemple Claude Code. Remplacer =SCRIPT= par le chemin de l'étape 2 :
+#+begin_src sh
+for s in audit pilotage revue; do
+  claude mcp add -s user -t stdio gtd-$s -- SCRIPT --server-id=gtd-$s \
+    --init-function=gtd-$s-mcp-enable --stop-function=gtd-$s-mcp-disable
+done
+# Écriture : à n'ajouter que lorsque j'en ai besoin
+claude mcp add -s user -t stdio gtd-saisie -- SCRIPT --server-id=gtd-saisie \
+  --init-function=gtd-saisie-mcp-enable --stop-function=gtd-saisie-mcp-disable
+#+end_src
+Sous Windows (MSYS2/MINGW64), =emacs-mcp-stdio.sh= doit être lancé par =bash=.
+
+* Exemple : WeeklyReview avec l'IA
+1. Je fais ma revue hebdomadaire (capture =w=, vue =ew=).
+2. Je demande à l'IA : « Fais l'AuditIA de cette semaine ».
+3. L'IA lit =gtd://regles/ia=, =gtd://regles/basic= et la weekly précédente (=gtd-revue=). Elle récupère les faits avec =lister_projets= et =actions_par_acteur= (=gtd-pilotage=), et vérifie la forme avec =audit_tous= (=gtd-audit=). Elle produit le fichier nommé par =nom_weekly_courante=.
+4. Je réponds dans ce fichier et je l'enregistre dans =WeeklyReview/= : la semaine suivante, =weekly_derniere= le retrouvera.
+
+* Code et tests
+| Fichier                               | Contenu                                        | Tests                                   |
+|---------------------------------------+------------------------------------------------+-----------------------------------------|
+| =lisp/mcp/mcp-gtd-commun.el=          | garde-fous, gestion des erreurs, enregistrement | =test/mcp/test-mcp-gtd-commun.el= (8)  |
+| =lisp/mcp/gtd-audit-mcp.el=           | serveur =gtd-audit=                            | =test/mcp/test-gtd-audit-mcp.el= (8)    |
+| =lisp/mcp/gtd-pilotage-mcp.el=        | serveur =gtd-pilotage=                         | =test/mcp/test-gtd-pilotage-mcp.el= (9) |
+| =lisp/mcp/gtd-revue-mcp.el=           | serveur =gtd-revue=                            | =test/mcp/test-gtd-revue-mcp.el= (6)    |
+| =lisp/mcp/gtd-saisie-mcp.el=          | serveur =gtd-saisie=                           | =test/mcp/test-gtd-saisie-mcp.el= (6)   |
+| =test/stubs/mcp-server-lib.el=        | bouchon de la bibliothèque, pour les tests unitaires | —                                 |
+| =test/integration/integration-mcp.el= | 6 tests JSON-RPC avec la vraie bibliothèque     | si =MCP_SERVER_LIB_DIR= est défini      |

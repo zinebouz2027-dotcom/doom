@@ -1,4 +1,4 @@
-;;; test-my-base.el --- my-log, my-env, my-ui, my-editing, my-org, my-roam -*- lexical-binding: t; -*-
+;;; test-my-env.el --- my-log, my-env (profil d'environnement) -*- lexical-binding: t; -*-
 (require 'test-helper)
 
 ;;;; my-log
@@ -43,12 +43,12 @@
     (unwind-protect
         (progn
           (setenv "MY_ENV" my-env) (setenv "MSYSTEM" msystem)
-          (load (expand-file-name "lisp/my-env" test-root) nil 'nomessage)
+          (load (expand-file-name "lisp/environnement/my-env" test-root) nil 'nomessage)
           (setq res (list :org org-directory :tmp org-tmp-directory
                           :theme doom-theme
                           :ro (memq 'my-read-only find-file-hook))))
       (setenv "MY_ENV" old-env) (setenv "MSYSTEM" old-sys)
-      (load (expand-file-name "lisp/my-env" test-root) nil 'nomessage))
+      (load (expand-file-name "lisp/environnement/my-env" test-root) nil 'nomessage))
     res))
 
 (ert-deftest my-env/profil-windows-travail ()
@@ -66,43 +66,3 @@
   (let ((r (test-env-reload "RO" nil)))
     (should (eq (plist-get r :theme) 'doom-one-light))
     (should (plist-get r :ro))))
-
-;;;; my-ui
-(ert-deftest my-ui/reglages ()
-  (should (equal (format "%s" (font-get doom-font :family)) "monospace"))
-  (should (eq 20 (font-get doom-font :size)))
-  (should (null display-line-numbers-type))
-  (should (memq 'toggle-frame-maximized window-setup-hook)))
-
-;;;; my-editing
-(ert-deftest my-editing/reglages ()
-  (should completion-ignore-case)
-  (should (equal completion-styles '(flex)))
-  (should (eq enable-local-variables :all))
-  (should global-auto-revert-mode)
-  (should kill-whole-line))
-
-(ert-deftest my-editing/final-newline-global ()
-  "`require-final-newline' devient buffer-local au setq : il faut setq-default."
-  (should (eq t (default-value 'require-final-newline))))
-
-(ert-deftest my-editing/apostrophe-est-ponctuation ()
-  (with-temp-buffer
-    (text-mode)
-    (should (eq ?. (char-syntax ?'))))
-  (with-temp-buffer
-    (emacs-lisp-mode)
-    (should (eq ?. (char-syntax ?')))))
-
-;;;; my-org
-(ert-deftest my-org/reglages ()
-  (should (eq org-default-priority ?D))
-  (should org-log-into-drawer)
-  (should (eq org-startup-folded 'content))
-  (should (eq 'org-mode (assoc-default "x.txt" auto-mode-alist #'string-match))))
-
-;;;; my-roam
-(ert-deftest my-roam/reglages ()
-  (should (equal org-roam-file-extensions '("org" "txt")))
-  (should org-roam-completion-everywhere)
-  (should org-id-link-to-org-use-id))
