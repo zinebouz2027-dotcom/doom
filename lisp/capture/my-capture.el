@@ -216,6 +216,52 @@
 ;;; my-capture.el ends here
 
 ;;; Transforme les rdv
+;;;; Titres de destination (olp) créés s'ils manquent
+;; Les modèles du Journal visent (file+olp+datetree org-default-point-file "Journal").
+;; Org exige que « * Journal » existe déjà, sinon :
+;;   « Heading not found on level 1: Journal ».
+;; On crée donc les titres manquants de l'olp juste avant la capture.
+
+(defun my/capture--olp-cible (cible)
+  "(FICHIER . OLP) de la destination CIBLE si elle utilise un chemin de titres."
+  (pcase cible
+    (`(,(or 'file+olp 'file+olp+datetree 'file+datetree) ,fichier . ,olp)
+     (when olp
+       (cons (expand-file-name (if (symbolp fichier) (symbol-value fichier) fichier)
+                               org-directory)
+             olp)))))
+
+(defun my/capture-assurer-olp (fichier olp)
+  "Crée dans FICHIER les titres de OLP (liste de chaînes) qui manquent."
+  (with-current-buffer (find-file-noselect fichier)
+    (org-with-wide-buffer
+     (let ((niveau 1) (debut (point-min)) (fin (point-max)) (modifie nil))
+       (dolist (titre olp)
+         (goto-char debut)
+         (if (re-search-forward
+              (format "^\\*\\{%d\\} +%s[ \t]*\\(:.*:\\)?[ \t]*$" niveau (regexp-quote titre))
+              fin t)
+             (progn (beginning-of-line)
+                    (setq debut (point)
+                          fin (save-excursion (org-end-of-subtree t t) (point))))
+           (goto-char fin)
+           (unless (bolp) (insert "\n"))
+           (setq debut (point))
+           (insert (make-string niveau ?*) " " titre "\n")
+           (setq fin (point) modifie t))
+         (setq niveau (1+ niveau)))
+       (when modifie (save-buffer))))))
+
+(defun my/capture--avant-cible (&optional cible &rest _)
+  "Avant de placer la capture : crée les titres d'olp manquants de CIBLE."
+  (pcase (my/capture--olp-cible (or cible (org-capture-get :target)))
+    (`(,fichier . ,olp)
+     (make-directory (file-name-directory fichier) t)
+     (my/capture-assurer-olp fichier olp))))
+
+(with-eval-after-load 'org-capture
+  (advice-add 'org-capture-set-target-location :before #'my/capture--avant-cible))
+
 (defun fpe-paste-personnes ()
   "Colle une liste `NOM, Prénom;` sous forme de liens [[roam:PrénomNOM]]. Ignore le suffixe `(EXT)` placé après le prénom."
   (interactive)

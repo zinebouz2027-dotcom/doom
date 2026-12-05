@@ -7,6 +7,7 @@ Module : =my-capture.el=.
 ** Agrégat : Journal (=journal.txt=, ~org-default-point-file~)
 - Structure :: arbre de dates *hebdomadaire* sous le titre « Journal ».
 - Entrée de journal :: horodatée (=%U=), avec un ID unique (~org-id-uuid~) pour la plupart des modèles.
+- Invariant INV-CAP-2 :: les titres de destination (olp, ex. « Journal ») manquants sont créés juste avant la capture (~my/capture--avant-cible~), sinon Org échoue avec « Heading not found on level 1: Journal ».
 - Invariant INV-CAP-1 :: toute capture de « point » démarre le pointage (=:clock-in t=) et le conserve après validation (=:clock-keep t=).
 
 ** Modèles (fabrique : ~my/capture--point-hebdo~)

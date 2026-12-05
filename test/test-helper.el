@@ -105,6 +105,7 @@
 ;;; Fixture GTD pour la couche MCP (test/mcp/)
 
 (defvar org-default-travail-file nil)
+(defvar org-default-point-file nil)
 (defvar org-default-notes-file nil)
 (defvar gtd-directory nil)
 
