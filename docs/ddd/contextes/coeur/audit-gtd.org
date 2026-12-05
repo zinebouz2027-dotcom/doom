@@ -55,7 +55,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 ** Actions
 | Règle                                           | Énoncé                                                                        | Code |
 |-------------------------------------------------+-------------------------------------------------------------------------------+------|
-| =RULE-TODO-Planification=                       | Un =TODO= n'a *ni* =SCHEDULED= *ni* =DEADLINE= (il n'est pas encore clarifié)  | ❌   |
+| =RULE-TODO-Planification=                       | Un =TODO= n'a *ni* =SCHEDULED= *ni* =DEADLINE= (il n'est pas encore clarifié)  | ✅   |
 | =RULE-NEXT-SansDate=                            | Les dates sont facultatives                                                   | ✅   |
 | =RULE-NEXT-PlanificationFuturObligatoire=       | Chaque date présente est une =DateFutur= (après le dimanche courant)         | ✅   |
 | =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | Exactement un =TagActeur=, tags hérités compris ; les autres types de tags restent autorisés | ✅ |
@@ -79,7 +79,6 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 * Écarts entre la spécification et le code
 | Règle / exigence                            | Spécification                                    | Code actuel                                         | Action                             |
 |---------------------------------------------+--------------------------------------------------+-----------------------------------------------------+------------------------------------|
-| =RULE-TODO-Planification=                   | *interdit* toute date                            | *exige* au moins une date, toutes futures           | Inverser le test                   |
 | =RULE-PROJECT-Deadline=                     | =DEADLINE= ≥ lundi courant obligatoire           | non contrôlé                                        | Ajouter la règle                   |
 | =RULE-HABIT-ScheduledAvecRepetition=        | =SCHEDULED= ou =DEADLINE= avec répéteur          | seul =SCHEDULED= est accepté                        | Accepter aussi =DEADLINE=          |
 | =RULE-HABIT-AreaUniquementHabitAutorise=    | une AREA ne contient que OBJECTIF + HABIT        | non contrôlé                                        | Trancher le conflit d'abord        |

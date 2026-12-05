@@ -105,6 +105,7 @@
 ;;; Fixture GTD pour la couche MCP (test/mcp/)
 
 (defvar org-default-travail-file nil)
+(defvar org-default-point-file nil)
 (defvar org-default-notes-file nil)
 (defvar gtd-directory nil)
 
@@ -127,7 +128,7 @@
              "* TOREVIEW " (format-time-string "[%Y-%m-%d %a %H:%M]") "Réunion\n"
              "** NEXT Secret sous toreview :@Bob:\n"
              "* TODO Tag inconnu :inconnu:\n"))
-    (test-write-file dir "Tmp/AClasser.txt" (concat test-mcp-todo "* Inbox\n** NEXT Existant\n* Autre\n"))
+    (test-write-file dir "Tmp/AClasser.txt" (concat test-mcp-todo "* Inbox\n** TODO Existant\n* Autre\n"))
     (test-write-file dir "Tmp/InboxMail.txt"
                      "** TODO Sujet mail bob@x.com\n*** Body\nBonjour\nTexte utile\n")
     dir))

@@ -4,18 +4,79 @@
 Ce fichier relie les cinq étapes de GTD (*collecter, clarifier, organiser, revoir, agir*) aux commandes,
 aux mots-clés et aux règles du système. Vocabulaire : [[file:03-langage-omnipresent.org][langage omniprésent]].
 
-* Vue d'ensemble
+* Vue d'ensemble : le flux GTD et ses TodoKeyword
+Chaque étape GTD est représentée par une boîte qui indique les =TodoKeyword= qu'elle *produit*
+(⟶ =KEYWORD=), les commandes et les règles de l'AuditFormel qui la gardent.
+
 #+begin_src text
- COLLECTER        CLARIFIER              ORGANISER                      REVOIR                 AGIR
- ─────────        ─────────              ─────────                      ──────                 ────
- capture t ─┐                       ┌──► NEXT ──────────────┐
- capture n ─┤                       ├──► TODELEGATE ─► DELEGATED ─┐     Revue quotidienne      vues ea/ep/et
- InboxMail ─┼─► TODO ─► (actionnable ?)├──► WAITING ─────────────┤──►  (D, *GTD-Error*)  ──►  NEXT ─► DONE
- points T*/p ─► TOREVIEW ───────────┤   ├──► PROJET (+OBJECTIF) ──┤     Revue hebdomadaire
-                                     │   ├──► HABIT (récurrent) ──┘     (w, vue ew, Audit IA)
-                                     │   ├──► SOMEDAY
-                                     └───┴──► Référence / suppression / REVU [date]
+┌─────────────────────────────┐
+│ 1. COLLECTER                │  « tout ce qui occupe l'esprit entre dans le système »
+│ capture t, n · T*, p, f     │
+│ fab/trie-inbox-mail (mails) │
+│ MCP : capturer              │
+├─────────────────────────────┤
+│ ⟶ TODO      (Inbox)         │  RULE-TODO-Planification : AUCUNE date
+│ ⟶ TOREVIEW  (Journal)       │  RULE-TOREVIEW-Format / DateReview : clarifier dans la semaine
+│ ⟶ NEXT / DELEGATED (mails)  │
+└──────────────┬──────────────┘
+               ▼
+┌─────────────────────────────┐
+│ 2. CLARIFIER                │  « qu'est-ce que c'est ? est-ce actionnable ? »
+│ DailyReview (D) · WeeklyReview (w) · vue ew
+└──────────────┬──────────────┘
+      ┌────────┴───────────────────────────────────────────┐
+      │ non actionnable                                     │ actionnable
+      ▼                                                     ▼
+┌───────────────────────────┐       ┌───────────────────────────────────────────────────┐
+│ ⟶ (supprimé)              │       │ plusieurs actions ?                                │
+│ ⟶ FichierReference / roam │       │   oui ⟶ PROJET + OBJECTIF (1er enfant, corps)      │
+│ ⟶ SOMEDAY  (sans date)    │       │          RULE-PROJECT-ObjectifUniqueEnPremier      │
+│ ⟶ REVU [date] (TOREVIEW   │       │          RULE-PROJECT-Deadline                     │
+│      relu, M-A)           │       │   non ⟶ une seule action :                         │
+└───────────────────────────┘       │     < 2 min        ⟶ la faire ⟶ DONE               │
+                                    │     moi            ⟶ NEXT (date future ou aucune)  │
+                                    │     à confier      ⟶ TODELEGATE ⟶ DELEGATED        │
+                                    │       (autorité)      TagActeur unique + date      │
+                                    │     j'attends      ⟶ WAITING                       │
+                                    │       (sans autorité) TagActeur unique + date      │
+                                    │     récurrent      ⟶ HABIT (répéteur +1w…)         │
+                                    └─────────────────────────┬─────────────────────────┘
+                                                              ▼
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│ 3. ORGANISER        « ranger au bon endroit, au bon niveau »                          │
+│   AREA ─► OBJECTIF                       FichierMesProjets                           │
+│     ├─► HABIT                            RULE-AREA-ObjectifUniqueEnPremier           │
+│     └─► PROJET ─► OBJECTIF               RULE-PROJECT-SansAreaEnfant                 │
+│              ├─► NEXT · TODELEGATE · DELEGATED · WAITING · SOMEDAY  (HeadingAction)  │
+│              └─► HABIT                   RULE-HABIT-ProjetPasUniquementHabit         │
+│   Tags : TagActeur @Nom · TagContributeur Nom · TagContext @P @T · TagTemps @10min   │
+└──────────────────────────────────────────┬───────────────────────────────────────────┘
+                                           ▼
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│ 4. REVOIR           « garder le système fiable »                                     │
+│   à chaque sauvegarde : AuditFormel (*GTD-Error*, MCP gtd-audit)                     │
+│   chaque jour     : DailyReview  — NEXT du jour, DELEGATED/WAITING échus, TOREVIEW   │
+│   par personne    : M-a / M-A    — tout @Nom ; TOREVIEW sous Journal ⟶ REVU [date]   │
+│   chaque semaine  : WeeklyReview — TODO ⟶ clarifiés, PROJET sans NEXT, SOMEDAY       │
+│                     puis AuditIA (MCP gtd-revue) : ProjetActif / Inactif / Ferme     │
+└──────────────────────────────────────────┬───────────────────────────────────────────┘
+                                           ▼
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│ 5. AGIR             « choisir et faire »                                             │
+│   vues ea / ep / et (Eisenhower) · ed (détente) · TagContext                         │
+│   NEXT ─► DONE    DELEGATED / WAITING ─► relance (SCHEDULED) ─► DONE ou NEXT         │
+│   HABIT ─► DONE ─► replanifié par le répéteur      PROJET ─► DONE (ProjetFerme)      │
+└──────────────────────────────────────────────────────────────────────────────────────┘
 #+end_src
+
+** Récapitulatif : étape → TodoKeyword
+| Étape        | TodoKeyword produits ou traités                                 | Gardé par                                         |
+|--------------+-----------------------------------------------------------------+---------------------------------------------------|
+| 1. Collecter | =TODO=, =TOREVIEW= (et =NEXT= / =DELEGATED= via InboxMail)      | =RULE-TODO-Planification=, =RULE-TOREVIEW-Format= |
+| 2. Clarifier | =TODO= → =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY=, =HABIT=, =PROJET= ; =TOREVIEW= → =REVU [date]= | règles de chaque TodoKeyword |
+| 3. Organiser | =AREA=, =OBJECTIF=, =PROJET=, =HeadingAction=, =HABIT=          | =RULE-AREA-…=, =RULE-PROJECT-…=, =RULE-OBJECTIF-…=, =RULE-TAG-…= |
+| 4. Revoir    | tous ; en priorité =TODO=, =TOREVIEW=, =DELEGATED=, =WAITING=   | AuditFormel + AuditIA                             |
+| 5. Agir      | =NEXT=, =HABIT=, relances de =DELEGATED= / =WAITING= → =DONE=   | —                                                 |
 
 * 1. Collecter
 | Source              | Commande                        | Résultat                                      | Contexte borné     |

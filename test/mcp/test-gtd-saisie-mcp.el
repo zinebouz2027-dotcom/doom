@@ -7,7 +7,7 @@
                             (gtd-saisie-mcp-capturer "t" "Appeler Bob")))
     (let ((c (test-mcp-contenu "Tmp/AClasser.txt")))
       ;; sous Inbox, après l'existant, avant « * Autre »
-      (should (string-match-p "\\* Inbox\n\\*\\* NEXT Existant\n\\*\\* TODO Appeler Bob\n\\[[^]]+\\] capturé via MCP\n\\* Autre" c)))
+      (should (string-match-p "\\* Inbox\n\\*\\* TODO Existant\n\\*\\* TODO Appeler Bob\n\\[[^]]+\\] capturé via MCP\n\\* Autre" c)))
     (should-not (find-buffer-visiting (expand-file-name "Tmp/AClasser.txt" org-directory)))))
 
 (ert-deftest gtd-saisie-mcp/capturer-next-texte-nettoye ()

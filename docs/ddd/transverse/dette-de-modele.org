@@ -17,7 +17,7 @@
 - [ ] =inbox-mail.el= fait ~(provide 'fab-inbox-mail)~ alors que le fichier s'appelle =inbox-mail.el=.
 
 ** Écarts entre les références et le code (2026-12-05)
-- [ ] =RULE-TODO-Planification= : la référence *interdit* les dates, le code les *exige*.
+- [X] =RULE-TODO-Planification= : corrigé, un =HeadingTodo= daté est maintenant une violation (2026-12-05).
 - [ ] =RULE-PROJECT-Deadline= : non implémentée.
 - [ ] =RULE-HABIT-ScheduledAvecRepetition= : =DEADLINE= avec répéteur refusé à tort.
 - [ ] =RULE-HABIT-AreaUniquementHabitAutorise= : en conflit avec =RULE-AREA-TousTodoKeywordsAutorises= ; à trancher (voir [[file:../contextes/coeur/audit-gtd.org][audit formel]]).

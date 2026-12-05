@@ -64,3 +64,63 @@
 
 (ert-deftest my-capture/raccourci ()
   (should (eq (global-key-binding (kbd "M-p")) 'fpe-paste-personnes)))
+
+;;;; Titres de destination créés s'ils manquent (« Heading not found on level 1: Journal »)
+
+(defmacro with-journal (contenu &rest body)
+  (declare (indent 1))
+  `(let* ((dir (file-name-as-directory (make-temp-file "journal-" t)))
+          (org-directory dir)
+          (org-default-point-file (expand-file-name "journal.txt" dir)))
+     (when ,contenu (with-temp-file org-default-point-file (insert ,contenu)))
+     (unwind-protect (progn ,@body)
+       (let ((b (find-buffer-visiting org-default-point-file)))
+         (when b (with-current-buffer b (set-buffer-modified-p nil)) (kill-buffer b))))))
+
+(defun test-journal-contenu ()
+  (with-temp-buffer (insert-file-contents org-default-point-file) (buffer-string)))
+
+(ert-deftest my-capture/olp-cible ()
+  (let ((org-directory "/tmp/") (org-default-point-file "/tmp/j.txt"))
+    (should (equal (my/capture--olp-cible '(file+olp+datetree org-default-point-file "Journal"))
+                   '("/tmp/j.txt" "Journal")))
+    (should (equal (my/capture--olp-cible '(file+datetree org-default-point-file "Journal"))
+                   '("/tmp/j.txt" "Journal")))
+    (should-not (my/capture--olp-cible '(file+datetree org-default-point-file)))
+    (should-not (my/capture--olp-cible '(file+headline "x.txt" "Inbox")))))
+
+(ert-deftest my-capture/journal-cree-s-il-manque ()
+  (with-journal "#+TODO: TODO | DONE\n* Autre\n** Journal\n"
+    (my/capture--avant-cible '(file+olp+datetree org-default-point-file "Journal"))
+    (let ((c (test-journal-contenu)))
+      (should (string-match-p "^\\* Journal$" c))
+      (should (string-match-p "\\`#\\+TODO: TODO | DONE\n\\* Autre\n\\*\\* Journal\n" c)))))
+
+(ert-deftest my-capture/journal-existant-intact ()
+  (with-journal "* Journal :tag:\n** 2026\n* Fin\n"
+    (my/capture--avant-cible '(file+olp+datetree org-default-point-file "Journal"))
+    (should (equal "* Journal :tag:\n** 2026\n* Fin\n" (test-journal-contenu)))))
+
+(ert-deftest my-capture/journal-fichier-absent ()
+  (with-journal nil
+    (my/capture--avant-cible '(file+olp+datetree org-default-point-file "Journal"))
+    (should (equal "* Journal\n" (test-journal-contenu)))))
+
+(ert-deftest my-capture/olp-sur-plusieurs-niveaux ()
+  (with-journal "* A\n* B\n"
+    (my/capture-assurer-olp org-default-point-file '("B" "C"))
+    (should (equal "* A\n* B\n** C\n" (test-journal-contenu)))))
+
+(ert-deftest my-capture/capture-reelle-dans-un-journal-vide ()
+  "Bout en bout : le modèle « Sd » (Detente) ne lève plus « not found on level 1 »."
+  (with-journal ""
+    (require 'org-capture) (require 'org-clock)
+    (let ((org-clock-persist nil))
+      (org-capture nil "Sd")
+      (when (org-clocking-p) (org-clock-out nil t))
+      (org-capture-finalize)
+      (when (org-clocking-p) (org-clock-out nil t))
+      (let ((c (test-journal-contenu)))
+        (should (string-match-p "^\\* Journal$" c))
+        (should (string-match-p "^\\*\\* [0-9]\\{4\\}$" c))
+        (should (string-match-p "Detente" c))))))
