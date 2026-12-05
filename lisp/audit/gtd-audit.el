@@ -150,8 +150,10 @@
         (when (cl-some (lambda (stamp) (not (gtd-audit--future-p stamp week))) stamps)
           (push (gtd-audit--issue node "RULE-NEXT-PlanificationFuturObligatoire" "Date non future") issues)))
        ((equal todo "TODO")
-        (unless (and stamps (cl-every (lambda (stamp) (gtd-audit--future-p stamp week)) stamps))
-          (push (gtd-audit--issue node "RULE-TODO-Planification" "Date future obligatoire") issues)))
+        ;; HeadingTodo = élément capturé, pas encore clarifié : aucune date.
+        (when stamps
+          (push (gtd-audit--issue node "RULE-TODO-Planification"
+                                  "SCHEDULED et DEADLINE interdits (TODO non clarifie)") issues)))
        ((member todo '("WAITING" "DELEGATED" "TODELEGATE"))
         (unless gtd-audit--csv-error
           (unless (= 1 (length (cl-remove-if-not #'gtd-audit--actor-p (gtd-audit--tags node nil))))

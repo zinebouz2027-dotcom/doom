@@ -70,7 +70,12 @@
   (should (member "RULE-NEXT-PlanificationFuturObligatoire"
                   (test-gtd-rules (concat "* NEXT a\nSCHEDULED: " (test-date -3) "\n"))))
   (should-not (test-gtd-rules "* NEXT sans date\n"))
-  (should (member "RULE-TODO-Planification" (test-gtd-rules "* TODO a\n"))))
+  ;; RULE-TODO-Planification : un HeadingTodo n'a ni SCHEDULED ni DEADLINE.
+  (should-not (test-gtd-rules "* TODO a\n"))
+  (should (member "RULE-TODO-Planification"
+                  (test-gtd-rules (concat "* TODO a\nSCHEDULED: " (test-date 10) "\n"))))
+  (should (member "RULE-TODO-Planification"
+                  (test-gtd-rules (concat "* TODO a\nDEADLINE: " (test-date -2) "\n")))))
 
 (ert-deftest gtd-audit/waiting ()
   (let ((r (test-gtd-rules "* WAITING a\n")))
@@ -97,7 +102,7 @@
 
 (ert-deftest gtd-audit/rendu-du-buffer-erreurs ()
   (with-gtd
-   (with-org-buffer "* TODO a\n"
+   (with-org-buffer (concat "* TODO a\nSCHEDULED: " (test-date 10) "\n")
      (gtd-audit-buffer)
      (with-current-buffer "*GTD-Error*"
        (should (eq major-mode 'gtd-audit-error-mode))
