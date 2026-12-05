@@ -6,6 +6,8 @@
 (defvar mcp-stub-serveurs (make-hash-table :test #'equal)
   "id du serveur → plist passée à `mcp-server-lib-register-server'.")
 
+(defvar mcp-server-lib-install-directory user-emacs-directory)
+
 (define-error 'mcp-server-lib-tool-error "MCP tool error" 'user-error)
 (define-error 'mcp-server-lib-resource-error "MCP resource error")
 

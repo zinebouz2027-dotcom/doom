@@ -48,10 +48,12 @@
 (load! "lisp/ingestion/inbox-mail")          ; tri de l'InboxMail
 
 ;;;; ── Couche MCP (Open Host Service) ───────────────────────────────────────
-;; Ne démarre rien : définit 4 serveurs que le client MCP active via
+;; Ne démarre rien : définit 5 serveurs que le client MCP active via
 ;; emacs-mcp-stdio.sh --init-function=… (voir docs/mcp.org).
 (load! "lisp/mcp/mcp-gtd-commun")
 (load! "lisp/mcp/gtd-audit-mcp")      ; lecture : AuditFormel
 (load! "lisp/mcp/gtd-pilotage-mcp")   ; lecture : Pilotage + Référentiel des tags
 (load! "lisp/mcp/gtd-revue-mcp")      ; lecture : règles et weekly pour l'AuditIA
+(load! "lisp/mcp/gtd-tags-mcp")       ; lecture : tags dans MesProjets perso et pro
 (load! "lisp/mcp/gtd-saisie-mcp")     ; ÉCRITURE : Capture + Ingestion InboxMail
+(load! "lisp/mcp/mcp-gtd")            ; catalogue : M-x mcp-gtd-commandes-claude

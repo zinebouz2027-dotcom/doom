@@ -1,54 +1,132 @@
 #+TITLE: Doom Emacs — un système GTD piloté par le Domain
+#+STARTUP: content
 
-Ma configuration Doom Emacs pour organiser mon travail selon *GTD* (Getting Things Done)
-dans Org mode. Le code est organisé selon le *Domain-Driven Design* (DDD), et il est ouvert
-aux assistants IA grâce au *Model Context Protocol* (MCP).
+Ma configuration Doom Emacs pour organiser mon travail et ma vie personnelle selon *GTD*
+(/Getting Things Done/, David Allen) dans Org mode.
+- Le code est organisé selon le *Domain-Driven Design* (DDD) : un dossier par sous-domaine.
+- Mes règles GTD sont *vérifiées automatiquement*.
+- Le système est ouvert aux assistants IA grâce au *Model Context Protocol* (MCP).
 
 * Ce que je veux faire
 1. *Capturer sans friction* : tâches, réunions, revues, mails Outlook, avec pointage du temps automatique.
-2. *Garantir l'intégrité de mon système* : à chaque sauvegarde, un *AuditFormel* vérifie mes règles. Chaque =HeadingProjet= a un =HeadingObjectif=, chaque =HeadingDelegated= a un seul =TagActeur= et une date…
-3. *Piloter mon attention* : matrice d'Eisenhower, revue hebdomadaire, vue par personne.
-4. *Faire relire mon système par une IA* : pendant la WeeklyReview, un agent joue le *partenaire critique*. Il juge le *sens* de mes projets et objectifs, jamais la forme, que l'AuditFormel contrôle déjà.
+2. *Garantir l'intégrité de mon système* : à chaque sauvegarde, un *AuditFormel* vérifie mes règles formelles.
+3. *Piloter mon attention* : matrice d'Eisenhower, revue hebdomadaire, revue par personne.
+4. *Faire relire mon système par une IA* : pendant la WeeklyReview, un agent joue le *partenaire critique*. Il juge le *sens* de mes projets et objectifs ; la forme, c'est l'AuditFormel qui la contrôle.
 5. *Ne jamais perdre une donnée* : un commit git automatique à chaque sauvegarde.
 
-L'IA ne lit pas mes fichiers en vrac : elle passe par des *serveurs MCP* qui appellent mes propres
-règles en Emacs Lisp. Les règles restent donc à un seul endroit, et ce que l'IA voit est vérifié.
+* Mon implémentation de GTD
+** Les niveaux (horizons GTD)
+#+begin_src text
+AREA            responsabilité permanente, sans fin            (horizon 2)
+ ├─ OBJECTIF    où arriver : résultat mesurable, 1er enfant obligatoire
+ ├─ HABIT       comportement récurrent (répéteur +1w, .+1d…)
+ └─ PROJET      résultat fini, avec une DEADLINE                (horizon 1)
+     ├─ OBJECTIF   1er enfant obligatoire, corps non vide, sans date
+     ├─ NEXT · TODELEGATE · DELEGATED · WAITING · SOMEDAY      (HeadingAction, horizon 0)
+     └─ HABIT
+#+end_src
 
-* Organisation par sous-domaine
-| Dossier                        | Sous-domaine (type)                  | Rôle                                                       |
-|--------------------------------+--------------------------------------+------------------------------------------------------------|
-| =lisp/audit/=                  | AuditFormel (*cœur*)                 | Règles =RULE-…= vérifiées à chaque sauvegarde               |
-| =lisp/pilotage/=               | Pilotage de l'attention (*cœur*)     | Vues d'agenda, =BilanProjet=, revue par =TagActeur=         |
-| — (référentiels dans =docs/=)  | Revue critique / AuditIA (*cœur*)    | L'agent IA de la WeeklyReview                               |
-| =lisp/capture/=                | Capture et Journal (soutien)         | Modèles de capture, journal hebdomadaire                    |
-| =lisp/ingestion/=              | Ingestion InboxMail (soutien)        | Mails Outlook → =HeadingNext= ou =HeadingDelegated=          |
-| =lisp/environnement/=          | Profil d'environnement (soutien)     | Chemins selon le poste (Windows ou Linux, perso ou travail) |
-| =lisp/noyau/=                  | Noyau partagé                        | Groupes de =TodoKeyword= (=HeadingAction=…), réglages Org   |
-| =lisp/versionnement/=          | Versionnement (générique)            | Commit git automatique                                     |
-| =lisp/connaissance/=           | Connaissance (générique)             | Org-roam, org-drill                                        |
-| =lisp/poste-de-travail/=       | Poste de travail (générique)         | Interface, édition, navigation                             |
-| =lisp/mcp/=                    | Couche MCP                           | 4 serveurs MCP (voir ci-dessous)                           |
+** Les TodoKeyword et leurs règles
+Ligne à mettre en tête de chaque fichier GTD :
+=#+TODO: TODO NEXT TODELEGATE DELEGATED WAITING SOMEDAY HABIT PROJET AREA OBJECTIF TOREVIEW | DONE=
 
+| TodoKeyword  | Signification GTD                                                    | Règles formelles (extrait)                              |
+|--------------+----------------------------------------------------------------------+---------------------------------------------------------|
+| =TODO=       | capturé, *pas encore clarifié* (Inbox)                               | *aucune* date                                           |
+| =NEXT=       | prochaine action physique, exécutable maintenant                     | date facultative ; si elle est présente, après cette semaine |
+| =TODELEGATE= | délégation qui reste à faire                                         | un seul TagActeur =@Nom= + une date                     |
+| =DELEGATED=  | confié à quelqu'un *sur qui j'ai autorité* (=SCHEDULED= = relance)   | un seul TagActeur + une date                            |
+| =WAITING=    | j'attends quelqu'un *sur qui je n'ai pas autorité*                   | un seul TagActeur + une date                            |
+| =SOMEDAY=    | peut-être un jour, sans engagement                                   | aucune date                                             |
+| =HABIT=      | récurrent                                                            | =SCHEDULED= ou =DEADLINE= avec répéteur                 |
+| =PROJET=     | résultat qui demande plusieurs actions                               | =OBJECTIF= en premier ; au moins un HeadingAction ; pas d'=AREA= dessous |
+| =AREA=       | domaine de responsabilité                                            | =OBJECTIF= unique en premier                            |
+| =OBJECTIF=   | résultat attendu d'un =PROJET= ou d'une =AREA=                       | corps non vide, sans date, sans enfant                  |
+| =TOREVIEW=   | note de réunion à clarifier (Journal)                                | titre =[date]texte= daté de la semaine ; son contenu n'est pas audité |
+| =DONE=       | terminé                                                              | —                                                       |
+Les règles complètes sont dans [[file:docs/ddd/references/ReglesAuditGTD-BasicRule.md][ReglesAuditGTD-BasicRule.md]].
+Les règles pas encore codées (=RULE-PROJECT-Deadline=, =DEADLINE= avec répéteur pour =HABIT=…) sont listées dans [[file:docs/ddd/transverse/dette-de-modele.org][la dette de modèle]].
+
+** Les tags
+- =@Nom= = *TagActeur* : la personne responsable de l'action. =Nom= sans =@= = *TagContributeur* : une personne associée.
+- =@P= / =@T= = contexte perso ou travail ; =@Detente=, =@10min=, =@20min=… pour choisir quoi faire selon le temps disponible.
+- Tout tag doit être déclaré dans =allTag.csv= (=Tag;Mail;TypeTag;=). Le mail sert à transformer les mails Outlook en délégations.
+
+** Le flux GTD dans Emacs
+| Étape        | Ce que je fais                                                   | Commandes                                                   |
+|--------------+------------------------------------------------------------------+-------------------------------------------------------------|
+| 1. Collecter | tâche → =TODO= ; réunion → =TOREVIEW= ; mails → =NEXT= ou =DELEGATED= | capture =t=, =n=, =T*=, =p=, =f= ; =fab/trie-inbox-mail=  |
+| 2. Clarifier | chaque =TODO= / =TOREVIEW= devient une action, un projet, une référence, ou il est supprimé | DailyReview =D=, WeeklyReview =w=      |
+| 3. Organiser | ranger sous la bonne =AREA= / le bon =PROJET=, poser tags et dates | =MesProjets.txt=                                           |
+| 4. Revoir    | audit à chaque sauvegarde ; revue quotidienne, par personne, hebdomadaire ; AuditIA | =*GTD-Error*=, vues =ew=, =M-a= / =M-A=     |
+| 5. Agir      | choisir selon le contexte et la priorité                         | vues =ea=, =ep=, =et= (Eisenhower), =ed= (détente)          |
+Graphique détaillé : [[file:docs/ddd/strategique/06-processus-gtd.org][processus GTD]].
+
+** Deux espaces : perso et pro
+Le profil est choisi par la variable d'environnement =MY_ENV= (=PERSO= ou non), et le système par =MSYSTEM= (Windows/MINGW64 ou Linux). Chaque espace a son =RoamNotes/= avec son =MesProjets.txt= et son =allTag.csv=. Seul le serveur MCP =gtd-tags= cherche dans les deux espaces à la fois.
+
+** Deux audits complémentaires
+| AuditFormel (Emacs)                       | AuditIA (agent, WeeklyReview)                         |
+|-------------------------------------------+-------------------------------------------------------|
+| la forme : structure, dates, tags         | le sens : cohérence, pertinence, charge               |
+| déterministe, à chaque sauvegarde         | interprétatif, une fois par semaine                   |
+| une violation est une erreur              | une observation est une question à discuter           |
+| [[file:docs/ddd/references/ReglesAuditGTD-BasicRule.md][BasicRule]] | [[file:docs/ddd/references/ReglesAuditGTD-IA.md][Référentiel de l'AuditIA]] |
+
+* Organisation du code par sous-domaine
+| Dossier                   | Sous-domaine (type)                  | Rôle                                                        |
+|---------------------------+--------------------------------------+-------------------------------------------------------------|
+| =lisp/audit/=             | AuditFormel (*cœur*)                 | règles =RULE-…= vérifiées dans =*GTD-Error*=                |
+| =lisp/pilotage/=          | Pilotage de l'attention (*cœur*)     | vues d'agenda, =BilanProjet=, revue par =TagActeur=          |
+| (=docs/ddd/references/=)  | Revue critique / AuditIA (*cœur*)    | référentiel de l'agent IA                                   |
+| =lisp/capture/=           | Capture et Journal (soutien)         | modèles de capture, Journal hebdomadaire                    |
+| =lisp/ingestion/=         | Ingestion InboxMail (soutien)        | mails Outlook → =NEXT= ou =DELEGATED=                       |
+| =lisp/environnement/=     | Profil d'environnement (soutien)     | chemins selon le poste et l'espace                          |
+| =lisp/noyau/=             | Noyau partagé                        | groupes de =TodoKeyword= (=HeadingAction=…), réglages Org   |
+| =lisp/versionnement/=     | Versionnement (générique)            | commit git automatique                                     |
+| =lisp/connaissance/=      | Connaissance (générique)             | Org-roam, org-drill                                        |
+| =lisp/poste-de-travail/=  | Poste de travail (générique)         | interface, édition, navigation                             |
+| =lisp/mcp/=               | Couche MCP                           | 5 serveurs MCP                                             |
 Les tests suivent la même arborescence : =test/<sous-domaine>/=.
 
 * Les serveurs MCP
-| Serveur        | Pour quoi faire                                                              | Écrit ? |
-|----------------+------------------------------------------------------------------------------+---------|
-| =gtd-audit=    | Lister les violations de mes règles formelles                                 | non     |
-| =gtd-pilotage= | Projets et leur bilan, actions d'une personne, vues d'agenda, tags            | non     |
-| =gtd-revue=    | Donner à l'agent IA ses référentiels et la WeeklyReview précédente            | non     |
-| =gtd-saisie=   | Capturer dans l'Inbox, trier l'InboxMail                                      | *oui*   |
-Installation et utilisation : [[file:docs/mcp.org][docs/mcp.org]].
+L'IA ne lit pas mes fichiers en vrac : elle passe par des serveurs MCP qui tournent *dans mon Emacs* et
+appellent mes propres fonctions Emacs Lisp. Les règles restent à un seul endroit, et ce que l'IA voit est vérifié.
+
+| Serveur        | Outils et ressources                                                        | Écrit ? |
+|----------------+-----------------------------------------------------------------------------+---------|
+| =gtd-audit=    | =audit_fichier=, =audit_tous=, =regles=                                     | non     |
+| =gtd-pilotage= | =lister_projets=, =actions_par_acteur=, =chercher_tag=, =vue_agenda=         | non     |
+| =gtd-revue=    | =weekly_derniere=, =nom_weekly_courante= ; ressources =gtd://regles/…=, =gtd://weekly/…= | non |
+| =gtd-tags=     | =espaces=, =rechercher_tag=, =lister_tags= : MesProjets *perso et pro*       | non     |
+| =gtd-saisie=   | =capturer= (=t=, =n=), =trier_inbox_mail=                                   | *oui*   |
+
+Garde-fous communs à tous les serveurs :
+- seuls les fichiers GTD sont accessibles (=org-directory=, ou les espaces déclarés pour =gtd-tags=) ;
+- rien de ce qui est sous un =TOREVIEW= ne sort ;
+- aucun outil n'exécute de code arbitraire ;
+- un seul serveur écrit, et chaque écriture est sauvegardée, auditée et commitée.
+
+Exemples de demandes à l'IA :
+- « Quelles sont les violations dans MesProjets ? » → =audit_fichier=
+- « Qu'est-ce que j'ai en cours avec @Bob, au travail et en perso ? » → =rechercher_tag= (=espace= = =tous=)
+- « Quels tags j'utilise sans les avoir déclarés ? » → =lister_tags=
+- « Fais l'AuditIA de cette semaine » → =gtd-revue=, puis =gtd-pilotage= et =gtd-audit= pour les faits
+- « Note : rappeler le garage » → =capturer= (=t=)
+
+Installation : =doom sync=, puis =M-x mcp-server-lib-install=, =M-x mcp-server-lib-start= et
+=M-x mcp-gtd-commandes-claude=, qui affiche les commandes =claude mcp add= à copier.
+Détails : [[file:docs/mcp.org][docs/mcp.org]].
 
 * Documentation
-- [[file:docs/ddd/README.org][docs/ddd/]] : spécification DDD (langage omniprésent, sous-domaines, contextes bornés, processus GTD).
-- [[file:docs/ddd/references/][docs/ddd/references/]] : mes règles GTD (BasicRule, AuditIA), qui sont les sources qui font foi.
+- [[file:docs/ddd/README.org][docs/ddd/]] : spécification DDD (langage omniprésent en PascalCase, sous-domaines, contextes bornés, processus GTD).
+- [[file:docs/ddd/references/][docs/ddd/references/]] : mes règles GTD, qui sont les sources qui font foi.
 - [[file:docs/mcp.org][docs/mcp.org]] : la couche MCP.
 
 * Tests
 #+begin_src sh
-bash test/runTest.sh                                        # syntaxe + 124 tests ERT
-MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + intégration MCP réelle
+bash test/runTest.sh                                              # syntaxe + 139 tests ERT
+MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + 7 tests d'intégration MCP
 #+end_src
 Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapshot).
 
@@ -63,5 +141,5 @@ Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapsh
 | versionnement       |     5 |
 | connaissance        |     1 |
 | poste-de-travail    |     9 |
-| mcp                 |    37 |
-| *Total*             |   124 |
+| mcp                 |    52 |
+| *Total*             |   139 |
