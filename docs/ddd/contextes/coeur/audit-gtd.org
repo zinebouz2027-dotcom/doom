@@ -1,52 +1,108 @@
-#+TITLE: Contexte borné 1 — Intégrité du référentiel GTD (cœur)
+#+TITLE: Contexte borné 1 — Audit formel du référentiel GTD (cœur)
 #+STARTUP: content
 
-* Contexte borné 1 — Intégrité du référentiel GTD (cœur)
-Module : =gtd-audit.el= · Point d'entrée : ~gtd-audit-buffer~, ~gtd-audit-mode~.
+* Rôle
+Vérifier *automatiquement et de façon déterministe* que les fichiers GTD respectent les conventions
+formelles de l'organisation. Ces conventions sont des choix personnels : elles ne se discutent pas
+dans ce contexte. Le jugement sur le *sens* relève du contexte [[file:revue-critique-ia.org][Revue critique (Audit IA)]].
 
-** Agrégat : Référentiel GTD (un fichier Org)
+- Spécification normative :: [[file:../../references/ReglesAuditGTD-BasicRule.md][ReglesAuditGTD-BasicRule.md]]
+- Exigences d'implémentation :: [[file:../../references/ReglesAuditGTD-Code.md][ReglesAuditGTD-Code.md]]
+- Implémentation :: =lisp/gtd-audit.el= · tests : =test/test-gtd-audit.el= (15 tests ERT)
+- Vocabulaire :: [[file:../../strategique/03-langage-omnipresent.org][langage omniprésent]]
+
+* Modèle
+** Agrégat : Fichier GTD
 - Racine :: le buffer Org analysé (~org-element-parse-buffer~).
-- Entités :: Heading (identité = position, matérialisée par un marqueur).
+- Entités :: les =HeadingDefini=, identifiés par leur position (marqueur).
 - Objets-valeur ::
-  - =SemaineAudit= (lundi, lundi+7) — ~gtd-audit--week~ ;
-  - =Planification= = {SCHEDULED, DEADLINE} (valeurs brutes) ;
-  - =Violation= = (marqueur, règle, message) — ~gtd-audit--issue~ ;
-  - =Tag=, =TagActeur= (tag commençant par =@= de type =personne=).
+  - =SemaineCourante= : (lundi 00:00, lundi suivant 00:00) — ~gtd-audit--week~ ;
+  - =Planification= : {SCHEDULED, DEADLINE} ;
+  - =Tag=, =Acteur=, =Contributeur= ;
+  - =Violation= : (marqueur, identifiant de règle, explication) — ~gtd-audit--issue~.
 
-** Règles métier (invariants vérifiés)
-Exclusion préalable : tout descendant d'un =TOREVIEW= est ignoré (INV-AUD-0).
+** Référentiel des tags (dépendance)
+- =allTag.csv= est lu *une seule fois au démarrage* dans ~my-variable-all-tag~, et n'est pas relu à chaque sauvegarde. Il est consultable avec ~my-display-all-tag~.
+- Si le fichier est absent, illisible ou invalide : une seule erreur de configuration (=CONFIG|CSV|…=). Les règles qui dépendent des tags sont *suspendues*, au lieu de produire une violation pour chaque tag.
 
-| Règle (identifiant code)                   | S'applique à                    | Énoncé                                                                 |
-|--------------------------------------------+---------------------------------+------------------------------------------------------------------------|
-| =RULE-TAG-TagDeclareDansListe=             | tout heading (tags locaux)      | Tout tag doit figurer dans =allTag.csv= ; un acteur =@X= accepte aussi =X= |
-| =RULE-AREA-ObjectifUniqueEnPremier=        | AREA                            | Exactement un OBJECTIF enfant, en *premier* enfant direct              |
-| =RULE-PROJECT-ObjectifUniqueEnPremier=     | PROJET                          | idem                                                                   |
-| =RULE-OBJECTIF-CorpsNonVide=               | OBJECTIF                        | Corps non vide (hors tiroirs, planning, =#+=)                          |
-| =RULE-OBJECTIF-SansPlanification=          | OBJECTIF                        | Ni SCHEDULED ni DEADLINE                                               |
-| =RULE-OBJECTIF-SansChildren=               | OBJECTIF                        | Aucun enfant                                                           |
-| =RULE-PROJECT-SansAreaEnfant=              | PROJET                          | Aucune AREA descendante                                                |
-| =RULE-HABIT-ProjetPasUniquementHabit=      | PROJET                          | Au moins une HeadingAction descendante (HABIT ne compte pas)           |
-| =RULE-NEXT-PlanificationFuturObligatoire=  | NEXT                            | Toute date présente doit être ≥ lundi prochain                         |
-| =RULE-TODO-Planification=                  | TODO                            | Au moins une date, toutes ≥ lundi prochain                             |
-| =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | délégation           | Exactement un TagActeur, *héritage inclus*                             |
-| =RULE-{WAITING,DELEGATED,TODELEGATE}-PlanificationObligatoire= | délégation  | SCHEDULED ou DEADLINE requis                                           |
-| =RULE-SOMEDAY-SansPlanification=           | SOMEDAY                         | Aucune date                                                            |
-| =RULE-HABIT-ScheduledAvecRepetition=       | HABIT                           | SCHEDULED avec répéteur =+N=, =++N= ou =.+N= (h/d/w/m/y)               |
-| =RULE-TOREVIEW-Format=                     | TOREVIEW                        | Titre de la forme =[AAAA-MM-JJ …]texte=                                |
-| =RULE-TOREVIEW-DateReview=                 | TOREVIEW                        | La date du titre est dans la semaine courante                          |
+* Règles normatives
+Règle de priorité absolue : *Exclusion TOREVIEW*. Tout ce qui se trouve dans le =SubtreeContent=
+d'un =TOREVIEW= est ignoré par tous les contrôles, y compris ceux faits depuis un ancêtre (par
+exemple, une =AREA= sous un =TOREVIEW= ne compte pas pour =RULE-PROJECT-SansAreaEnfant=). Le
+=TOREVIEW= lui-même reste soumis à ses propres règles.
 
-Règle de dégradation : si =allTag.csv= est illisible, les règles dépendant des tags (TAG, TagActeurUnique) sont *suspendues* et une ligne =CONFIG|CSV|…= est émise (INV-AUD-CSV).
+Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · — rien à contrôler.
 
-** Services de domaine
-- ~gtd-audit--check~ :: évalue un heading → liste de Violations (fonction pure à semaine et tags connus donnés).
-- ~gtd-audit--known-tags~, ~gtd-audit--actor-p~ :: interrogent le Référentiel Tags.
-- ~gtd-audit--body-p~ :: définit ce qu'est un « corps non vide ».
+** Domaines et objectifs
+| Règle                                   | Énoncé                                                                                     | Code |
+|-----------------------------------------+--------------------------------------------------------------------------------------------+------|
+| =RULE-AREA-ObjectifUniqueEnPremier=     | Une =AREA= a exactement un =OBJECTIF= parmi ses =Children=, en premier                 | ✅   |
+| =RULE-AREA-TousTodoKeywordsAutorises=   | Une =AREA= peut contenir tous les mots-clés, sous réserve des autres règles                  | —    |
+| =RULE-HABIT-AreaUniquementHabitAutorise= | Une =AREA= ne contient que son =OBJECTIF= et des =HABIT= (voir conflit ci-dessous)          | ❌   |
+| =RULE-OBJECTIF-CorpsNonVide=            | Le corps d'un =OBJECTIF= est non vide ; un lien suffit, les métadonnées seules ne suffisent pas | ✅ |
+| =RULE-OBJECTIF-SansPlanification=       | Ni =SCHEDULED= ni =DEADLINE=                                                               | ✅   |
+| =RULE-OBJECTIF-SansChildren=            | Aucun enfant                                                                               | ✅   |
 
-** Événements
-- Entrant :: =FichierOrgSauvegardé= (~after-save-hook~, si ~gtd-audit-mode~ est actif).
-- Sortant :: =RapportAuditProduit= → buffer =*GTD-Error*= (lignes =lien|règle|message=).
+** Projets
+| Règle                                       | Énoncé                                                                                | Code |
+|---------------------------------------------+---------------------------------------------------------------------------------------+------|
+| =RULE-PROJECT-ObjectifUniqueEnPremier=      | Exactement un =OBJECTIF= parmi les =Children=, en premier                         | ✅   |
+| =RULE-PROJECT-AppartenanceAreaFacultative=  | Un projet peut être ou non sous une =AREA=                                             | —    |
+| =RULE-PROJECT-SansAreaEnfant=               | Aucune =AREA= dans le =SubtreeContent= (hors exclusion TOREVIEW)                  | ✅   |
+| =RULE-PROJECT-Deadline=                     | =DEADLINE= obligatoire, dans la =SemaineCourante= ou dans le futur                       | ❌   |
+| =RULE-HABIT-ProjetPasUniquementHabit=       | Au moins un =HeadingAction= dans le =SubtreeContent=, en plus de l'=OBJECTIF=  | ✅   |
 
-** Couche application / présentation
-- ~gtd-audit-error-mode~ : =n= / =p= (naviguer), =f= (suivi), =RET= (aller à la source) ; aperçu automatique façon agenda via ~post-command-hook~.
-- ~my-display-all-tag~ : consultation du référentiel chargé.
+** Actions
+| Règle                                           | Énoncé                                                                        | Code |
+|-------------------------------------------------+-------------------------------------------------------------------------------+------|
+| =RULE-TODO-Planification=                       | Un =TODO= n'a *ni* =SCHEDULED= *ni* =DEADLINE= (il n'est pas encore clarifié)  | ❌   |
+| =RULE-NEXT-SansDate=                            | Les dates sont facultatives                                                   | ✅   |
+| =RULE-NEXT-PlanificationFuturObligatoire=       | Chaque date présente est une =DateFutur= (après le dimanche courant)         | ✅   |
+| =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | Exactement un =TagActeur=, tags hérités compris ; les autres types de tags restent autorisés | ✅ |
+| =RULE-{WAITING,DELEGATED,TODELEGATE}-PlanificationObligatoire= | =SCHEDULED= ou =DEADLINE= obligatoire                         | ✅   |
+| =RULE-SOMEDAY-SansPlanification=                | Ni =SCHEDULED= ni =DEADLINE=                                                  | ✅   |
+| =RULE-HABIT-ScheduledAvecRepetition=            | =SCHEDULED= *ou* =DEADLINE= avec un répéteur (=+=, =++=, =.+=)                 | ⚠    |
+| =RULE-DONE-AucuneRegle=                         | Aucune règle                                                                  | —    |
 
+** Notes à relire
+| Règle                            | Énoncé                                                                   | Code |
+|----------------------------------+--------------------------------------------------------------------------+------|
+| =RULE-TOREVIEW-Format=           | Titre de la forme =TOREVIEW [date]texte=, quel que soit le niveau         | ✅   |
+| =RULE-TOREVIEW-DateReview=       | La date du titre (=TOREVIEW_Date=) est dans la =SemaineCourante=           | ✅   |
+| =RULE-TOREVIEW-BodyAucuneRegle=  | Aucune règle sur le corps ni sur le =SubtreeContent= (exclusion prioritaire) | ✅ |
+
+** Tags
+| Règle                          | Énoncé                                                                                   | Code |
+|--------------------------------+------------------------------------------------------------------------------------------+------|
+| =RULE-TAG-TagDeclareDansListe= | Tout tag est déclaré dans =allTag.csv=, avec ou sans =@= ; aucune exception             | ✅ (contrôle sur les tags locaux de chaque nœud, ce qui couvre aussi les tags hérités) |
+
+* Écarts entre la spécification et le code
+| Règle / exigence                            | Spécification                                    | Code actuel                                         | Action                             |
+|---------------------------------------------+--------------------------------------------------+-----------------------------------------------------+------------------------------------|
+| =RULE-TODO-Planification=                   | *interdit* toute date                            | *exige* au moins une date, toutes futures           | Inverser le test                   |
+| =RULE-PROJECT-Deadline=                     | =DEADLINE= ≥ lundi courant obligatoire           | non contrôlé                                        | Ajouter la règle                   |
+| =RULE-HABIT-ScheduledAvecRepetition=        | =SCHEDULED= ou =DEADLINE= avec répéteur          | seul =SCHEDULED= est accepté                        | Accepter aussi =DEADLINE=          |
+| =RULE-HABIT-AreaUniquementHabitAutorise=    | une AREA ne contient que OBJECTIF + HABIT        | non contrôlé                                        | Trancher le conflit d'abord        |
+| Déclenchement après sauvegarde (Code.md)    | l'audit tourne après *chaque* sauvegarde         | ~gtd-audit-mode~ n'est activé nulle part dans =config.el= | Ajouter ~(gtd-audit-mode 1)~ après ~load!~ |
+| Jeu d'exemples conformes / non conformes (Code.md) | un ZIP d'exemples par règle + script de test | tests ERT intégrés (15), sans fichiers d'exemples séparés | Optionnel                   |
+
+** Conflit à trancher : AREA
+=RULE-AREA-TousTodoKeywordsAutorises= (« tous les mots-clés ») et
+=RULE-HABIT-AreaUniquementHabitAutorise= (« seulement OBJECTIF et HABIT ») se contredisent si on les lit à la lettre.
+Lecture proposée, cohérente avec GTD (un domaine se maintient avec des habitudes ; un résultat fini devient un projet) :
+#+begin_quote
+Les *=Children=* d'une AREA sont : son OBJECTIF (en premier), des HABIT et des PROJET.
+Aucune =HeadingAction= ni TODO directement sous une AREA : une action qui n'appartient à aucun projet
+va dans un projet ou dans l'Inbox. Plus bas dans les projets, tous les mots-clés restent permis.
+#+end_quote
+*À valider* avant de coder la règle.
+
+* Sortie (exigences de =ReglesAuditGTD-Code.md=)
+- L'audit ne bloque *jamais* la sauvegarde ; une erreur interne ne produit qu'un message.
+- Il privilégie les fonctions natives d'Org (~org-element~, ~org-get-tags~, ~org-time-string-to-time~).
+- Le buffer =*GTD-Error*= contient une ligne par violation : =lien vers fichier::ligne|RULE-…|explication=.
+- Navigation façon =F= (/follow/) de l'agenda : =n= et =p= déplacent le curseur et montrent la ligne source ; =f= active ou coupe le suivi ; =RET= va à la source.
+
+* Événements
+- Entrant :: =FichierOrgSauvegardé= (~after-save-hook~).
+- Sortant :: =RapportAuditProduit= (=*GTD-Error*=), qui alimente la revue quotidienne.

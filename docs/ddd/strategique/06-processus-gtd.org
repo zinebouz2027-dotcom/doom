@@ -1,0 +1,86 @@
+#+TITLE: Processus GTD — du capturé au terminé
+#+STARTUP: content
+
+Ce fichier relie les cinq étapes de GTD (*collecter, clarifier, organiser, revoir, agir*) aux commandes,
+aux mots-clés et aux règles du système. Vocabulaire : [[file:03-langage-omnipresent.org][langage omniprésent]].
+
+* Vue d'ensemble
+#+begin_src text
+ COLLECTER        CLARIFIER              ORGANISER                      REVOIR                 AGIR
+ ─────────        ─────────              ─────────                      ──────                 ────
+ capture t ─┐                       ┌──► NEXT ──────────────┐
+ capture n ─┤                       ├──► TODELEGATE ─► DELEGATED ─┐     Revue quotidienne      vues ea/ep/et
+ InboxMail ─┼─► TODO ─► (actionnable ?)├──► WAITING ─────────────┤──►  (D, *GTD-Error*)  ──►  NEXT ─► DONE
+ points T*/p ─► TOREVIEW ───────────┤   ├──► PROJET (+OBJECTIF) ──┤     Revue hebdomadaire
+                                     │   ├──► HABIT (récurrent) ──┘     (w, vue ew, Audit IA)
+                                     │   ├──► SOMEDAY
+                                     └───┴──► Référence / suppression / REVU [date]
+#+end_src
+
+* 1. Collecter
+| Source              | Commande                        | Résultat                                      | Contexte borné     |
+|---------------------+---------------------------------+-----------------------------------------------+--------------------|
+| Idée, tâche         | capture =t=                     | =TODO= dans Inbox (=AClasser.txt=)            | Capture            |
+| Action déjà claire  | capture =n=                     | =NEXT= dans Inbox                             | Capture            |
+| Réunion, point      | capture =T*=, =p=, =f=          | =TOREVIEW [date]…= dans le Journal, pointé    | Capture            |
+| Mails Outlook       | export puis ~fab/trie-inbox-mail~ | =NEXT= ou =DELEGATED= tagués (pas encore datés) | Ingestion InboxMail |
+Règle : *tout ce qui est capturé est à clarifier*. Un =TODO= ne porte pas de date (=RULE-TODO-Planification=).
+
+* 2. Clarifier (pendant les revues)
+Question GTD : « Est-ce actionnable ? »
+- Non :: supprimer ; ranger en référence (=Reference*.txt=, Org-roam) ; ou =SOMEDAY= (sans date).
+- Oui, en plusieurs actions :: =PROJET= avec un =OBJECTIF= en premier enfant et une =DEADLINE= ≥ =SemaineCourante=.
+- Oui, en une action ::
+  - moins de 2 minutes : la faire, puis =DONE= ;
+  - je la fais moi-même : =NEXT= (date facultative ; si elle est datée, la date doit être après cette semaine) ;
+  - je la confie à quelqu'un sur qui j'ai autorité : =TODELEGATE= (avant la délégation) puis =DELEGATED= (après), avec un =TagActeur= =@Nom= et une date ;
+  - elle dépend de quelqu'un sur qui je n'ai pas autorité : =WAITING=, avec un =TagActeur= et une date ;
+  - c'est un comportement à répéter : =HABIT=, avec répéteur.
+- Note de réunion (=TOREVIEW=) :: transformer son contenu en éléments GTD, puis la marquer =REVU [date]= (~M-A~) ou la supprimer.
+
+* 3. Organiser
+| Niveau      | Mot-clé           | Où                         | Règles formelles clés                                  |
+|-------------+-------------------+----------------------------+--------------------------------------------------------|
+| Domaine     | =AREA=            | =MesProjets.txt=           | OBJECTIF unique en premier ; pas sous un PROJET        |
+| Projet      | =PROJET=          | =MesProjets.txt=           | OBJECTIF en premier ; DEADLINE ; ≥ 1 =HeadingAction=   |
+| Action      | =NEXT= …          | sous un projet, ou Inbox   | voir [[file:../contextes/coeur/audit-gtd.org][audit formel]] |
+| Personnes   | tags =@Nom= / =Nom= | =allTag.csv=, =Personnes.txt= | tag déclaré ; un seul acteur par délégation       |
+| Contextes   | =@P=, =@T=, =@Detente=, durées | tags            | tag déclaré                                            |
+
+* Cycle de vie des états (transitions)
+#+begin_src text
+           ┌────────────► SOMEDAY ◄───────────┐
+           │                 │                │
+ TODO ─────┼────────────► NEXT ──────────────►│──► DONE
+ (inbox)   │                 ▲                │
+           ├──► TODELEGATE ──┴──► DELEGATED ──┤──► DONE
+           ├──► WAITING ──────────────────────┘──► DONE / NEXT (quand l'attente prend fin)
+           ├──► PROJET ──► DONE (=ProjetFerme=, retiré à la revue suivante)
+           └──► HABIT (ne se termine pas : le répéteur le replanifie)
+
+ TOREVIEW ──► REVU [date]   (ou supprimé une fois clarifié)
+#+end_src
+Transitions *déduites* (le code ne définit pas =org-todo-keywords= ; les états viennent des =#+TODO:= des fichiers) :
+- Toute transition vers =DELEGATED=, =TODELEGATE= ou =WAITING= exige un =TagActeur= unique et une date.
+- Le passage vers =NEXT= ou =SOMEDAY= exige de retirer toute date de la =SemaineCourante= ou du passé (=NEXT=), ou toute date tout court (=SOMEDAY=).
+- *À valider* : la séquence de mots-clés recommandée pour l'en-tête des fichiers :
+#+begin_src org
+,#+TODO: TODO NEXT TODELEGATE DELEGATED WAITING SOMEDAY HABIT PROJET AREA OBJECTIF TOREVIEW | DONE
+#+end_src
+
+* 4. Revoir
+| Rituel             | Déclencheur              | Outils                                                    | Ce qu'il contrôle                                 |
+|--------------------+--------------------------+-----------------------------------------------------------+---------------------------------------------------|
+| Audit formel       | chaque sauvegarde        | =*GTD-Error*= (=n=, =p=, =f=, =RET=)                      | forme : règles =RULE-…=                           |
+| Revue quotidienne  | chaque jour (10-15 min)  | capture =D=, vues =ea=, =ep=, =et=                        | agenda, NEXT du jour, 1 à 3 actions clés          |
+| Revue par acteur   | un point avec une personne | =M-a= (vue), =M-A= (copie + =REVU=)                     | tout ce qui concerne =@Nom= et =Nom=              |
+| Revue hebdomadaire | chaque semaine (45-90 min) | capture =w=, vue =ew= (TOREVIEW, @ATrier, D non datés, échéances) | inbox vides, projets, délégations, horizon |
+| Audit IA           | après la revue hebdomadaire | =WeeklyReview-AAAA-Www.org=                            | sens : [[file:../contextes/coeur/revue-critique-ia.org][revue critique]] |
+Invariant de rythme : un =TOREVIEW= daté d'une semaine passée est une violation
+(=RULE-TOREVIEW-DateReview=). Les notes de réunion doivent donc être clarifiées *dans la semaine*.
+
+* 5. Agir
+- Choix par contexte : =@P= / =@T= (vues =ep= / =et=), détente par durée (vue =ed=).
+- Choix par priorité : matrice d'Eisenhower (projets A+B, puis NEXT/DELEGATED A, B, puis projets C, puis les dates échues).
+- Le temps est pointé automatiquement à la capture des points et des revues (=:clock-in t=, =:clock-keep t=).
+- Chaque sauvegarde déclenche l'audit formel et un commit git.
