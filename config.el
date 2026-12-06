@@ -29,6 +29,7 @@
 (load! "lisp/environnement/my-env")          ; MY_ENV, répertoires, thème, mode lecture seule
 (load! "lisp/poste-de-travail/my-ui")        ; polices, affichage, fenêtre
 (load! "lisp/poste-de-travail/my-editing")   ; comportement de l'édition
+(load! "lisp/poste-de-travail/my-completion") ; complétion : ~motif, M-. / M-§ (roam), M-/ (mots)
 (load! "lisp/noyau/gtd-modele")              ; noyau partagé : groupes de TodoKeyword
 (load! "lisp/noyau/my-org")                  ; réglages Org de base
 (load! "lisp/pilotage/my-agenda")            ; vues d'agenda personnalisées

@@ -1,4 +1,4 @@
-;;; fab-inbox-mail.el --- Tri de l'InboxMail Org -*- lexical-binding: t; -*-
+;;; inbox-mail.el --- Tri de l'InboxMail Org -*- lexical-binding: t; -*-
 
 ;; Usage : dans le buffer InboxMail, M-x fab/trie-inbox-mail
 ;; Debug : M-x fab/inbox-toggle-debug, puis relancer ; traces dans *fab-inbox-debug*
@@ -205,5 +205,5 @@
      (fab-inbox--write-output "ÉCHEC" (error-message-string err))
      (message "InboxMail : ERREUR %s" (error-message-string err)))))
 
-(provide 'fab-inbox-mail)
-;;; fab-inbox-mail.el ends here
+(provide 'inbox-mail)
+;;; inbox-mail.el ends here

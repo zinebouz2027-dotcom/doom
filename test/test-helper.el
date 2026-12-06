@@ -53,6 +53,7 @@
 ;; Même ordre que config.el (lisp/ est organisé par sous-domaine).
 (dolist (m '("environnement/my-log" "environnement/my-env"
              "poste-de-travail/my-ui" "poste-de-travail/my-editing"
+             "poste-de-travail/my-completion"
              "noyau/gtd-modele" "noyau/my-org" "pilotage/my-agenda"
              "poste-de-travail/my-navigation" "connaissance/my-roam"))
   (test-load-module m))

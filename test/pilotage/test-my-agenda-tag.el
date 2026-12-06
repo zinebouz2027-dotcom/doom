@@ -71,3 +71,13 @@
 (ert-deftest my-agenda-tag/raccourcis ()
   (should (eq (global-key-binding (kbd "M-a")) 'fpe-org-agenda-tag))
   (should (eq (global-key-binding (kbd "M-A")) 'fpe-org-agenda-tag-copy)))
+
+(ert-deftest my-agenda-tag/tmp-remplace-sans-empiler ()
+  (let ((org-agenda-custom-commands '(("x" "autre" ()))))
+    (cl-letf (((symbol-function 'org-agenda) #'ignore))
+      (generate-org-agenda-command "@Bob")
+      (generate-org-agenda-command "@Alice")
+      (generate-org-agenda-command "@Bob"))
+    (should (= 1 (cl-count "TMP" org-agenda-custom-commands :key #'car :test #'equal)))
+    (should (equal (nth 1 (assoc "TMP" org-agenda-custom-commands)) "Tasks for Bob"))
+    (should (assoc "x" org-agenda-custom-commands))))

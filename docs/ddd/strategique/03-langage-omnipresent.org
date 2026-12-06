@@ -16,7 +16,7 @@ Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondan
 * Structure Org
 | Concept              | Définition                                                                                               | Org / GTD                       |
 |----------------------+----------------------------------------------------------------------------------------------------------+---------------------------------|
-| =TodoKeyword=        | Mot-clé d'état déclaré par =#+TODO:= (ou ~org-todo-keywords~)                                              | ~:todo-keyword~                 |
+| =TodoKeyword=        | Mot-clé d'état déclaré par la ligne =#+TODO:= de chaque fichier (pas de définition globale, décision du 2026-12-06)                                              | ~:todo-keyword~                 |
 | =TodoKeywordOuvert=  | =TodoKeyword= placé avant =\|= dans =#+TODO:= (travail restant)                                            | ~:todo-type todo~               |
 | =TodoKeywordTermine= | =TodoKeyword= placé après =\|= (=DONE=)                                                                    | ~:todo-type done~               |
 | =Heading=            | Titre : une ou plusieurs étoiles suivies d'un espace, avec ou sans =TodoKeyword=                           | ~headline~                      |

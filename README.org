@@ -76,6 +76,14 @@ Le profil est choisi par la variable d'environnement =MY_ENV= (=PERSO= ou non), 
 | une violation est une erreur              | une observation est une question à discuter           |
 | [[file:docs/ddd/references/ReglesAuditGTD-BasicRule.md][BasicRule]] | [[file:docs/ddd/references/ReglesAuditGTD-IA.md][Référentiel de l'AuditIA]] |
 
+** Complétion
+| Touche / saisie | Effet                                                                              |
+|-----------------+------------------------------------------------------------------------------------|
+| =~mepr=         | dans le minibuffer : recherche approximative (=mes pro= : recherche exacte multi-mots) |
+| =M-.=           | dans un fichier Org : lien Org-roam vers =MesProjets.txt= ou =Reference*.txt= seulement |
+| =M-§=           | dans un fichier Org : lien Org-roam vers n'importe quel nœud                        |
+| =M-/=           | compléter un mot avec les mots de =GTD/RoamNotes= (sans sous-dossiers ni liens roam) |
+
 * Organisation du code par sous-domaine
 | Dossier                   | Sous-domaine (type)                  | Rôle                                                        |
 |---------------------------+--------------------------------------+-------------------------------------------------------------|
@@ -88,7 +96,7 @@ Le profil est choisi par la variable d'environnement =MY_ENV= (=PERSO= ou non), 
 | =lisp/noyau/=             | Noyau partagé                        | groupes de =TodoKeyword= (=HeadingAction=…), réglages Org   |
 | =lisp/versionnement/=     | Versionnement (générique)            | commit git automatique                                     |
 | =lisp/connaissance/=      | Connaissance (générique)             | Org-roam, org-drill                                        |
-| =lisp/poste-de-travail/=  | Poste de travail (générique)         | interface, édition, navigation                             |
+| =lisp/poste-de-travail/=  | Poste de travail (générique)         | interface, édition, complétion, navigation                 |
 | =lisp/mcp/=               | Couche MCP                           | 5 serveurs MCP                                             |
 Les tests suivent la même arborescence : =test/<sous-domaine>/=.
 
@@ -128,7 +136,7 @@ Détails : [[file:docs/mcp.org][docs/mcp.org]].
 
 * Tests
 #+begin_src sh
-bash test/runTest.sh                                              # syntaxe + 150 tests ERT
+bash test/runTest.sh                                              # syntaxe + 168 tests ERT
 MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + 7 tests d'intégration MCP
 #+end_src
 Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapshot).
@@ -136,13 +144,13 @@ Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapsh
 | Sous-domaine        | Tests |
 |---------------------+-------|
 | audit               |    22 |
-| pilotage            |    18 |
+| pilotage            |    19 |
 | capture             |    16 |
-| ingestion           |    10 |
-| environnement       |    12 |
-| noyau               |     1 |
+| ingestion           |    11 |
+| environnement       |    14 |
+| noyau               |     2 |
 | versionnement       |     5 |
 | connaissance        |     1 |
-| poste-de-travail    |    13 |
+| poste-de-travail    |    26 |
 | mcp                 |    52 |
-| *Total*             |   150 |
+| *Total*             |   168 |

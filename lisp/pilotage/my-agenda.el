@@ -12,7 +12,7 @@
 ;; entrées NEXT / DELEGATED / TODELEGATE / WAITING / HABIT situées sous lui.
 ;; La priorité d'une action est celle de son PROJET parent le plus proche.
 ;;
-;; L'agenda « par tag » (M-p M-a) est dans my-agenda-tag.el.
+;; L'agenda « par tag » (M-a / M-A) est dans my-agenda-tag.el.
 
 ;;; Code:
 

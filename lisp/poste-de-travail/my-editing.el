@@ -5,23 +5,7 @@
 
 ;;; Code:
 
-;;;; Complétion
-
-(setq completion-ignore-case t)
-
-;; Avec vertico, Doom impose le style orderless (après config.el) : un
-;; `(setq completion-styles '(flex))' serait écrasé. On garde orderless
-;; (recherche exacte, plusieurs mots séparés par des espaces : « mes pro »)
-;; et on ajoute la recherche approximative À LA DEMANDE avec le préfixe ~ :
-;;   ~mepr  → MesProjets
-(defun my/orderless-flex-tilde (motif _index _total)
-  "Morceau MOTIF commençant par ~ : recherche approximative (orderless-flex).
-Un ~ seul reste un caractère ordinaire."
-  (when (and (string-prefix-p "~" motif) (> (length motif) 1))
-    `(orderless-flex . ,(substring motif 1))))
-
-(after! orderless
-  (add-to-list 'orderless-style-dispatchers #'my/orderless-flex-tilde))
+;; La complétion (minibuffer et fichiers) est dans my-completion.el.
 
 ;;;; Sécurité / fichiers
 
