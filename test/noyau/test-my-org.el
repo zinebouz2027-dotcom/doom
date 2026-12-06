@@ -14,3 +14,10 @@
                      '("TODO" "TOREVIEW")))
     (should (member k (cl-subseq gtd-modele-todo-keywords 0 (cl-position "|" gtd-modele-todo-keywords :test #'equal)))))
   (should (equal (last gtd-modele-todo-keywords 2) '("|" "DONE"))))
+
+(ert-deftest gtd-modele/ordre-de-reference ()
+  "La séquence du noyau suit la ligne #+TODO: de référence de l'utilisateur."
+  (should (equal (concat "#+TODO: " (string-join gtd-modele-todo-keywords " ") "\n")
+                 test-mcp-todo))
+  (should (equal (string-join gtd-modele-todo-keywords " ")
+                 "AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE")))

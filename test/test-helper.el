@@ -112,7 +112,7 @@
 (defvar gtd-directory nil)
 
 (defconst test-mcp-todo
-  "#+TODO: TODO NEXT TODELEGATE DELEGATED WAITING SOMEDAY HABIT PROJET AREA OBJECTIF TOREVIEW | DONE\n")
+  "#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE\n")
 
 (defun test-mcp-org-dir ()
   "org-directory temporaire : allTag.csv, MesProjets.txt, Tmp/AClasser.txt, Tmp/InboxMail.txt."
