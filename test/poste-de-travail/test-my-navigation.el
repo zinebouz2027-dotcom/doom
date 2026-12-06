@@ -35,3 +35,30 @@
       (switch-to-inbox)
       (should (equal buffer-file-name org-default-notes-file))
       (kill-buffer))))
+
+(ert-deftest my-navigation/dogears-hooks-corriges ()
+  (should (memq #'dogears-remember org-follow-link-hook))
+  (should (memq #'dogears-remember xref-after-jump-hook))
+  (should-not (memq 'dogear-remember org-follow-link-hook))
+  (should (eql dogears-idle 1))
+  (should (eql dogears-limit 100)))
+
+(ert-deftest my-navigation/switch-to-inboxmail-suit-le-profil ()
+  (let ((org-default-notes-file (make-temp-file "inboxmail-" nil ".txt")))
+    (save-window-excursion
+      (switch-to-inboxmail)
+      (should (equal buffer-file-name org-default-notes-file))
+      (kill-buffer))))
+
+(ert-deftest my-navigation/switch-to-mesprojet-suit-le-profil ()
+  (let ((org-directory (file-name-as-directory (make-temp-file "roam-" t))))
+    (with-temp-file (expand-file-name "MesProjets.txt" org-directory) (insert "* PROJET x\n"))
+    (save-window-excursion
+      (switch-to-mesprojet)
+      (should (equal buffer-file-name (expand-file-name "MesProjets.txt" org-directory)))
+      (kill-buffer))))
+
+(ert-deftest my-navigation/plus-de-chemin-windows-en-dur ()
+  (with-temp-buffer
+    (insert-file-contents (expand-file-name "lisp/poste-de-travail/my-navigation.el" test-root))
+    (should-not (search-forward "c:/Users" nil t))))

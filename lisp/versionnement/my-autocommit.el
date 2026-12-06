@@ -36,7 +36,7 @@ Les traces sont aussi activées par `emacs --debug-init'.")
 (defvar my/autocommit-log-file
   (expand-file-name "my-autocommit.log" (or (getenv "XDG_CACHE_HOME") "~/.cache"))
   "Fichier où sont écrites les traces en mode debug.
-Écrit dans un fichier car `message-log-max' est nil dans la configuration.")
+Écrit dans un fichier, pour garder une trace durable hors de *Messages*.")
 
 (defun my/autocommit--trace (fmt &rest args)
   "Trace formatée avec FMT et ARGS, uniquement en mode debug.

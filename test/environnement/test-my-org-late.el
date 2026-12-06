@@ -11,9 +11,18 @@
   (should (equal org-roam-node-display-template "${doom-hierarchy:*}"))
   (should (eq org-drill-scope 'directory)))
 
-(ert-deftest my-org-late/archive-horodatee ()
-  (should (string-match-p "Archive/%s_archive::[0-9]\\{14\\}\\.txt\\'"
-                          org-archive-location)))
+(ert-deftest my-org-late/archive-par-fichier-source ()
+  (should (equal org-archive-location (concat gtd-directory "Archive/%s_archive.txt::")))
+  ;; même valeur à chaque chargement (plus d'horodatage par session)
+  (should-not (string-match-p "[0-9]\\{14\\}" org-archive-location)))
+
+(ert-deftest my-org-late/drill-suit-le-profil ()
+  (should (equal org-drill-directory org-directory)))
+
+(ert-deftest my-org-late/messages-reactives ()
+  (let ((message-log-max nil))
+    (test-load-module "environnement/my-org-late")
+    (should (eql message-log-max 1000))))
 
 (ert-deftest my-org-late/agenda-files-uniquement-txt ()
   (let ((dir (file-name-as-directory (make-temp-file "roam-" t))))

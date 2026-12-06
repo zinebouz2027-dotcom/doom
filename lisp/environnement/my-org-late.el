@@ -9,7 +9,7 @@
 
 ;;;; org-drill (révisions espacées)
 
-(setq org-drill-directory (concat user-directory "GTD/RoamNotes"))
+(setq org-drill-directory org-directory)   ; suit le Profil d'environnement
 (setq org-drill-scope 'directory)
 
 ;;;; org-download
@@ -23,9 +23,9 @@
 
 ;;;; Messages
 
-;; Plus aucun message n'est conservé dans *Messages* à partir d'ici (position
-;; d'origine : à ne pas déplacer).
-(setq-default message-log-max nil)
+;; *Messages* réactivé (1000 lignes, valeur par défaut d'Emacs) pour pouvoir
+;; diagnostiquer les erreurs.
+(setq-default message-log-max 1000)
 ;; NB : cette affectation n'active PAS `reveal-mode' (il faudrait appeler la
 ;; fonction) ; conservée telle quelle pour ne rien changer au comportement.
 (setq reveal-mode t)
@@ -39,8 +39,9 @@
 ;; Tous les .txt sous org-directory, calculé une fois au démarrage.
 (setq org-agenda-files (directory-files-recursively org-directory "\\.txt$"))
 
-;; Archive horodatée : un nouveau fichier par session Emacs.
-(setq org-archive-location (concat gtd-directory (concat "Archive/%s_archive::" (format-time-string "%Y%m%d%H%M%S" (current-time)) ".txt")))
+;; Un fichier d'archive par fichier source : Archive/MesProjets.txt_archive.txt
+;; (%s = nom du fichier source, sans dossier).
+(setq org-archive-location (concat gtd-directory "Archive/%s_archive.txt::"))
 
 (setq org-roam-directory org-directory)
 ;; Déjà réglé dans my-roam.el ; réaffirmé ici, après la configuration de Doom.

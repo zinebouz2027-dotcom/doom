@@ -90,7 +90,8 @@
                    'deadline
                    'scheduled))))))
 
-           org-agenda-custom-commands))
+           ;; une seule entrée TMP : la précédente est remplacée, pas empilée
+           (cl-remove "TMP" org-agenda-custom-commands :key #'car :test #'equal)))
 
     (org-agenda nil "TMP")))
 
