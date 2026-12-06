@@ -37,7 +37,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | Règle                                   | Énoncé                                                                                     | Code |
 |-----------------------------------------+--------------------------------------------------------------------------------------------+------|
 | =RULE-AREA-ObjectifUniqueEnPremier=     | Une =AREA= a exactement un =OBJECTIF= parmi ses =Children=, en premier                 | ✅   |
-| =RULE-AREA-ChildrenAutorises=           | Les =Children= d'une =AREA= sont son =OBJECTIF= (en premier), des =HABIT= et des =PROJET= ; aucun =HeadingAction= ni =TODO= directement sous une =AREA= (décision du 2026-12-06, voir ci-dessous) | ❌   |
+| =RULE-AREA-ChildrenAutorises=           | Les =Children= d'une =AREA= sont uniquement des =OBJECTIF=, =HABIT=, =AREA= et =PROJET= ; tout autre Child est une violation (décision du 2026-12-06, voir ci-dessous) | ❌   |
 | =RULE-OBJECTIF-CorpsNonVide=            | Le corps d'un =OBJECTIF= est non vide ; un lien suffit, les métadonnées seules ne suffisent pas | ✅ |
 | =RULE-OBJECTIF-SansPlanification=       | Ni =SCHEDULED= ni =DEADLINE=                                                               | ✅   |
 | =RULE-OBJECTIF-SansChildren=            | Aucun enfant                                                                               | ✅   |
@@ -80,7 +80,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 |---------------------------------------------+--------------------------------------------------+-----------------------------------------------------+------------------------------------|
 | =RULE-PROJECT-Deadline=                     | =DEADLINE= ≥ lundi courant obligatoire           | non contrôlé                                        | Ajouter la règle                   |
 | =RULE-HABIT-ScheduledAvecRepetition=        | =SCHEDULED= ou =DEADLINE= avec répéteur          | seul =SCHEDULED= est accepté                        | Accepter aussi =DEADLINE=          |
-| =RULE-AREA-ChildrenAutorises=               | =Children= d'une AREA : OBJECTIF, HABIT, PROJET  | non contrôlé                                        | Ajouter la règle                   |
+| =RULE-AREA-ChildrenAutorises=               | =Children= d'une AREA : OBJECTIF, HABIT, AREA, PROJET | non contrôlé                                        | Ajouter la règle                   |
 | Déclenchement après sauvegarde (Code.md)    | l'audit tourne après *chaque* sauvegarde         | ~gtd-audit-mode~ n'est activé nulle part dans =config.el= | Ajouter ~(gtd-audit-mode 1)~ après ~load!~ |
 | Jeu d'exemples conformes / non conformes (Code.md) | un ZIP d'exemples par règle + script de test | tests ERT intégrés (15), sans fichiers d'exemples séparés | Optionnel                   |
 
@@ -91,27 +91,31 @@ Les deux règles de BasicRule se contredisaient :
 
 Elles sont *remplacées* par une seule règle, validée par l'utilisateur (=DecisionVolontaire=) :
 #+begin_quote
-=RULE-AREA-ChildrenAutorises= : les =Children= d'une =HeadingArea= sont son =HeadingObjectif=
-(en premier), des =HeadingRecurrent= (=HABIT=) et des =HeadingProjet=.
-Aucun =HeadingAction= ni =HeadingTodo= directement sous une =AREA= : une action qui
-n'appartient à aucun projet va dans un projet ou dans l'Inbox.
+=RULE-AREA-ChildrenAutorises= : les =Children= d'une =HeadingArea= sont uniquement des
+=HeadingObjectif=, =HeadingRecurrent= (=HABIT=), =HeadingArea= et =HeadingProjet=.
+Tout autre Child direct est une violation. Une action qui n'appartient à aucun projet va dans
+un projet ou dans l'Inbox.
 #+end_quote
-Justification GTD : un domaine se maintient avec des habitudes ; tout résultat fini devient un projet.
+Justification GTD : un domaine se maintient avec des habitudes et se découpe en sous-domaines ;
+tout résultat fini devient un projet.
 
-| Children d'une AREA                                           | Statut                 |
-|---------------------------------------------------------------+------------------------|
-| =OBJECTIF= (unique, en premier, =RULE-AREA-ObjectifUniqueEnPremier=) | autorisé, obligatoire |
-| =HABIT=                                                       | autorisé               |
-| =PROJET=                                                      | autorisé               |
-| =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY= (=HeadingAction=) | *violation*  |
-| =TODO=                                                        | *violation*            |
-| =AREA=                                                        | à confirmer (sous-domaine d'un domaine ?) |
-| =DONE= (projet ou habitude terminés, en attente de la WeeklyReview) | à confirmer      |
-| =Heading= sans TodoKeyword (notes, regroupements)             | à confirmer            |
-| =TOREVIEW=                                                    | à confirmer (présent uniquement dans le Journal) |
+| Child direct d'une AREA                                                   | Statut                                      |
+|---------------------------------------------------------------------------+---------------------------------------------|
+| =OBJECTIF=                                                                | autorisé (unique et en premier : =RULE-AREA-ObjectifUniqueEnPremier=) |
+| =HABIT=                                                                   | autorisé                                    |
+| =AREA= (sous-domaine)                                                     | autorisé                                    |
+| =PROJET=                                                                  | autorisé                                    |
+| =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY= (=HeadingAction=) | *violation*                                 |
+| =TODO=                                                                    | *violation*                                 |
+| =DONE=                                                                    | *violation* : un =PROJET= ou un =HABIT= terminé doit être archivé ou supprimé |
+| =TOREVIEW=                                                                | *violation*                                 |
+| =Heading= sans TodoKeyword (notes, regroupements)                         | *violation*                                 |
 
-La règle porte sur les =Children= *directs* : sous un =PROJET=, les règles du projet s'appliquent.
-L'=ExclusionToReview= reste prioritaire.
+Portée :
+- la règle porte sur les =Children= *directs* ; sous un =PROJET=, ce sont les règles du projet qui s'appliquent ;
+- l'=ExclusionToReview= reste prioritaire ;
+- une =AREA= sous une =AREA= est soumise aux mêmes règles, y compris =RULE-AREA-ObjectifUniqueEnPremier= ;
+- une =AREA= reste interdite *sous un PROJET* (=RULE-PROJECT-SansAreaEnfant=).
 
 * Sortie (exigences de =ReglesAuditGTD-Code.md=)
 - L'audit ne bloque *jamais* la sauvegarde ; une erreur interne ne produit qu'un message.

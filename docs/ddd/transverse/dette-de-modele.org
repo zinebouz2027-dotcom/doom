@@ -21,7 +21,7 @@
 - [ ] =RULE-PROJECT-Deadline= : non implémentée.
 - [ ] =RULE-HABIT-ScheduledAvecRepetition= : =DEADLINE= avec répéteur refusé à tort.
 - [X] Conflit =RULE-AREA-TousTodoKeywordsAutorises= / =RULE-HABIT-AreaUniquementHabitAutorise= : tranché le 2026-12-06, remplacé par =RULE-AREA-ChildrenAutorises= (voir [[file:../contextes/coeur/audit-gtd.org][audit formel]]).
-- [ ] =RULE-AREA-ChildrenAutorises= : à coder ; 4 cas limites à confirmer (=AREA=, =DONE=, Heading sans TodoKeyword, =TOREVIEW= sous une AREA).
+- [ ] =RULE-AREA-ChildrenAutorises= : à coder (Children autorisés : OBJECTIF, HABIT, AREA, PROJET ; tout le reste est interdit, y compris DONE et les Heading sans TodoKeyword).
 - [ ] =ReglesAuditGTD-BasicRule.md= : à mettre à jour avec =RULE-AREA-ChildrenAutorises= (la référence contient encore les deux règles contradictoires).
 - [ ] ~gtd-audit-mode~ n'est jamais activé dans =config.el= : l'audit après sauvegarde ne tourne pas.
 - [ ] Les types de tags =place=, =temps= et =context= sont définis mais ne sont utilisés par aucune règle.

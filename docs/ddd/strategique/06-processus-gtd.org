@@ -46,7 +46,8 @@ Chaque étape GTD est représentée par une boîte qui indique les =TodoKeyword=
 │ 3. ORGANISER        « ranger au bon endroit, au bon niveau »                          │
 │   AREA ─► OBJECTIF                       FichierMesProjets                           │
 │     ├─► HABIT                            RULE-AREA-ObjectifUniqueEnPremier           │
-│     │   (pas d'action ni de TODO ici)    RULE-AREA-ChildrenAutorises                 │
+│     ├─► AREA (sous-domaine)              RULE-AREA-ChildrenAutorises                 │
+│     │   (rien d'autre directement ici)                                               │
 │     └─► PROJET ─► OBJECTIF               RULE-PROJECT-SansAreaEnfant                 │
 │              ├─► NEXT · TODELEGATE · DELEGATED · WAITING · SOMEDAY  (HeadingAction)  │
 │              └─► HABIT                   RULE-HABIT-ProjetPasUniquementHabit         │
@@ -103,7 +104,7 @@ Question GTD : « Est-ce actionnable ? »
 * 3. Organiser
 | Niveau      | Mot-clé           | Où                         | Règles formelles clés                                  |
 |-------------+-------------------+----------------------------+--------------------------------------------------------|
-| Domaine     | =AREA=            | =MesProjets.txt=           | OBJECTIF unique en premier ; Children : OBJECTIF, HABIT, PROJET seulement ; pas sous un PROJET |
+| Domaine     | =AREA=            | =MesProjets.txt=           | OBJECTIF unique en premier ; Children : OBJECTIF, HABIT, AREA, PROJET seulement ; pas sous un PROJET |
 | Projet      | =PROJET=          | =MesProjets.txt=           | OBJECTIF en premier ; DEADLINE ; ≥ 1 =HeadingAction=   |
 | Action      | =NEXT= …          | sous un projet, ou Inbox   | voir [[file:../contextes/coeur/audit-gtd.org][audit formel]] |
 | Personnes   | tags =@Nom= / =Nom= | =allTag.csv=, =Personnes.txt= | tag déclaré ; un seul acteur par délégation       |
