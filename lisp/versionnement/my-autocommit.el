@@ -1,4 +1,4 @@
-;;; my-autocommit.el --- Commit git à chaque sauvegarde -*- lexical-binding: t; -*-
+;;; my-autocommit.el --- Commit git asynchrone à chaque sauvegarde -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 ;; À chaque sauvegarde d'un fichier appartenant à un dépôt git, ce dépôt est
@@ -6,6 +6,13 @@
 ;; type de fichier. Le message liste les fichiers modifiés (statut court) puis
 ;; le diff complet. Pour limiter aux dossiers choisis, renseigner
 ;; `my/autocommit-roots'.
+;;
+;; ASYNCHRONE : la sauvegarde rend la main tout de suite ; les commandes git
+;; tournent en arrière-plan (processus enchaînés : add → status → diff →
+;; commit). Un seul commit à la fois par dépôt : si l'on sauvegarde pendant
+;; qu'un commit tourne, un nouveau cycle est relancé à la fin, une seule fois,
+;; et il embarque toutes les sauvegardes intermédiaires. En quittant Emacs,
+;; les commits en cours ont quelques secondes pour se terminer.
 ;;
 ;; Aucun push n'est effectué. Pour désactiver : (remove-hook 'after-save-hook
 ;; #'my/autocommit-after-save).
@@ -28,6 +35,9 @@ d'eux sont commités.")
   "Si non nil, le hook écrit ses traces dans *Messages*.
 Les traces sont aussi activées par `emacs --debug-init'.")
 
+(defvar my/autocommit-delai-sortie 5
+  "Secondes accordées aux commits en cours quand on quitte Emacs.")
+
 (defun my/autocommit--debug-p ()
   "Non nil si le mode debug est actif."
   (or my/autocommit-debug
@@ -48,11 +58,7 @@ Les traces sont aussi activées par `emacs --debug-init'.")
       (write-region ligne nil my/autocommit-log-file 'append 'silent)
       (message "%s" (string-trim-right ligne)))))
 
-(defun my/autocommit--git (root &rest args)
-  "Lance git dans ROOT avec ARGS. Renvoie (CODE . SORTIE)."
-  (with-temp-buffer
-    (let ((code (apply #'call-process "git" nil t nil "-C" root args)))
-      (cons code (buffer-string)))))
+;;;; Racine du dépôt
 
 (defun my/autocommit--racine (file)
   "Racine du dépôt git auquel appartient FILE, si FILE est sous `my/autocommit-roots'.
@@ -69,38 +75,113 @@ C'est le dépôt git le plus proche de FILE, quel qu'il soit."
         (my/autocommit--trace "aucun dépôt git pour %s" file)
         nil))))
 
-(defun my/autocommit-after-save ()
-  "Commite tous les changements du dépôt du fichier sauvegardé."
-  (when buffer-file-name
-    (let* ((file (expand-file-name buffer-file-name))
-           (root (my/autocommit--racine file)))
-      (when root
-        (my/autocommit--trace "dépôt : %s" root)
-        (let ((add (my/autocommit--git root "add" "-A")))
-          (unless (zerop (car add))
-            (my/autocommit--trace "git add a échoué : %s" (string-trim (cdr add)))))
-        (let ((statut (string-trim-right
-                       (cdr (my/autocommit--git root "status" "--porcelain")))))
+;;;; git asynchrone
+
+(defun my/autocommit--git-async (root args suite)
+  "Lance git ARGS dans ROOT en arrière-plan, puis appelle (SUITE CODE SORTIE)."
+  (let ((tampon (generate-new-buffer " *autocommit-git*")))
+   (condition-case err
+    (make-process
+     :name "autocommit-git"
+     :buffer tampon
+     :command (append (list "git" "-C" root) args)
+     :connection-type 'pipe
+     :noquery t
+     :sentinel
+     (lambda (proc _evenement)
+       (unless (process-live-p proc)
+         (let ((code (process-exit-status proc))
+               (sortie (with-current-buffer tampon (buffer-string))))
+           (kill-buffer tampon)
+           (funcall suite code sortie)))))
+    ;; git introuvable, dossier disparu… : on poursuit la chaîne avec un échec
+    (error (kill-buffer tampon)
+           (funcall suite 127 (error-message-string err))))))
+
+(defvar my/autocommit--etat (make-hash-table :test #'equal)
+  "Dépôt → `en-cours' (un cycle tourne) ou `a-relancer' (sauvegarde pendant le cycle).")
+
+(defun my/autocommit--fin (root)
+  "Fin d'un cycle pour ROOT : relance une fois s'il y a eu des sauvegardes entre-temps."
+  (if (eq (gethash root my/autocommit--etat) 'a-relancer)
+      (progn (puthash root 'en-cours my/autocommit--etat)
+             (my/autocommit--cycle root))
+    (remhash root my/autocommit--etat)))
+
+(defun my/autocommit--commit (root statut diff)
+  "Écrit le message (STATUT, DIFF) et lance git commit dans ROOT."
+  (let* ((nb (length (split-string statut "\n" t)))
+         (fichier-message (make-temp-file "autocommit-msg-")))
+    (with-temp-file fichier-message
+      (insert (format "Sauvegarde auto : %d fichier(s) modifié(s)\n\n" nb)
+              "Fichiers :\n" statut "\n\n"
+              "Diff :\n" diff))
+    (my/autocommit--git-async
+     root (list "commit" "-q" "-F" fichier-message)
+     (lambda (code sortie)
+       (ignore-errors (delete-file fichier-message))
+       (if (zerop code)
+           (my/autocommit--trace "commit créé : %d fichier(s)" nb)
+         (my/autocommit--trace "commit échoué : %s" (string-trim sortie)))
+       (my/autocommit--fin root)))))
+
+(defun my/autocommit--cycle (root)
+  "Un cycle asynchrone pour ROOT : add → status → diff → commit."
+  (my/autocommit--trace "dépôt : %s" root)
+  (my/autocommit--git-async
+   root '("add" "-A")
+   (lambda (code sortie)
+     (unless (zerop code)
+       (my/autocommit--trace "git add a échoué : %s" (string-trim sortie)))
+     (my/autocommit--git-async
+      root '("status" "--porcelain")
+      (lambda (_code sortie)
+        (let ((statut (string-trim-right sortie)))
           (if (string-empty-p statut)
-              (my/autocommit--trace "aucun changement à commiter")
-            (let* ((nb (length (split-string statut "\n" t)))
-                   (diff (cdr (my/autocommit--git root "diff" "--cached")))
-                   (message-file (make-temp-file "autocommit-msg-")))
-              (unwind-protect
-                  (progn
-                    (with-temp-file message-file
-                      (insert (format "Sauvegarde auto : %d fichier(s) modifié(s)\n\n"
-                                      nb))
-                              (insert "Fichiers :\n" statut "\n\n")
-                              (insert "Diff :\n" diff))
-                    (let ((res (my/autocommit--git root "commit" "-q" "-F" message-file)))
-                      (if (zerop (car res))
-                          (my/autocommit--trace "commit créé : %d fichier(s)" nb)
-                        (my/autocommit--trace "commit échoué : %s"
-                                              (string-trim (cdr res))))))
-                (delete-file message-file)))))))))
+              (progn (my/autocommit--trace "aucun changement à commiter")
+                     (my/autocommit--fin root))
+            (my/autocommit--git-async
+             root '("diff" "--cached")
+             (lambda (_code diff) (my/autocommit--commit root statut diff))))))))))
+
+(defun my/autocommit-lancer (root)
+  "Demande un commit asynchrone de ROOT (regroupé si un cycle tourne déjà)."
+  (if (gethash root my/autocommit--etat)
+      (puthash root 'a-relancer my/autocommit--etat)
+    (puthash root 'en-cours my/autocommit--etat)
+    (condition-case err
+        (my/autocommit--cycle root)
+      (error (remhash root my/autocommit--etat)
+             (my/autocommit--trace "lancement impossible : %s" (error-message-string err))))))
+
+(defun my/autocommit-en-cours-p (&optional root)
+  "Non nil si un commit tourne (pour ROOT, ou pour n'importe quel dépôt)."
+  (if root (and (gethash root my/autocommit--etat) t)
+    (> (hash-table-count my/autocommit--etat) 0)))
+
+(defun my/autocommit-attendre (&optional delai)
+  "Attend la fin des commits en cours, au plus DELAI secondes (10 par défaut).
+Renvoie non nil si tout est terminé."
+  (let ((limite (time-add (current-time) (or delai 10))))
+    (while (and (my/autocommit-en-cours-p) (time-less-p (current-time) limite))
+      (accept-process-output nil 0.05))
+    (not (my/autocommit-en-cours-p))))
+
+;;;; Hooks
+
+(defun my/autocommit-after-save ()
+  "Lance, sans attendre, le commit du dépôt du fichier sauvegardé."
+  (when buffer-file-name
+    (let ((root (my/autocommit--racine (expand-file-name buffer-file-name))))
+      (when root (my/autocommit-lancer root)))))
+
+(defun my/autocommit--avant-sortie ()
+  "En quittant Emacs : laisse aux commits en cours le temps de finir."
+  (when (my/autocommit-en-cours-p)
+    (my/autocommit-attendre my/autocommit-delai-sortie)))
 
 (add-hook 'after-save-hook #'my/autocommit-after-save)
+(add-hook 'kill-emacs-hook #'my/autocommit--avant-sortie)
 
 (provide 'my-autocommit)
 
