@@ -1,0 +1,6 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+
+* PROJET Migration
+** OBJECTIF Résultat attendu
+Le livrable est validé par le client.
+** NEXT Planifier la réunion de lancement

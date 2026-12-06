@@ -1,0 +1,15 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+
+* AREA Santé
+** OBJECTIF Rester en forme
+Courir trois fois par semaine.
+** HABIT Courir
+SCHEDULED: <2026-11-20 ven. +1w>
+** AREA Sport
+*** OBJECTIF Garder la forme
+Un semi par an.
+** PROJET Courir un semi
+DEADLINE: <2026-12-04 ven.>
+*** OBJECTIF Résultat attendu
+Le livrable est validé par le client.
+*** NEXT Planifier la réunion de lancement

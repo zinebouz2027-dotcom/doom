@@ -1,0 +1,8 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+
+* TOREVIEW [2026-11-18 mer.]Réunion d'équipe
+** NEXT Relancer le fournisseur :Inconnu:
+SCHEDULED: <2026-11-09 lun.>
+** AREA Sans objectif
+*** TODO Daté
+SCHEDULED: <2026-11-20 ven.>
