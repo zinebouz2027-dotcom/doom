@@ -93,3 +93,7 @@
     (should fab-inbox-debug)
     (fab-inbox--log "trace %d" 7)
     (should (string-match-p "trace 7" (with-current-buffer "*fab-inbox-debug*" (buffer-string))))))
+
+(ert-deftest inbox-mail/feature-nommee-comme-le-fichier ()
+  (should (featurep 'inbox-mail))
+  (should-not (featurep 'fab-inbox-mail)))
