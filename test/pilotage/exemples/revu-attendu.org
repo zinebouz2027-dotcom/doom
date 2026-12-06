@@ -1,0 +1,6 @@
+#+TODO: TODO NEXT DELEGATED | DONE
+* Journal
+** REVU [{{DATE}}] Copier le dossier :@Bob:
+** Sans état
+* Projets
+** TODO Hors du journal

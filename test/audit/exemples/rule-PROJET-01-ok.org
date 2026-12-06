@@ -1,7 +1,11 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-PROJECT-ObjectifUniqueEnPremier
+# OBJECTIF : Un PROJET a un seul OBJECTIF, en premier enfant.
+# ATTENDU  : aucune violation
+# POURQUOI : OBJECTIF en premier, puis une NEXT ; DEADLINE de la semaine courante.
 
 * PROJET Migration
-DEADLINE: <2026-11-20 ven.>
+DEADLINE: <{{J}}>
 ** OBJECTIF Résultat attendu
 Le livrable est validé par le client.
 ** NEXT Planifier la réunion de lancement

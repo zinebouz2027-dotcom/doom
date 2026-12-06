@@ -1,0 +1,6 @@
+** NEXT Rappel sans texte
+* Output
+** OK — {{...}}
+** Changements (2)
+- Titre : « ** TODO Rappel sans texte » → « ** NEXT Rappel sans texte »
+- Body vide : ligne « Body » effacée

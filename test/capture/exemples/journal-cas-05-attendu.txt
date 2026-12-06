@@ -1,0 +1,8 @@
+* Journal
+** {{ANNEE_ISO}}
+*** {{SEMAINE_ISO}}
+**** {{DATE}} {{...}}
+***** {{HORODATAGE}}Detente
+:LOGBOOK:
+CLOCK: {{...}}
+:END:

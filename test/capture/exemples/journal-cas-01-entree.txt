@@ -1,0 +1,7 @@
+# OBJECTIF : Avant une capture du Journal, le titre « * Journal » est créé s'il manque.
+# CIBLE    : Journal
+# ATTENDU  : voir journal-cas-01-attendu.txt : « * Journal » ajouté à la fin, le reste intact.
+# POURQUOI : sans « * Journal » de niveau 1, Org refuse la capture
+#            (« Heading not found on level 1: Journal »).
+#+TODO: TODO | DONE
+* Autre

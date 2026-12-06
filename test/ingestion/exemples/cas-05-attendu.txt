@@ -1,0 +1,7 @@
+** DELEGATED Point projet :@Bob:@Alice:
+*** Body
+Ordre du jour.
+* Output
+** OK — {{...}}
+** Changements (1)
+- Titre : « ** TODO Point projet bob@x.com alice@x.com » → « ** DELEGATED Point projet :@Bob:@Alice: »

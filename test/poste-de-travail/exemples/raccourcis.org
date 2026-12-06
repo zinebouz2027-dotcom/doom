@@ -1,0 +1,22 @@
+# OBJECTIF : Spécifier les raccourcis clavier du poste de travail.
+# ATTENDU  : chaque touche lance la commande du tableau, dans la carte indiquée
+#            (global = partout ; org-mode-map = dans les fichiers Org seulement).
+# POURQUOI : colonne « pourquoi ».
+
+#+NAME: raccourcis
+| touche   | carte        | commande                  | pourquoi                                                        |
+|----------+--------------+---------------------------+-----------------------------------------------------------------|
+| C-x C-b  | global       | org-roam-node-find        | trouver une note Org-roam                                       |
+| C-&      | global       | windmove-left             | fenêtre de gauche (touche 1 du clavier AZERTY)                  |
+| C-é      | global       | windmove-right            | fenêtre de droite (touche 2 du clavier AZERTY)                  |
+| C-à      | global       | switch-to-agenda          | revenir à l'agenda                                              |
+| C-)      | global       | switch-to-points          | fin du nœud « Points »                                          |
+| C-ç      | global       | switch-to-inboxmail       | ouvrir l'InboxMail du profil                                    |
+| C-è      | global       | switch-to-mesprojet       | ouvrir MesProjets.txt du profil                                 |
+| C--      | global       | switch-to-inbox           | ouvrir l'Inbox                                                  |
+| <M-prior> | global      | dogears-back              | position précédente (historique dogears)                        |
+| <M-next> | global       | dogears-forward           | position suivante                                               |
+| M-g d    | global       | dogears-go                | choisir une position dans l'historique                          |
+| M-/      | global       | my/completer-mot-gtd      | compléter un mot avec les mots de GTD/RoamNotes                 |
+| M-.      | org-mode-map | my/roam-inserer-lien-gtd  | lien Org-roam vers MesProjets.txt ou Reference*.txt seulement   |
+| M-§      | org-mode-map | my/roam-inserer-lien-tous | lien Org-roam vers n'importe quel nœud                          |

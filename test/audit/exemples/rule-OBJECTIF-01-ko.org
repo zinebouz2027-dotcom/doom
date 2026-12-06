@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-OBJECTIF-CorpsNonVide
+# OBJECTIF : Un OBJECTIF sans texte est signalé.
+# ATTENDU  : RULE-OBJECTIF-CorpsNonVide
+# POURQUOI : Le corps ne contient qu'un tiroir PROPERTIES : les métadonnées ne comptent pas comme texte.
 
 * OBJECTIF Livrer la V2
 :PROPERTIES:

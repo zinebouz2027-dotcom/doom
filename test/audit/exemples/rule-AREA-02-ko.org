@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-AREA-ChildrenAutorises
+# OBJECTIF : Une action directement sous une AREA est signalée.
+# ATTENDU  : RULE-AREA-ChildrenAutorises
+# POURQUOI : Une NEXT est un enfant direct de l'AREA : elle devrait être dans un PROJET ou dans l'Inbox.
 
 * AREA Santé
 ** OBJECTIF Rester en forme

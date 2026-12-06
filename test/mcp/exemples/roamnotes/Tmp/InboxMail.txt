@@ -1,0 +1,4 @@
+** TODO Sujet mail bob@x.com
+*** Body
+Bonjour
+Texte utile

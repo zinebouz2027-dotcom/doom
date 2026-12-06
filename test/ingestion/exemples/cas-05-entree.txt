@@ -1,0 +1,7 @@
+# OBJECTIF : Plusieurs personnes connues donnent plusieurs TagActeur.
+# ATTENDU  : DELEGATED avec @Bob et @Alice.
+# POURQUOI : chaque adresse connue ajoute son tag. Attention : l'AuditFormel exigera de garder un
+#            seul TagActeur (RULE-DELEGATED-TagActeurUnique) lors de la clarification.
+** TODO Point projet bob@x.com alice@x.com
+*** Body
+Ordre du jour.

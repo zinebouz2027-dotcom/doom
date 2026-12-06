@@ -1,3 +1,7 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-WAITING-PlanificationObligatoire
+# OBJECTIF : Une WAITING sans date est signalée.
+# ATTENDU  : RULE-WAITING-PlanificationObligatoire
+# POURQUOI : Ni SCHEDULED ni DEADLINE : l'attente risque d'être oubliée.
 
 * WAITING Validation du budget :@MarieDupont:

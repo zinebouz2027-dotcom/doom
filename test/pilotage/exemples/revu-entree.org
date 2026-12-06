@@ -1,0 +1,10 @@
+#+TODO: TODO NEXT DELEGATED | DONE
+# OBJECTIF : Marquer comme relus les éléments du Journal (commande M-A, revue par acteur).
+# ATTENDU  : voir revu-attendu.org — chaque titre AVEC mot-clé sous « Journal » devient « REVU [date du jour] ».
+# POURQUOI : un compte rendu relu avec la personne est archivé dans le Journal ;
+#            un titre sans mot-clé ou hors du Journal n'est pas touché.
+* Journal
+** DELEGATED Copier le dossier :@Bob:
+** Sans état
+* Projets
+** TODO Hors du journal

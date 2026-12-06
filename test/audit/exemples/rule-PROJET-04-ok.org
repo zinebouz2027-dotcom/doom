@@ -1,16 +1,19 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-PROJECT-AppartenanceAreaFacultative
+# OBJECTIF : Un PROJET peut être sous une AREA ou non.
+# ATTENDU  : aucune violation
+# POURQUOI : Le premier PROJET est sous une AREA, le second à la racine : les deux sont conformes.
 
 * AREA Travail
 ** OBJECTIF Être fiable
 Tenir ses engagements.
 ** PROJET Migration
-DEADLINE: <2026-11-20 ven.>
+DEADLINE: <{{J}}>
 *** OBJECTIF Résultat attendu
 Le livrable est validé par le client.
 *** NEXT Planifier la réunion de lancement
-
 * PROJET Projet hors AREA
-DEADLINE: <2026-12-04 ven.>
+DEADLINE: <{{J+8}}>
 ** OBJECTIF Résultat attendu
 Le livrable est validé par le client.
 ** NEXT Planifier la réunion de lancement

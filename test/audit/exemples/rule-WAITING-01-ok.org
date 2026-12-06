@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-WAITING-TagActeurUnique
+# OBJECTIF : Une WAITING a exactement un TagActeur.
+# ATTENDU  : aucune violation
+# POURQUOI : Un seul TagActeur (@MarieDupont) ; Bureau est un tag d'un autre type, autorisé.
 
 * WAITING Validation du budget :@MarieDupont:Bureau:
-SCHEDULED: <2026-11-20 ven.>
+SCHEDULED: <{{J}}>

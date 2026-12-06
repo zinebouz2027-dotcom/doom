@@ -1,0 +1,41 @@
+# OBJECTIF : Spécifier la complétion (minibuffer, liens Org-roam, mots).
+# ATTENDU  : les tableaux ci-dessous.
+# POURQUOI : colonne « pourquoi ».
+
+* Minibuffer : recherche approximative à la demande
+#+NAME: orderless
+| saisie | style appliqué | motif recherché | pourquoi                                                    |
+|--------+----------------+-----------------+-------------------------------------------------------------|
+| ~mepr  | orderless-flex | mepr            | le ~ demande une recherche approximative : mepr → MesProjets |
+| mepr   | (aucun)        |                 | sans ~, recherche exacte (orderless par défaut)             |
+| mes    | (aucun)        |                 | mot ordinaire                                               |
+| ~      | (aucun)        |                 | un ~ seul reste un caractère ordinaire                      |
+| a~b    | (aucun)        |                 | le ~ ne compte qu'en début de mot                           |
+
+* M-. : nœuds Org-roam proposés
+#+NAME: roam
+| fichier du nœud        | proposé par M-. | pourquoi                                  |
+|------------------------+-----------------+-------------------------------------------|
+| MesProjets.txt         | oui             | fichier des projets                       |
+| ReferenceGeneral.txt   | oui             | Reference*.txt                            |
+| ReferenceStago.txt     | oui             | Reference*.txt                            |
+| Personnes.txt          | non             | ni MesProjets ni Reference                |
+| MesProjets.txt.bak     | non             | le nom doit être exactement MesProjets.txt |
+| AReference.txt         | non             | doit COMMENCER par Reference              |
+| ReferenceGeneral.org   | non             | seuls les .txt sont concernés             |
+
+* M-/ : mots proposés (dossier d'exemple « mots/ »)
+Le dossier [[file:mots/][mots/]] joue le rôle de GTD/RoamNotes : MesProjets.txt, notes.org,
+image.png et un sous-dossier Tmp/.
+#+NAME: mots
+| mot           | proposé par M-/ | pourquoi                                                      |
+|---------------+-----------------+---------------------------------------------------------------|
+| Programmation | oui             | dans MesProjets.txt, à la racine du dossier                   |
+| PROJET        | oui             | les mots-clés sont des mots comme les autres                  |
+| Bibliothèque  | oui             | dans notes.org (les .org comptent aussi), accents compris     |
+| municipale    | oui             | idem                                                          |
+| Lien          | non             | texte affiché d'un lien Org-roam [[id:…][Lien Roam]]          |
+| AutreNoeud    | non             | cible d'un lien [[roam:AutreNoeud]]                           |
+| Souterrain    | non             | dans Tmp/ : les sous-dossiers sont ignorés                    |
+| Photographie  | non             | dans image.png : seuls les .txt et .org sont lus              |
+| et            | non             | moins de 4 lettres                                            |

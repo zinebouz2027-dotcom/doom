@@ -1,0 +1,11 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# Espace PRO pour le serveur gtd-tags (voir ../../requetes.org).
+# « bob » (sans @) n'est pas déclaré dans le allTag.csv de cet espace.
+* PROJET Migration :@T:
+** OBJECTIF Fini
+Ok
+** DELEGATED Tests de charge :@Bob:
+SCHEDULED: <{{J+10}}>
+** NEXT Revue avec bob :bob:
+* TOREVIEW [{{J}}]Réunion
+** NEXT Secret :@Bob:

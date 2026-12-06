@@ -114,8 +114,9 @@ Portée :
 
 * Exemples par règle
 Chaque règle a un exemple conforme et un non conforme dans [[file:../../../../test/audit/exemples/README.org][test/audit/exemples/]]
-(=rule-<MOTCLE>-<NN>-ok.org= / =-ko.org=). Le test =test-gtd-audit-exemples.el= vérifie : aucune violation
-pour un =-ok=, exactement la violation attendue pour un =-ko=, et un exemple pour chaque règle codée.
+(=rule-<MOTCLE>-<NN>-ok.org= / =-ko.org=). Chaque fichier explique son cas (« # RÈGLE / # OBJECTIF / # ATTENDU / # POURQUOI ») et utilise des dates
+relatives (={{J}}=, ={{J+8}}=, ={{J-8}}=). Le test =test-gtd-audit-exemples.el= vérifie : aucune violation
+pour un =-ok=, exactement la violation de la ligne ATTENDU pour un =-ko=, et un exemple pour chaque règle codée.
 
 * Sortie (exigences de =ReglesAuditGTD-Code.md=)
 - L'audit ne bloque *jamais* la sauvegarde ; une erreur interne ne produit qu'un message.

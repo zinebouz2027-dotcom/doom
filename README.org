@@ -136,21 +136,27 @@ Détails : [[file:docs/mcp.org][docs/mcp.org]].
 
 * Tests
 #+begin_src sh
-bash test/runTest.sh                                              # syntaxe + 179 tests ERT
+bash test/runTest.sh                                              # syntaxe + 214 tests ERT
 MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + 7 tests d'intégration MCP
 #+end_src
 Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapshot).
 
-| Sous-domaine        | Tests |
-|---------------------+-------|
-| audit               |    28 |
-| pilotage            |    19 |
-| capture             |    16 |
-| ingestion           |    11 |
-| environnement       |    14 |
-| noyau               |     2 |
-| versionnement       |    10 |
-| connaissance        |     1 |
-| poste-de-travail    |    26 |
-| mcp                 |    52 |
-| *Total*             |   179 |
+*Spécification par l'exemple* : chaque sous-domaine a un dossier =test/<sous-domaine>/exemples/=
+lisible sans Lisp (fichiers commentés « OBJECTIF / ATTENDU / POURQUOI », paires entrée / attendu,
+tableaux Org avec une colonne « pourquoi »). Les dates y sont relatives (={{J+8}}=…), donc les
+exemples restent vrais dans le temps. Chaque test Lisp commence par son objectif, son résultat
+attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
+
+| Sous-domaine        | Tests | Fichiers d'exemple |
+|---------------------+-------+--------------------|
+| audit               |    28 |                 50 |
+| pilotage            |    28 |                  4 |
+| capture             |    24 |                 15 |
+| ingestion           |    13 |                 15 |
+| environnement       |    16 |                  2 |
+| noyau               |     6 |                  1 |
+| versionnement       |    11 |                  1 |
+| connaissance        |     2 |                  1 |
+| poste-de-travail    |    31 |                  7 |
+| mcp                 |    55 |                  9 |
+| *Total*             |   214 |                105 |

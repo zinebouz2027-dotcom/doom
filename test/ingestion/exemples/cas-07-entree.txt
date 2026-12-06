@@ -1,0 +1,14 @@
+# OBJECTIF : Les en-têtes d'un mail transféré sont supprimés, pas les lignes qui leur ressemblent.
+# ATTENDU  : « De : », « Envoyé : », « À : », « Objet : » effacés ; « Devis… », « À faire… »
+#            et « Objectifs… » conservés.
+# POURQUOI : seules les lignes d'en-tête (mot suivi de « : ») sont du bruit. Correction du
+#            2026-12-06 : l'ancien motif « ^De » effaçait aussi « Devis en pièce jointe ».
+** TODO Transfert devis
+*** Body
+De : Bob Martin
+Envoyé : lundi 7 décembre
+À : Paul
+Objet : Devis
+Devis en pièce jointe.
+À faire avant vendredi.
+Objectifs du trimestre en annexe.

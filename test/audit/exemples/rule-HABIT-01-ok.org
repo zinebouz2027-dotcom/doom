@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-HABIT-ScheduledAvecRepetition
+# OBJECTIF : Un HABIT a une date avec répéteur (SCHEDULED ou DEADLINE).
+# ATTENDU  : aucune violation
+# POURQUOI : DEADLINE avec répéteur +1m (tous les mois).
 
 * HABIT Payer le loyer
-DEADLINE: <2026-11-20 ven. +1m>
+DEADLINE: <{{J}} +1m>

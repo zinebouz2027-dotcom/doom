@@ -1,0 +1,9 @@
+** DELEGATED Réunion budget :@Bob:
+*** Body
+Voir le document joint.
+* Output
+** OK — {{...}}
+** Changements (3)
+- Titre : « ** TODO Réunion budget bob@x.com » → « ** DELEGATED Réunion budget :@Bob: »
+- Ligne effacée (motif « Bonjour ») : Bonjour Paul,
+- Ligne effacée (motif « ^Cordialement ») : Cordialement

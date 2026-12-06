@@ -1,0 +1,17 @@
+# OBJECTIF : Spécifier les dossiers et le comportement d'Emacs selon le poste et l'espace.
+# ATTENDU  : les tableaux ci-dessous.
+# POURQUOI : colonne « pourquoi » de chaque ligne.
+#
+# MSYSTEM = MINGW64 sous Windows (MSYS2), vide sous Linux.
+# MY_ENV  = PERSO pour l'espace personnel ; WHITE ou RO pour un thème clair (RO = lecture seule) ;
+#           vide pour l'espace travail.
+
+#+NAME: profils
+| MSYSTEM | MY_ENV | org-directory                                 | org-tmp-directory                                  | thème clair | lecture seule | pourquoi                                                         |
+|---------+--------+-----------------------------------------------+----------------------------------------------------+-------------+---------------+------------------------------------------------------------------|
+|         | PERSO  | ~/Repos/Perso/RoamNotes/                      | ~/Repos/Perso/RoamNotes/                           | non         | non           | Linux, espace perso : tout est directement dans RoamNotes/       |
+|         |        | ~/Repos/Travail/RoamNotes/                    | ~/Repos/Travail/RoamNotes/                         | non         | non           | Linux, espace travail                                            |
+| MINGW64 | PERSO  | d:/Repos/Perso/RoamNotes/                     | d:/Repos/Perso/RoamNotes/                          | non         | non           | Windows, espace perso                                            |
+| MINGW64 |        | ~/OneDrive - Diagnostica Stago/GTD/RoamNotes/ | ~/OneDrive - Diagnostica Stago/GTD/RoamNotes/Tmp/  | non         | non           | Windows, espace travail : sous-dossiers Tmp/, Perso/, Data/ séparés |
+|         | WHITE  | ~/Repos/Travail/RoamNotes/                    | ~/Repos/Travail/RoamNotes/                         | oui         | non           | thème clair, espace travail                                      |
+|         | RO     | ~/Repos/Travail/RoamNotes/                    | ~/Repos/Travail/RoamNotes/                         | oui         | oui           | consultation : thème clair et fichiers ouverts en lecture seule  |

@@ -1,3 +1,7 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-TOREVIEW-DateReview
+# OBJECTIF : La date d'un TOREVIEW est dans la semaine courante.
+# ATTENDU  : aucune violation
+# POURQUOI : Date d'aujourd'hui.
 
-* TOREVIEW [2026-11-16 lun.]Réunion d'équipe
+* TOREVIEW [{{J}}]Réunion d'équipe

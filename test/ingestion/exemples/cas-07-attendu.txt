@@ -1,0 +1,13 @@
+** NEXT Transfert devis
+*** Body
+Devis en pièce jointe.
+À faire avant vendredi.
+Objectifs du trimestre en annexe.
+* Output
+** OK — {{...}}
+** Changements (5)
+- Titre : « ** TODO Transfert devis » → « ** NEXT Transfert devis »
+- Ligne effacée (motif « ^De *: ») : De : Bob Martin
+- Ligne effacée (motif « ^Envoyé *: ») : Envoyé : lundi 7 décembre
+- Ligne effacée (motif « ^À *: ») : À : Paul
+- Ligne effacée (motif « ^Objet *: ») : Objet : Devis

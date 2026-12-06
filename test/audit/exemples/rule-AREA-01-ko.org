@@ -1,7 +1,11 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-AREA-ObjectifUniqueEnPremier
+# OBJECTIF : Un OBJECTIF qui n'est pas en premier est signalé.
+# ATTENDU  : RULE-AREA-ObjectifUniqueEnPremier
+# POURQUOI : Le HABIT est placé avant l'OBJECTIF : l'OBJECTIF n'est pas le premier enfant.
 
 * AREA Santé
 ** HABIT Courir
-SCHEDULED: <2026-11-20 ven. +1w>
+SCHEDULED: <{{J}} +1w>
 ** OBJECTIF Rester en forme
 Courir trois fois par semaine.

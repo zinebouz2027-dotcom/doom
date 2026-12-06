@@ -1,0 +1,65 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF : Spécifier le calcul du pilotage (agenda) sur un MesProjets d'exemple.
+# ATTENDU  : chaque titre porte, dans ses propriétés, ce que le pilotage doit calculer :
+#   BILAN_ATTENDU     (PROJET)  actif | futur | aucune   — couleur et affichage du projet
+#   ETAT_ATTENDU      (action)  due | futur | sans-date  — due = SCHEDULED ou DEADLINE ≤ aujourd'hui
+#   PRIORITE_ATTENDUE (action)  priorité du PROJET le plus proche, ou « aucune »
+#   MASQUEE_ATTENDU   (PROJET ou action) oui | non — masqué dans les blocs projets de l'agenda
+# POURQUOI : propriété POURQUOI de chaque titre.
+# Dates relatives : {{J-1}} = hier (échue), {{J+10}} = dans 10 jours (future).
+
+* PROJET [#A] Projet A
+:PROPERTIES:
+:BILAN_ATTENDU: actif
+:MASQUEE_ATTENDU: non
+:POURQUOI: au moins une action n'est pas future (« Action due » est échue) : le projet est affiché.
+:END:
+** NEXT Action due
+SCHEDULED: <{{J-1}}>
+:PROPERTIES:
+:ETAT_ATTENDU: due
+:PRIORITE_ATTENDUE: A
+:MASQUEE_ATTENDU: non
+:POURQUOI: planifiée hier, donc échue ; elle hérite la priorité A de son projet et reste visible.
+:END:
+** NEXT Action future
+SCHEDULED: <{{J+10}}>
+:PROPERTIES:
+:ETAT_ATTENDU: futur
+:PRIORITE_ATTENDUE: A
+:MASQUEE_ATTENDU: oui
+:POURQUOI: planifiée dans 10 jours : pas encore à faire, donc masquée.
+:END:
+** NEXT Action sans date
+:PROPERTIES:
+:ETAT_ATTENDU: sans-date
+:PRIORITE_ATTENDUE: A
+:MASQUEE_ATTENDU: non
+:POURQUOI: sans date, elle est à faire maintenant ; affichée car les actions sans date sont montrées par défaut.
+:END:
+* PROJET [#C] Projet futur
+:PROPERTIES:
+:BILAN_ATTENDU: futur
+:MASQUEE_ATTENDU: oui
+:POURQUOI: sa seule action a une DEADLINE dans 20 jours : tout le projet est pour plus tard, il est masqué.
+:END:
+** NEXT Plus tard
+DEADLINE: <{{J+20}}>
+:PROPERTIES:
+:ETAT_ATTENDU: futur
+:PRIORITE_ATTENDUE: C
+:MASQUEE_ATTENDU: oui
+:POURQUOI: échéance dans 20 jours ; priorité C héritée du projet.
+:END:
+* PROJET [#B] Projet vide
+:PROPERTIES:
+:BILAN_ATTENDU: aucune
+:POURQUOI: il ne contient qu'une note, aucune action : il est affiché en rouge.
+:END:
+** Note
+* NEXT Orpheline
+:PROPERTIES:
+:ETAT_ATTENDU: sans-date
+:PRIORITE_ATTENDUE: aucune
+:POURQUOI: elle n'est dans aucun PROJET, donc elle n'hérite d'aucune priorité.
+:END:

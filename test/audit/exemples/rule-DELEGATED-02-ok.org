@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-DELEGATED-PlanificationObligatoire
+# OBJECTIF : Une DELEGATED a une date.
+# ATTENDU  : aucune violation
+# POURQUOI : SCHEDULED aujourd'hui (date de relance).
 
 * DELEGATED Réponse :@MarieDupont:
-SCHEDULED: <2026-11-20 ven.>
+SCHEDULED: <{{J}}>

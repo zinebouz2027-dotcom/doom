@@ -1,0 +1,51 @@
+# OBJECTIF : Spécifier les modèles de capture (C-c c).
+# ATTENDU  : les tableaux ci-dessous.
+# POURQUOI : colonne « pourquoi » de chaque ligne.
+#
+# fichier : journal = Tmp/journal.txt (org-default-point-file), inbox = Tmp/AClasser.txt
+#           (org-default-travail-file) ; titre : titre sous lequel la capture est rangée ;
+# arbre   : semaine = arbre Journal > année > semaine ISO > jour, jour = arbre par jour ;
+# pointage: oui = le temps est pointé dès l'ouverture de la capture et après validation.
+
+#+NAME: modeles
+| touche | description       | fichier | titre   | commence par | arbre   | pointage | pourquoi                                                  |
+|--------+-------------------+---------+---------+--------------+---------+----------+-----------------------------------------------------------|
+| TX     | XGZ               | journal | Journal | * TOREVIEW   | semaine | oui      | point individuel : compte rendu à relire dans la semaine   |
+| TN     | NSF               | journal | Journal | * TOREVIEW   | semaine | oui      | point individuel                                          |
+| TH     | HJL               | journal | Journal | * TOREVIEW   | semaine | oui      | point individuel                                          |
+| TC     | CSN               | journal | Journal | * TOREVIEW   | semaine | oui      | point individuel                                          |
+| TV     | EVX               | journal | Journal | * TOREVIEW   | semaine | oui      | point individuel                                          |
+| TD     | DVL               | journal | Journal | * TOREVIEW   | semaine | oui      | point individuel                                          |
+| Sk     | Pause/kf          | journal | Journal | * %U         | semaine | oui      | suivi du temps                                            |
+| Sd     | Detente           | journal | Journal | * %U         | semaine | oui      | suivi du temps                                            |
+| Sm     | Mail, trie GTD... | journal | Journal | * %U         | semaine | oui      | suivi du temps                                            |
+| Ss     | Suivi avec texte  | journal | Journal | * %U         | semaine | oui      | suivi du temps                                            |
+| t      | Todo              | inbox   | Inbox   | * TODO       | —       | non      | collecte : élément à clarifier, sans date                 |
+| n      | NEXT              | inbox   | Inbox   | * NEXT       | —       | non      | collecte : action déjà claire                             |
+| j      | Journal           | journal | —       | * %U         | jour    | oui      | note de journal du jour                                   |
+| p      | Point             | journal | Journal | * TOREVIEW   | semaine | oui      | réunion : compte rendu à relire                           |
+| f      | Point FUTUR       | journal | Journal | * TOREVIEW   | semaine | non      | réunion à venir : rien à pointer maintenant               |
+| D      | DailyReview       | journal | Journal | * %U         | semaine | oui      | revue quotidienne                                         |
+| w      | WeeklyReview      | journal | Journal | * %U         | semaine | oui      | revue hebdomadaire                                        |
+
+* Groupes de touches
+#+NAME: groupes
+| touche | description | pourquoi                                       |
+|--------+-------------+------------------------------------------------|
+| T      | Personnes   | regroupe les points individuels (TX, TN…)      |
+| S      | Suivi       | regroupe le suivi du temps (Sk, Sd, Sm, Ss)    |
+
+* Coller une liste de personnes (M-p)
+Le presse-papiers « NOM, Prénom; … » (copié depuis Outlook) devient des liens Org-roam,
+un par ligne ; « (EXT) » est retiré. Sans virgule, le texte est collé tel quel.
+#+NAME: personnes
+| presse-papiers                                 | résultat (une ligne par lien)                                 |
+|------------------------------------------------+---------------------------------------------------------------|
+| DUPONT, Jean; MARTIN, Paul (EXT); BERNARD , Léa ; | [[roam:JeanDUPONT]] ; [[roam:PaulMARTIN]] ; [[roam:LéaBERNARD]] |
+| Texte libre                                    | Texte libre                                                   |
+
+* Raccourcis
+#+NAME: raccourcis
+| touche | commande            | pourquoi                                  |
+|--------+---------------------+-------------------------------------------|
+| M-p    | fpe-paste-personnes | coller une liste de participants Outlook  |

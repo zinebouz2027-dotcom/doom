@@ -1,0 +1,8 @@
+# OBJECTIF : Collecter un élément dans l'Inbox (outil MCP capturer, modèle t).
+# CAPTURE  : t | Appeler le garage
+# ATTENDU  : « ** TODO Appeler le garage » à la fin de l'Inbox, avant « * Autre », avec l'heure de capture.
+# POURQUOI : le modèle t range un TODO (à clarifier, sans date) sous « Inbox » ; le titre suivant n'est pas touché.
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+* Inbox
+** TODO Existant
+* Autre

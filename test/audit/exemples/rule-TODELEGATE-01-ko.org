@@ -1,5 +1,9 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-TODELEGATE-TagActeurUnique
+# OBJECTIF : Deux TagActeur, dont un hérité, sont signalés.
+# ATTENDU  : RULE-TODELEGATE-TagActeurUnique
+# POURQUOI : @MarieDupont (hérité du parent) + @AbdelhalimBENJMILA (local) = deux TagActeur.
 
 * Dossier client :@MarieDupont:
 ** TODELEGATE Confier la relecture :@AbdelhalimBENJMILA:
-SCHEDULED: <2026-11-20 ven.>
+SCHEDULED: <{{J}}>

@@ -1,0 +1,10 @@
+# OBJECTIF : Un mail d'une personne connue devient une délégation.
+# ATTENDU  : DELEGATED avec le TagActeur @Bob ; adresse retirée du titre ; formule de politesse
+#            et ligne vide supprimées du Body ; compte rendu dans « * Output ».
+# POURQUOI : Bob@X.com est dans allTag.csv avec le tag @Bob (comparaison sans tenir compte des majuscules).
+** TODO Réunion budget bob@x.com
+*** Body
+Bonjour Paul,
+
+Voir le document joint.
+Cordialement

@@ -1,0 +1,8 @@
+** NEXT Devis fournisseur contact@fournisseur.fr
+*** Body
+Devis en pièce jointe.
+* Output
+** OK — {{...}}
+** Changements (2)
+- ATTENTION : mail inconnu de allTag.csv, conservé : contact@fournisseur.fr
+- Titre : « ** TODO Devis fournisseur contact@fournisseur.fr » → « ** NEXT Devis fournisseur contact@fournisseur.fr »

@@ -1,3 +1,7 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-NEXT-SansDate
+# OBJECTIF : Une NEXT peut ne pas avoir de date.
+# ATTENDU  : aucune violation
+# POURQUOI : Sans date, la NEXT est à faire dans la semaine.
 
 * NEXT Appeler le garage

@@ -1,40 +1,61 @@
-#+TITLE: Exemples conformes et non conformes par règle
+#+TITLE: AuditFormel — exemples conformes et non conformes
 #+STARTUP: content
 
-Jeu d'exemples demandé par =ReglesAuditGTD-Code.md= : pour chaque règle du DDD
-(=docs/ddd/contextes/coeur/audit-gtd.org=), un fichier conforme (=-ok=) et un non conforme (=-ko=).
+Chaque règle de l'AuditFormel ([[file:../../../docs/ddd/contextes/coeur/audit-gtd.org][audit-gtd.org]]) a un exemple
+conforme (=-ok=) et, sauf pour les règles qui ne font qu'autoriser, un exemple non conforme (=-ko=).
 
-- =rule-<MOTCLE>-<NN>-ok.org= :: *aucune* violation attendue.
-- =rule-<MOTCLE>-<NN>-ko.org= :: *exactement une* violation : celle de la règle.
-- Date de référence :: mercredi 2026-11-18 (=SemaineCourante= = 16 → 22 novembre 2026). Les tests figent l'horloge à cette date ; les exemples restent donc valables dans le temps.
-- Tags :: déclarés dans =allTag.csv= (ce dossier).
-- Vérification :: =test/audit/test-gtd-audit-exemples.el= (lancé par =bash test/runTest.sh=).
+* Comment lire un exemple
+L'en-tête de chaque fichier explique le cas :
+#+begin_example
+# RÈGLE    : la règle illustrée
+# OBJECTIF : ce que le cas vérifie
+# ATTENDU  : « aucune violation » (-ok) ou l'identifiant de la règle (-ko)
+# POURQUOI : la raison, en français
+#+end_example
+- Un =-ok= ne doit produire *aucune* violation.
+- Un =-ko= doit produire *exactement une* violation : celle de la ligne ATTENDU.
 
-| Exemple | Règle | ok | ko |
-|---------+-------+----+----|
-| =TAG-01= | =RULE-TAG-TagDeclareDansListe= | [[file:rule-TAG-01-ok.org][ok]] | [[file:rule-TAG-01-ko.org][ko]] |
-| =AREA-01= | =RULE-AREA-ObjectifUniqueEnPremier= | [[file:rule-AREA-01-ok.org][ok]] | [[file:rule-AREA-01-ko.org][ko]] |
-| =AREA-02= | =RULE-AREA-ChildrenAutorises= | [[file:rule-AREA-02-ok.org][ok]] | [[file:rule-AREA-02-ko.org][ko]] |
-| =OBJECTIF-01= | =RULE-OBJECTIF-CorpsNonVide= | [[file:rule-OBJECTIF-01-ok.org][ok]] | [[file:rule-OBJECTIF-01-ko.org][ko]] |
-| =OBJECTIF-02= | =RULE-OBJECTIF-SansPlanification= | [[file:rule-OBJECTIF-02-ok.org][ok]] | [[file:rule-OBJECTIF-02-ko.org][ko]] |
-| =OBJECTIF-03= | =RULE-OBJECTIF-SansChildren= | [[file:rule-OBJECTIF-03-ok.org][ok]] | [[file:rule-OBJECTIF-03-ko.org][ko]] |
-| =PROJET-01= | =RULE-PROJECT-ObjectifUniqueEnPremier= | [[file:rule-PROJET-01-ok.org][ok]] | [[file:rule-PROJET-01-ko.org][ko]] |
-| =PROJET-02= | =RULE-PROJECT-SansAreaEnfant= | [[file:rule-PROJET-02-ok.org][ok]] | [[file:rule-PROJET-02-ko.org][ko]] |
-| =PROJET-03= | =RULE-PROJECT-Deadline= | [[file:rule-PROJET-03-ok.org][ok]] | [[file:rule-PROJET-03-ko.org][ko]] |
-| =PROJET-04= | =RULE-PROJECT-AppartenanceAreaFacultative= | [[file:rule-PROJET-04-ok.org][ok]] | — |
-| =PROJET-05= | =RULE-HABIT-ProjetPasUniquementHabit= | [[file:rule-PROJET-05-ok.org][ok]] | [[file:rule-PROJET-05-ko.org][ko]] |
-| =TODO-01= | =RULE-TODO-Planification= | [[file:rule-TODO-01-ok.org][ok]] | [[file:rule-TODO-01-ko.org][ko]] |
-| =NEXT-01= | =RULE-NEXT-SansDate= | [[file:rule-NEXT-01-ok.org][ok]] | — |
-| =NEXT-02= | =RULE-NEXT-PlanificationFuturObligatoire= | [[file:rule-NEXT-02-ok.org][ok]] | [[file:rule-NEXT-02-ko.org][ko]] |
-| =WAITING-01= | =RULE-WAITING-TagActeurUnique= | [[file:rule-WAITING-01-ok.org][ok]] | [[file:rule-WAITING-01-ko.org][ko]] |
-| =WAITING-02= | =RULE-WAITING-PlanificationObligatoire= | [[file:rule-WAITING-02-ok.org][ok]] | [[file:rule-WAITING-02-ko.org][ko]] |
-| =DELEGATED-01= | =RULE-DELEGATED-TagActeurUnique= | [[file:rule-DELEGATED-01-ok.org][ok]] | [[file:rule-DELEGATED-01-ko.org][ko]] |
-| =DELEGATED-02= | =RULE-DELEGATED-PlanificationObligatoire= | [[file:rule-DELEGATED-02-ok.org][ok]] | [[file:rule-DELEGATED-02-ko.org][ko]] |
-| =TODELEGATE-01= | =RULE-TODELEGATE-TagActeurUnique= | [[file:rule-TODELEGATE-01-ok.org][ok]] | [[file:rule-TODELEGATE-01-ko.org][ko]] |
-| =TODELEGATE-02= | =RULE-TODELEGATE-PlanificationObligatoire= | [[file:rule-TODELEGATE-02-ok.org][ok]] | [[file:rule-TODELEGATE-02-ko.org][ko]] |
-| =SOMEDAY-01= | =RULE-SOMEDAY-SansPlanification= | [[file:rule-SOMEDAY-01-ok.org][ok]] | [[file:rule-SOMEDAY-01-ko.org][ko]] |
-| =HABIT-01= | =RULE-HABIT-ScheduledAvecRepetition= | [[file:rule-HABIT-01-ok.org][ok]] | [[file:rule-HABIT-01-ko.org][ko]] |
-| =TOREVIEW-01= | =RULE-TOREVIEW-Format= | [[file:rule-TOREVIEW-01-ok.org][ok]] | [[file:rule-TOREVIEW-01-ko.org][ko]] |
-| =TOREVIEW-02= | =RULE-TOREVIEW-DateReview= | [[file:rule-TOREVIEW-02-ok.org][ok]] | [[file:rule-TOREVIEW-02-ko.org][ko]] |
-| =TOREVIEW-03= | =RULE-TOREVIEW-BodyAucuneRegle= | [[file:rule-TOREVIEW-03-ok.org][ok]] | — |
-| =DONE-01= | =RULE-DONE-AucuneRegle= | [[file:rule-DONE-01-ok.org][ok]] | — |
+* Dates relatives
+Les dates sont écrites relativement à aujourd'hui, pour que les exemples restent vrais dans le temps :
+| Jeton     | Signification          | Pour l'audit                                   |
+|-----------+------------------------+------------------------------------------------|
+| ={{J}}=   | aujourd'hui            | toujours dans la semaine courante              |
+| ={{J+8}}= | dans 8 jours           | toujours après la semaine courante (DateFutur) |
+| ={{J-8}}= | il y a 8 jours         | toujours avant la semaine courante (DatePass)  |
+Les tests remplacent ces jetons par la vraie date. Pour essayer un exemple dans Emacs,
+remplace-les par une date réelle.
+
+* Tags
+Déclarés dans [[file:allTag.csv][allTag.csv]] : =@MarieDupont=, =@AbdelhalimBENJMILA= (personnes), =Bureau= (place), =Matin= (temps).
+
+* Index
+| Exemple | Règle | Ce que l'exemple vérifie | ok | ko |
+|---------+-------+--------------------------+----+----|
+| =AREA-01= | =RULE-AREA-ObjectifUniqueEnPremier= | Une AREA a un seul OBJECTIF, placé en premier enfant. | [[file:rule-AREA-01-ok.org][ok]] | [[file:rule-AREA-01-ko.org][ko]] |
+| =AREA-02= | =RULE-AREA-ChildrenAutorises= | Sous une AREA : seulement OBJECTIF, HABIT, AREA et PROJET. | [[file:rule-AREA-02-ok.org][ok]] | [[file:rule-AREA-02-ko.org][ko]] |
+| =DELEGATED-01= | =RULE-DELEGATED-TagActeurUnique= | Une DELEGATED a exactement un TagActeur. | [[file:rule-DELEGATED-01-ok.org][ok]] | [[file:rule-DELEGATED-01-ko.org][ko]] |
+| =DELEGATED-02= | =RULE-DELEGATED-PlanificationObligatoire= | Une DELEGATED a une date. | [[file:rule-DELEGATED-02-ok.org][ok]] | [[file:rule-DELEGATED-02-ko.org][ko]] |
+| =DONE-01= | =RULE-DONE-AucuneRegle= | Un DONE n'a aucune règle. | [[file:rule-DONE-01-ok.org][ok]] | — |
+| =HABIT-01= | =RULE-HABIT-ScheduledAvecRepetition= | Un HABIT a une date avec répéteur (SCHEDULED ou DEADLINE). | [[file:rule-HABIT-01-ok.org][ok]] | [[file:rule-HABIT-01-ko.org][ko]] |
+| =NEXT-01= | =RULE-NEXT-SansDate= | Une NEXT peut ne pas avoir de date. | [[file:rule-NEXT-01-ok.org][ok]] | — |
+| =NEXT-02= | =RULE-NEXT-PlanificationFuturObligatoire= | Une NEXT datée l'est après la semaine courante. | [[file:rule-NEXT-02-ok.org][ok]] | [[file:rule-NEXT-02-ko.org][ko]] |
+| =OBJECTIF-01= | =RULE-OBJECTIF-CorpsNonVide= | Un OBJECTIF a un corps non vide ; un lien Org suffit. | [[file:rule-OBJECTIF-01-ok.org][ok]] | [[file:rule-OBJECTIF-01-ko.org][ko]] |
+| =OBJECTIF-02= | =RULE-OBJECTIF-SansPlanification= | Un OBJECTIF n'a pas de date. | [[file:rule-OBJECTIF-02-ok.org][ok]] | [[file:rule-OBJECTIF-02-ko.org][ko]] |
+| =OBJECTIF-03= | =RULE-OBJECTIF-SansChildren= | Un OBJECTIF n'a pas d'enfant. | [[file:rule-OBJECTIF-03-ok.org][ok]] | [[file:rule-OBJECTIF-03-ko.org][ko]] |
+| =PROJET-01= | =RULE-PROJECT-ObjectifUniqueEnPremier= | Un PROJET a un seul OBJECTIF, en premier enfant. | [[file:rule-PROJET-01-ok.org][ok]] | [[file:rule-PROJET-01-ko.org][ko]] |
+| =PROJET-02= | =RULE-PROJECT-SansAreaEnfant= | Un PROJET ne contient pas d'AREA. | [[file:rule-PROJET-02-ok.org][ok]] | [[file:rule-PROJET-02-ko.org][ko]] |
+| =PROJET-03= | =RULE-PROJECT-Deadline= | Un PROJET a une DEADLINE dans la semaine courante ou plus tard. | [[file:rule-PROJET-03-ok.org][ok]] | [[file:rule-PROJET-03-ko.org][ko]] |
+| =PROJET-04= | =RULE-PROJECT-AppartenanceAreaFacultative= | Un PROJET peut être sous une AREA ou non. | [[file:rule-PROJET-04-ok.org][ok]] | — |
+| =PROJET-05= | =RULE-HABIT-ProjetPasUniquementHabit= | Un PROJET contient au moins une action (HeadingAction). | [[file:rule-PROJET-05-ok.org][ok]] | [[file:rule-PROJET-05-ko.org][ko]] |
+| =SOMEDAY-01= | =RULE-SOMEDAY-SansPlanification= | Une SOMEDAY n'a pas de date. | [[file:rule-SOMEDAY-01-ok.org][ok]] | [[file:rule-SOMEDAY-01-ko.org][ko]] |
+| =TAG-01= | =RULE-TAG-TagDeclareDansListe= | Un heading ne porte que des tags déclarés dans allTag.csv. | [[file:rule-TAG-01-ok.org][ok]] | [[file:rule-TAG-01-ko.org][ko]] |
+| =TODELEGATE-01= | =RULE-TODELEGATE-TagActeurUnique= | Une TODELEGATE a exactement un TagActeur, héritage compris. | [[file:rule-TODELEGATE-01-ok.org][ok]] | [[file:rule-TODELEGATE-01-ko.org][ko]] |
+| =TODELEGATE-02= | =RULE-TODELEGATE-PlanificationObligatoire= | Une TODELEGATE a une date. | [[file:rule-TODELEGATE-02-ok.org][ok]] | [[file:rule-TODELEGATE-02-ko.org][ko]] |
+| =TODO-01= | =RULE-TODO-Planification= | Un TODO (non clarifié) n'a pas de date. | [[file:rule-TODO-01-ok.org][ok]] | [[file:rule-TODO-01-ko.org][ko]] |
+| =TOREVIEW-01= | =RULE-TOREVIEW-Format= | Un TOREVIEW a un titre [date]texte. | [[file:rule-TOREVIEW-01-ok.org][ok]] | [[file:rule-TOREVIEW-01-ko.org][ko]] |
+| =TOREVIEW-02= | =RULE-TOREVIEW-DateReview= | La date d'un TOREVIEW est dans la semaine courante. | [[file:rule-TOREVIEW-02-ok.org][ok]] | [[file:rule-TOREVIEW-02-ko.org][ko]] |
+| =TOREVIEW-03= | =RULE-TOREVIEW-BodyAucuneRegle= | Le contenu d'un TOREVIEW n'est jamais audité. | [[file:rule-TOREVIEW-03-ok.org][ok]] | — |
+| =WAITING-01= | =RULE-WAITING-TagActeurUnique= | Une WAITING a exactement un TagActeur. | [[file:rule-WAITING-01-ok.org][ok]] | [[file:rule-WAITING-01-ko.org][ko]] |
+| =WAITING-02= | =RULE-WAITING-PlanificationObligatoire= | Une WAITING a une date. | [[file:rule-WAITING-02-ok.org][ok]] | [[file:rule-WAITING-02-ko.org][ko]] |
+
+Vérification automatique : =test/audit/test-gtd-audit-exemples.el= (lancé par =bash test/runTest.sh=).

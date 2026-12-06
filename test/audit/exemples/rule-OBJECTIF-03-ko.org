@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-OBJECTIF-SansChildren
+# OBJECTIF : Un OBJECTIF avec un sous-titre est signalé.
+# ATTENDU  : RULE-OBJECTIF-SansChildren
+# POURQUOI : Le sous-titre « Détail » est un enfant de l'OBJECTIF.
 
 * OBJECTIF Livrer la V2
 La V2 est en production.

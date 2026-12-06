@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-HABIT-ScheduledAvecRepetition
+# OBJECTIF : Un HABIT sans répéteur est signalé.
+# ATTENDU  : RULE-HABIT-ScheduledAvecRepetition
+# POURQUOI : La SCHEDULED n'a pas de répéteur (+1w, .+1d…) : ce n'est pas récurrent.
 
 * HABIT Payer le loyer
-SCHEDULED: <2026-11-20 ven.>
+SCHEDULED: <{{J}}>

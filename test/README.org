@@ -1,0 +1,69 @@
+#+TITLE: Tests — spécification par l'exemple
+#+STARTUP: content
+
+Les tests vérifient la configuration *sans Doom* (bac à sable), sous-domaine par sous-domaine.
+Ils sont écrits pour qu'un humain qui ne lit pas le Lisp puisse vérifier ce qui est attendu.
+
+* Lancer les tests
+#+begin_src sh
+bash test/runTest.sh                                              # syntaxe + tous les tests
+MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + intégration MCP réelle
+#+end_src
+
+* La technique : des exemples lisibles, vérifiés automatiquement
+Chaque sous-domaine a un dossier =exemples/= qui *est* la spécification. Trois formes :
+
+| Forme                 | À quoi ça sert                                  | Comment le lire                                                   |
+|-----------------------+-------------------------------------------------+-------------------------------------------------------------------|
+| fichier commenté      | une règle, un cas (ex. audit =rule-NEXT-02-ko.org=) | l'en-tête « # OBJECTIF / # ATTENDU / # POURQUOI » explique le cas |
+| paire entrée / attendu | une transformation (tri des mails, capture…)   | comparer =…-entree= et =…-attendu=                                |
+| tableau Org           | une liste de cas ou de réglages                 | une ligne = un cas, avec sa colonne « pourquoi »                  |
+
+Pour vérifier un comportement *sans lire de Lisp* : ouvrir le fichier d'exemple, lire
+l'en-tête ou la colonne « pourquoi », et contrôler que l'attendu est bien ce qu'on veut.
+Si un exemple est faux, on le corrige dans le fichier : le test suit.
+
+Chaque test Lisp commence lui aussi par un commentaire en trois lignes :
+#+begin_example
+Objectif : ce que le test vérifie
+Attendu   : le résultat attendu
+Pourquoi  : la raison métier (règle GTD, décision, correction)
+#+end_example
+
+* Dates relatives : des exemples vrais dans le temps
+Aucune date fixe dans les exemples : elles sont écrites par rapport à aujourd'hui et
+remplacées au lancement des tests.
+
+| Jeton             | Remplacé par                         | Exemple (le 2026-12-06) |
+|-------------------+--------------------------------------+-------------------------|
+| ={{J}}=           | aujourd'hui                          | 2026-12-06 Sun          |
+| ={{J+8}}=         | dans 8 jours                         | 2026-12-14 Mon          |
+| ={{J-8}}=         | il y a 8 jours                       | 2026-11-28 Sat          |
+| ={{DATE}}=        | date du jour sans le nom du jour     | 2026-12-06              |
+| ={{ANNEE}}=       | année                                | 2026                    |
+| ={{ANNEE_ISO}}=   | année de la semaine ISO              | 2026                    |
+| ={{SEMAINE_ISO}}= | semaine ISO                          | 2026-W49                |
+Pour l'audit : ={{J}}= est toujours dans la semaine courante, ={{J+8}}= toujours après,
+={{J-8}}= toujours avant.
+
+Dans un fichier « attendu » seulement :
+| Jeton            | Accepte                                         |
+|------------------+-------------------------------------------------|
+| ={{HORODATAGE}}= | n'importe quel horodatage Org =[…]=             |
+| ={{...}}=        | n'importe quel texte jusqu'à la fin de la ligne |
+
+Dans un tableau de réglages : ={{USER}}=, ={{GTD}}=, ={{ORG}}=, ={{TMP}}= = dossiers du profil courant.
+
+* Où sont les exemples
+| Sous-domaine     | Exemples                                     | Ce qu'ils spécifient                                              |
+|------------------+----------------------------------------------+-------------------------------------------------------------------|
+| audit            | [[file:audit/exemples/README.org][audit/exemples/]]       | un exemple ok et ko par règle de l'AuditFormel (48 fichiers)      |
+| pilotage         | [[file:pilotage/exemples/][pilotage/exemples/]]   | BilanProjet, état des actions, priorités, masquage, REVU, vues    |
+| ingestion        | [[file:ingestion/exemples/][ingestion/exemples/]] | 7 cas de tri de l'InboxMail (entrée / attendu)                    |
+| capture          | [[file:capture/exemples/][capture/exemples/]]     | modèles de capture, M-p, préparation du Journal, capture MCP      |
+| environnement    | [[file:environnement/exemples/][environnement/exemples/]] | 6 profils (Windows / Linux, perso / travail, WHITE, RO), réglages |
+| versionnement    | [[file:versionnement/exemples/][versionnement/exemples/]] | 5 scénarios de commit automatique                          |
+| poste-de-travail | [[file:poste-de-travail/exemples/][poste-de-travail/exemples/]] | raccourcis, réglages, ~motif, M-., M-/                 |
+| connaissance     | [[file:connaissance/exemples/][connaissance/exemples/]] | réglages Org-roam                                         |
+| noyau            | [[file:noyau/exemples/][noyau/exemples/]]         | ligne #+TODO:, groupes de TodoKeyword, réglages Org              |
+| mcp              | [[file:mcp/exemples/][mcp/exemples/]]             | catalogue, réponses et refus des 5 serveurs                       |

@@ -1,0 +1,10 @@
+# OBJECTIF : Un Body vide est supprimé ; l'ancien compte rendu Output est remplacé.
+# ATTENDU  : le Body vide disparaît ; « * Output » ne contient que le compte rendu de ce tri.
+# POURQUOI : un Body sans contenu n'apporte rien ; Output doit refléter le dernier tri seulement.
+** TODO Rappel sans texte
+*** Body
+
+* Output
+** OK — ancien tri
+** Changements (1)
+- ancienne ligne
