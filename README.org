@@ -31,7 +31,7 @@ Sous une AREA, rien d'autre que OBJECTIF, HABIT, AREA et PROJET (=RULE-AREA-Chil
 
 ** Les TodoKeyword et leurs règles
 Ligne à mettre en tête de chaque fichier GTD :
-=#+TODO: TODO NEXT TODELEGATE DELEGATED WAITING SOMEDAY HABIT PROJET AREA OBJECTIF TOREVIEW | DONE=
+=#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE=
 
 | TodoKeyword  | Signification GTD                                                    | Règles formelles (extrait)                              |
 |--------------+----------------------------------------------------------------------+---------------------------------------------------------|

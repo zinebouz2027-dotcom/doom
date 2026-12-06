@@ -23,9 +23,10 @@ Différent de `gtd-modele-heading-action' : HABIT y est, SOMEDAY n'y est pas.")
   "TodoKeyword d'un HeadingStructure (ossature verticale).")
 
 (defconst gtd-modele-todo-keywords
-  '("TODO" "NEXT" "TODELEGATE" "DELEGATED" "WAITING" "SOMEDAY" "HABIT"
-    "PROJET" "AREA" "OBJECTIF" "TOREVIEW" "|" "DONE")
-  "Séquence #+TODO: recommandée pour les fichiers GTD (TodoKeywordOuvert | TodoKeywordTermine).")
+  '("AREA" "PROJET" "OBJECTIF" "NEXT" "TODO" "WAITING" "DELEGATED" "TODELEGATE"
+    "SOMEDAY" "HABIT" "TOREVIEW" "|" "DONE")
+  "Séquence #+TODO: de référence des fichiers GTD (TodoKeywordOuvert | TodoKeywordTermine).
+C'est l'ordre de la ligne #+TODO: de l'utilisateur : il fixe le cycle de C-c C-t.")
 
 (provide 'gtd-modele)
 ;;; gtd-modele.el ends here
