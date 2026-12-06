@@ -3,7 +3,16 @@
 
 * Contexte générique — Poste de travail
 - UI :: police monospace 20, pas de numéros de ligne, fenêtre maximisée.
-- Édition :: =cua-mode=, complétion =flex= insensible à la casse, auto-revert global, =.txt= ouvert en Org.
+- Édition :: =cua-mode=, auto-revert global, =.txt= ouvert en Org (=my-editing.el=).
+- Complétion :: =my-completion.el= (insensible à la casse) :
+| Où                | Touche / saisie | Effet                                                                          |
+|-------------------+-----------------+--------------------------------------------------------------------------------|
+| minibuffer        | =mes pro=       | recherche exacte, plusieurs mots, dans n'importe quel ordre (orderless)        |
+| minibuffer        | =~mepr=         | recherche approximative pour ce morceau (=orderless-flex=)                      |
+| fichier Org       | =M-.=           | insère un lien Org-roam vers un nœud de =MesProjets.txt= ou d'un =Reference*.txt= |
+| fichier Org       | =M-§=           | insère un lien Org-roam vers n'importe quel nœud                                |
+| partout           | =M-/=           | complète le mot avec les mots des fichiers de =org-directory= (=GTD/RoamNotes=, sans sous-dossiers), sans liens Org-roam |
+  =M-.= remplace ici =xref-find-definitions= dans les buffers Org seulement ; =M-/= remplace =dabbrev-expand= partout.
 - Navigation :: =dogears= (historique des positions), raccourcis d'accès direct :
 | Touche  | Action                                         |
 |---------+------------------------------------------------|
