@@ -126,7 +126,7 @@ Question GTD : « Est-ce actionnable ? »
 Transitions *déduites* (le code ne définit pas =org-todo-keywords= ; les états viennent des =#+TODO:= des fichiers) :
 - Toute transition vers =DELEGATED=, =TODELEGATE= ou =WAITING= exige un =TagActeur= unique et une date.
 - Le passage vers =NEXT= ou =SOMEDAY= exige de retirer toute date de la =SemaineCourante= ou du passé (=NEXT=), ou toute date tout court (=SOMEDAY=).
-- *À valider* : la séquence de mots-clés recommandée pour l'en-tête des fichiers :
+- *Décision (2026-12-06)* : pas de définition globale (~org-todo-keywords~) ; chaque fichier GTD porte sa propre ligne =#+TODO:=. Séquence à utiliser (aussi dans ~gtd-modele-todo-keywords~) :
 #+begin_src org
 ,#+TODO: TODO NEXT TODELEGATE DELEGATED WAITING SOMEDAY HABIT PROJET AREA OBJECTIF TOREVIEW | DONE
 #+end_src

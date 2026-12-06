@@ -3,9 +3,9 @@
 
 * Constats et dette de modèle (relevés pendant l'analyse)
 ** Incohérences de langage
-- [ ] Deux listes d'« actions » divergentes : ~gtd-audit--actions~ (avec =SOMEDAY=, sans =HABIT=) et ~my/agenda--etats-actions~ (avec =HABIT=, sans =SOMEDAY=). Il faut décider du terme métier puis centraliser.
-- [ ] La sémantique NEXT/TODO de l'audit (date ≥ *lundi prochain*) est à confirmer : une NEXT planifiée aujourd'hui est signalée « Date non future ».
-- [ ] ~org-todo-keywords~ n'est défini nulle part dans le code : le vocabulaire GTD dépend des en-têtes des fichiers.
+- [X] (résolu : noyau =gtd-modele.el=) Deux listes d'« actions » divergentes : ~gtd-audit--actions~ (avec =SOMEDAY=, sans =HABIT=) et ~my/agenda--etats-actions~ (avec =HABIT=, sans =SOMEDAY=). Il faut décider du terme métier puis centraliser.
+- [X] (confirmé par BasicRule : =DateFutur=) La sémantique NEXT de l'audit (date ≥ *lundi prochain*) était à confirmer : une NEXT planifiée aujourd'hui est signalée « Date non future ».
+- [X] ~org-todo-keywords~ non défini globalement : *décision* (2026-12-06), chaque fichier GTD porte sa ligne =#+TODO:=. Sans elle, l'audit ne reconnaît pas les TodoKeyword de ce fichier.
 ** Défauts techniques
 - [X] (corrigé 2026-12-06) =my-navigation.el= : ~dogear-remember~ (sans « s ») dans deux hooks, et ~dogear-idle-timer~ etc. sont des symboles inexistants (le paquet est =dogears=). Les hooks lèveront une erreur au suivi d'un lien.
 - [X] (corrigé 2026-12-06) Chemins Windows codés en dur dans ~switch-to-inboxmail~ et ~switch-to-mesprojet~ : ils contournent le Profil d'environnement.
@@ -13,8 +13,8 @@
 - [X] (corrigé 2026-12-06 : remplacée) ~generate-org-agenda-command~ empile une nouvelle entrée =TMP= dans ~org-agenda-custom-commands~ à chaque appel.
 - [X] (corrigé 2026-12-06 : un fichier par source) ~org-archive-location~ était horodaté *au démarrage* : un fichier d'archive par session Emacs.
 - [X] (corrigé 2026-12-06 : 1000 lignes) ~setq-default message-log-max nil~ désactive =*Messages*= (ce qui rend l'autocommit dépendant de son propre fichier de traces).
-- [ ] Commentaire de =config.el= : « M-p M-a » alors que les touches réelles sont =M-a= / =M-A= ; =M-p= sert à ~fpe-paste-personnes~.
-- [ ] =inbox-mail.el= fait ~(provide 'fab-inbox-mail)~ alors que le fichier s'appelle =inbox-mail.el=.
+- [X] (corrigé) Commentaire « M-p M-a » alors que les touches réelles sont =M-a= / =M-A= ; =M-p= sert à ~fpe-paste-personnes~.
+- [X] (corrigé : ~(provide 'inbox-mail)~) =inbox-mail.el= faisait ~(provide 'fab-inbox-mail)~ alors que le fichier s'appelle =inbox-mail.el=.
 
 ** Écarts entre les références et le code (2026-12-05)
 - [X] =RULE-TODO-Planification= : corrigé, un =HeadingTodo= daté est maintenant une violation (2026-12-05).
@@ -24,7 +24,7 @@
 - [X] =RULE-AREA-ChildrenAutorises= : implémentée (2026-12-06).
 - [X] =ReglesAuditGTD-BasicRule.md= et =ReglesAuditGTD-Code.md= mis à jour (2026-12-06).
 - [X] ~gtd-audit-mode~ non activé : *décision* (2026-12-06), l'audit se lance à la demande avec ~M-x gtd-audit-buffer~.
-- [ ] Les types de tags =place=, =temps= et =context= sont définis mais ne sont utilisés par aucune règle.
+- [ ] Les types de tags =place=, =temps= et =context= sont définis mais ne sont utilisés par aucune règle. *Décision (2026-12-06)* : rien pour l'instant.
 ** Résolu (2026-12-05)
 - [X] Listes d'états dupliquées : centralisées dans =lisp/noyau/gtd-modele.el= (=gtd-modele-heading-action=, =gtd-modele-heading-suivi=…), réutilisées par l'audit et l'agenda.
 - [X] Organisation du code : =lisp/= et =test/= sont rangés par sous-domaine.

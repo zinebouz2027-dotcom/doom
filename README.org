@@ -128,7 +128,7 @@ Détails : [[file:docs/mcp.org][docs/mcp.org]].
 
 * Tests
 #+begin_src sh
-bash test/runTest.sh                                              # syntaxe + 157 tests ERT
+bash test/runTest.sh                                              # syntaxe + 159 tests ERT
 MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + 7 tests d'intégration MCP
 #+end_src
 Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapshot).
@@ -138,11 +138,11 @@ Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapsh
 | audit               |    22 |
 | pilotage            |    19 |
 | capture             |    16 |
-| ingestion           |    10 |
+| ingestion           |    11 |
 | environnement       |    14 |
-| noyau               |     1 |
+| noyau               |     2 |
 | versionnement       |     5 |
 | connaissance        |     1 |
 | poste-de-travail    |    17 |
 | mcp                 |    52 |
-| *Total*             |   157 |
+| *Total*             |   159 |
