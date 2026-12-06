@@ -11,7 +11,7 @@ revue, tags perso et pro, saisie) à un assistant IA. L'IA utilise mes règles ;
 - *Périmètre* : seuls les fichiers sous =org-directory= sont accessibles.
 - *=ExclusionToReview=* : rien de ce qui est sous un =HeadingToReview= (notes de réunion) ne sort.
 - *Pas d'outil =eval=* : l'IA ne peut pas exécuter de code arbitraire.
-- *Écriture tracée* : chaque écriture est sauvegardée, ce qui déclenche l'AuditFormel (si =gtd-audit-mode= est actif) et un commit git.
+- *Écriture tracée* : chaque écriture est sauvegardée, ce qui déclenche un commit git. L'AuditFormel se lance à la demande (outil =audit_fichier=).
 
 * Les serveurs et leurs outils
 ** =gtd-audit= — AuditFormel (lecture)

@@ -56,7 +56,7 @@ Chaque étape GTD est représentée par une boîte qui indique les =TodoKeyword=
                                            ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────┐
 │ 4. REVOIR           « garder le système fiable »                                     │
-│   à chaque sauvegarde : AuditFormel (*GTD-Error*, MCP gtd-audit)                     │
+│   à la demande    : AuditFormel (M-x gtd-audit-buffer, *GTD-Error*, MCP gtd-audit)   │
 │   chaque jour     : DailyReview  — NEXT du jour, DELEGATED/WAITING échus, TOREVIEW   │
 │   par personne    : M-a / M-A    — tout @Nom ; TOREVIEW sous Journal ⟶ REVU [date]   │
 │   chaque semaine  : WeeklyReview — TODO ⟶ clarifiés, PROJET sans NEXT, SOMEDAY       │
@@ -134,7 +134,7 @@ Transitions *déduites* (le code ne définit pas =org-todo-keywords= ; les état
 * 4. Revoir
 | Rituel             | Déclencheur              | Outils                                                    | Ce qu'il contrôle                                 |
 |--------------------+--------------------------+-----------------------------------------------------------+---------------------------------------------------|
-| Audit formel       | chaque sauvegarde        | =*GTD-Error*= (=n=, =p=, =f=, =RET=)                      | forme : règles =RULE-…=                           |
+| Audit formel       | à la demande (=M-x gtd-audit-buffer=) | =*GTD-Error*= (=n=, =p=, =f=, =RET=)                      | forme : règles =RULE-…=                           |
 | Revue quotidienne  | chaque jour (10-15 min)  | capture =D=, vues =ea=, =ep=, =et=                        | agenda, NEXT du jour, 1 à 3 actions clés          |
 | Revue par acteur   | un point avec une personne | =M-a= (vue), =M-A= (copie + =REVU=)                     | tout ce qui concerne =@Nom= et =Nom=              |
 | Revue hebdomadaire | chaque semaine (45-90 min) | capture =w=, vue =ew= (TOREVIEW, @ATrier, D non datés, échéances) | inbox vides, projets, délégations, horizon |

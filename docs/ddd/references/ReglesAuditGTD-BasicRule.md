@@ -117,7 +117,7 @@ Pour `SCHEDULED`, `DEADLINE` ou un timestamp :
 ## Règles TodoKeyword AREA
 
 - `RULE-AREA-ObjectifUniqueEnPremier` : toute AREA doit posséder un unique OBJECTIF parmi ses Children directs, placé en premier. Les OBJECTIF de descendants indirects ne comptent pas pour cette unicité.
-- `RULE-AREA-TousTodoKeywordsAutorises` : une AREA peut contenir tous les TodoKeywords, sous réserve des autres règles applicables.
+- `RULE-AREA-ChildrenAutorises` : les Children d'une AREA sont uniquement des `OBJECTIF`, `HABIT`, `AREA` et `PROJET`. Tout autre Child direct (`NEXT`, `WAITING`, `DELEGATED`, `TODELEGATE`, `SOMEDAY`, `TODO`, `DONE`, `TOREVIEW`, Heading sans TodoKeyword) est une violation. Une action qui n'appartient à aucun projet va dans un projet ou dans l'Inbox. (Remplace `RULE-AREA-TousTodoKeywordsAutorises` et `RULE-HABIT-AreaUniquementHabitAutorise`, décision du 2026-12-06.)
 
 ## Règles TodoKeyword OBJECTIF
 
@@ -164,7 +164,6 @@ Pour `SCHEDULED`, `DEADLINE` ou un timestamp :
 
 - `RULE-HABIT-ScheduledAvecRepetition` : doit posséder un `SCHEDULED` ou `DEADLINE` avec un répétiteur Org-mode (`+`, `++`, `.+`), par exemple `SCHEDULED: <2026-11-20 ven. +1w>`; `DEADLINE: <2027-11-20 ven. +3m>`
 - `RULE-HABIT-ProjetPasUniquementHabit` : tout PROJET doit contenir au moins un HeadingAction dans son SubtreeContent, en plus de son OBJECTIF obligatoire. Les headings sans TodoKeyword ne comptent pas comme HeadingAction. Les descendants exclus par TOREVIEW ne comptent pas.
-- `RULE-HABIT-AreaUniquementHabitAutorise` : une AREA peut contenir uniquement son OBJECTIF obligatoire et des HABIT, sans autre type d'action.
 
 ## Règles TodoKeyword TOREVIEW
 

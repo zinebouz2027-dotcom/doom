@@ -1,7 +1,7 @@
 ## Objectif
 
 Ce fichier décrit la fonction Emacs Lisp à développer pour auditer les fichiers Org-mode selon les règles ci-dessous.
-La fonction doit s'exécuter après chaque sauvegarde d'un fichier Org-mode, en utilisant prioritairement les fonctionnalités natives d'Org-mode. Les violations ne bloquent jamais la sauvegarde.
+La fonction s'exécute à la demande (`M-x gtd-audit-buffer`), sur n'importe quel buffer en Org-mode, sans raccourci et sans exécution automatique à la sauvegarde (décision du 2026-12-06). Elle utilise prioritairement les fonctionnalités natives d'Org-mode.
 
 Les diagnostics sont affichés dans le buffer `*GTD-Error*`, avec pour chaque violation : fichier, numéro de ligne, identifiant de règle et description. 
 ## Format de sortie erreur

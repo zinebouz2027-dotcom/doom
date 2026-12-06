@@ -104,7 +104,7 @@ Ce ne sont pas des =TodoKeyword=. Deux calculs distincts existent :
 |-----------------------+----------------------------------------------------------------------------------------------------------|
 | =DailyReview=         | Rituel quotidien de 10 à 15 min (modèle de capture =D=)                                                    |
 | =WeeklyReview=        | Rituel hebdomadaire de 45 à 90 min (modèle =w=, vue =ew=), suivi de l'=AuditIA=                           |
-| =AuditFormel=         | Contrôle automatique et déterministe des =RULE-…= de BasicRule, à chaque sauvegarde                      |
+| =AuditFormel=         | Contrôle déterministe des =RULE-…= de BasicRule, lancé à la demande (=M-x gtd-audit-buffer=)                                   |
 | =Violation=           | Écart à une règle de l'=AuditFormel= : =lien\|RULE-…\|explication=                                        |
 | =ExclusionToReview=   | Le =SubtreeContent= d'un =HeadingToReview= est exclu de *tous* les contrôles, même ceux faits depuis un ancêtre ; règle prioritaire |
 | =ErreurConfiguration= | =FichierAllTag= absent, illisible ou invalide : une seule erreur, et les règles de =Tag= sont suspendues |

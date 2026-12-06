@@ -43,7 +43,8 @@
 
 (ert-deftest gtd-audit/projet-conforme ()
   (should-not (test-gtd-rules
-               (concat "* PROJET Projet :projet1:\n** OBJECTIF But\nUn corps.\n"
+               (concat "* PROJET Projet :projet1:\nDEADLINE: " (test-date 30) "\n"
+                       "** OBJECTIF But\nUn corps.\n"
                        "** NEXT Agir\nSCHEDULED: " (test-date 10) "\n"))))
 
 (ert-deftest gtd-audit/projet-sans-objectif-ni-action ()
@@ -123,3 +124,68 @@
    (should (memq 'gtd-audit--after-save after-save-hook))
    (gtd-audit-mode -1)
    (should-not (memq 'gtd-audit--after-save after-save-hook))))
+
+;;;; RULE-PROJECT-Deadline
+
+(defun test-gtd-projet (planif)
+  (concat "* PROJET P\n" planif "** OBJECTIF But\ncorps\n** NEXT Agir\n"))
+
+(ert-deftest gtd-audit/projet-deadline ()
+  (should (member "RULE-PROJECT-Deadline" (test-gtd-rules (test-gtd-projet ""))))
+  (should (member "RULE-PROJECT-Deadline"
+                  (test-gtd-rules (test-gtd-projet (concat "SCHEDULED: " (test-date 10) "\n")))))
+  (should (member "RULE-PROJECT-Deadline"
+                  (test-gtd-rules (test-gtd-projet (concat "DEADLINE: " (test-date -8) "\n")))))
+  ;; DateCurrentWeek (aujourd'hui) et DateFutur sont conformes
+  (should-not (test-gtd-rules (test-gtd-projet (concat "DEADLINE: " (test-date 0) "\n"))))
+  (should-not (test-gtd-rules (test-gtd-projet (concat "DEADLINE: " (test-date 40) "\n")))))
+
+(ert-deftest gtd-audit/projet-deadline-seulement-sur-projet ()
+  ;; Un projet passé à DONE n'est plus un PROJET : la règle ne s'applique plus.
+  (should-not (member "RULE-PROJECT-Deadline" (test-gtd-rules "* DONE Ancien projet\n"))))
+
+;;;; RULE-HABIT-ScheduledAvecRepetition : SCHEDULED ou DEADLINE
+
+(ert-deftest gtd-audit/habit-deadline-avec-repeteur ()
+  (should-not (test-gtd-rules "* HABIT a\nDEADLINE: <2027-11-20 Sat +3m>\n"))
+  (should-not (test-gtd-rules "* HABIT a\nSCHEDULED: <2026-11-20 Fri ++1w>\n"))
+  (should (member "RULE-HABIT-ScheduledAvecRepetition"
+                  (test-gtd-rules "* HABIT a\nDEADLINE: <2027-11-20 Sat>\n")))
+  (should (member "RULE-HABIT-ScheduledAvecRepetition" (test-gtd-rules "* HABIT a\n"))))
+
+;;;; RULE-AREA-ChildrenAutorises
+
+(defun test-gtd-area (enfant)
+  (concat "* AREA Domaine\n** OBJECTIF O\ncorps\n" enfant))
+
+(ert-deftest gtd-audit/area-children-autorises ()
+  (should-not (test-gtd-rules (test-gtd-area "** HABIT h\nSCHEDULED: <2026-11-20 Fri +1w>\n")))
+  (should-not (test-gtd-rules
+               (test-gtd-area (concat "** PROJET P\nDEADLINE: " (test-date 30)
+                                      "\n*** OBJECTIF B\ncorps\n*** NEXT a\n"))))
+  (should-not (test-gtd-rules (test-gtd-area "** AREA Sous-domaine\n*** OBJECTIF S\ncorps\n"))))
+
+(ert-deftest gtd-audit/area-children-interdits ()
+  (dolist (enfant (list "** NEXT a\n" "** TODO a\n" "** SOMEDAY a\n" "** DONE fini\n"
+                        "** Note sans mot-cle\n"
+                        (concat "** WAITING a :@Bob:\nSCHEDULED: " (test-date 10) "\n")
+                        (concat "** TOREVIEW " (format-time-string "[%Y-%m-%d %a]") "R\n")))
+    (should (member "RULE-AREA-ChildrenAutorises" (test-gtd-rules (test-gtd-area enfant))))))
+
+(ert-deftest gtd-audit/area-children-directs-seulement ()
+  ;; Une NEXT sous un PROJET lui-même sous une AREA est permise.
+  (should-not (member "RULE-AREA-ChildrenAutorises"
+                      (test-gtd-rules (test-gtd-area (concat "** PROJET P\nDEADLINE: " (test-date 30)
+                                                             "\n*** OBJECTIF B\ncorps\n*** NEXT a\n")))))
+  ;; Sous un TOREVIEW (exclusion prioritaire), rien n'est contrôlé.
+  (should-not (member "RULE-AREA-ChildrenAutorises"
+                      (test-gtd-rules (concat "* TOREVIEW " (format-time-string "[%Y-%m-%d %a]")
+                                              "R\n** AREA A\n*** NEXT x\n")))))
+
+(ert-deftest gtd-audit/area-violation-pointe-sur-l-enfant ()
+  (with-org-buffer (test-gtd-area "** NEXT fautive\n")
+    (let ((v (cl-find "RULE-AREA-ChildrenAutorises" (gtd-audit-buffer) :key #'cadr :test #'equal)))
+      (should v)
+      (should (= 4 (line-number-at-pos (car v))))
+      (should (string-match-p "NEXT" (nth 2 v))))))
+

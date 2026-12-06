@@ -9,7 +9,7 @@ Ma configuration Doom Emacs pour organiser mon travail et ma vie personnelle sel
 
 * Ce que je veux faire
 1. *Capturer sans friction* : tâches, réunions, revues, mails Outlook, avec pointage du temps automatique.
-2. *Garantir l'intégrité de mon système* : à chaque sauvegarde, un *AuditFormel* vérifie mes règles formelles.
+2. *Garantir l'intégrité de mon système* : à la demande (=M-x gtd-audit-buffer=), un *AuditFormel* vérifie mes règles formelles.
 3. *Piloter mon attention* : matrice d'Eisenhower, revue hebdomadaire, revue par personne.
 4. *Faire relire mon système par une IA* : pendant la WeeklyReview, un agent joue le *partenaire critique*. Il juge le *sens* de mes projets et objectifs ; la forme, c'est l'AuditFormel qui la contrôle.
 5. *Ne jamais perdre une donnée* : un commit git automatique à chaque sauvegarde.
@@ -61,7 +61,7 @@ Les règles pas encore codées (=RULE-PROJECT-Deadline=, =DEADLINE= avec répét
 | 1. Collecter | tâche → =TODO= ; réunion → =TOREVIEW= ; mails → =NEXT= ou =DELEGATED= | capture =t=, =n=, =T*=, =p=, =f= ; =fab/trie-inbox-mail=  |
 | 2. Clarifier | chaque =TODO= / =TOREVIEW= devient une action, un projet, une référence, ou il est supprimé | DailyReview =D=, WeeklyReview =w=      |
 | 3. Organiser | ranger sous la bonne =AREA= / le bon =PROJET=, poser tags et dates | =MesProjets.txt=                                           |
-| 4. Revoir    | audit à chaque sauvegarde ; revue quotidienne, par personne, hebdomadaire ; AuditIA | =*GTD-Error*=, vues =ew=, =M-a= / =M-A=     |
+| 4. Revoir    | audit à la demande (=M-x gtd-audit-buffer=) ; revue quotidienne, par personne, hebdomadaire ; AuditIA | =*GTD-Error*=, vues =ew=, =M-a= / =M-A=     |
 | 5. Agir      | choisir selon le contexte et la priorité                         | vues =ea=, =ep=, =et= (Eisenhower), =ed= (détente)          |
 Graphique détaillé : [[file:docs/ddd/strategique/06-processus-gtd.org][processus GTD]].
 
@@ -72,7 +72,7 @@ Le profil est choisi par la variable d'environnement =MY_ENV= (=PERSO= ou non), 
 | AuditFormel (Emacs)                       | AuditIA (agent, WeeklyReview)                         |
 |-------------------------------------------+-------------------------------------------------------|
 | la forme : structure, dates, tags         | le sens : cohérence, pertinence, charge               |
-| déterministe, à chaque sauvegarde         | interprétatif, une fois par semaine                   |
+| déterministe, à la demande                | interprétatif, une fois par semaine                   |
 | une violation est une erreur              | une observation est une question à discuter           |
 | [[file:docs/ddd/references/ReglesAuditGTD-BasicRule.md][BasicRule]] | [[file:docs/ddd/references/ReglesAuditGTD-IA.md][Référentiel de l'AuditIA]] |
 
@@ -108,7 +108,7 @@ Garde-fous communs à tous les serveurs :
 - seuls les fichiers GTD sont accessibles (=org-directory=, ou les espaces déclarés pour =gtd-tags=) ;
 - rien de ce qui est sous un =TOREVIEW= ne sort ;
 - aucun outil n'exécute de code arbitraire ;
-- un seul serveur écrit, et chaque écriture est sauvegardée, auditée et commitée.
+- un seul serveur écrit, et chaque écriture est sauvegardée et commitée (git).
 
 Exemples de demandes à l'IA :
 - « Quelles sont les violations dans MesProjets ? » → =audit_fichier=
@@ -128,14 +128,14 @@ Détails : [[file:docs/mcp.org][docs/mcp.org]].
 
 * Tests
 #+begin_src sh
-bash test/runTest.sh                                              # syntaxe + 143 tests ERT
+bash test/runTest.sh                                              # syntaxe + 150 tests ERT
 MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + 7 tests d'intégration MCP
 #+end_src
 Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapshot).
 
 | Sous-domaine        | Tests |
 |---------------------+-------|
-| audit               |    15 |
+| audit               |    22 |
 | pilotage            |    18 |
 | capture             |    16 |
 | ingestion           |    10 |
@@ -145,4 +145,4 @@ Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapsh
 | connaissance        |     1 |
 | poste-de-travail    |    13 |
 | mcp                 |    52 |
-| *Total*             |   143 |
+| *Total*             |   150 |
