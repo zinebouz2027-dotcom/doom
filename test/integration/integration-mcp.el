@@ -24,10 +24,16 @@
        (mcp-server-lib-stop))))
 
 (ert-deftest integ-mcp/bibliotheque-reelle ()
+  "Objectif : la vraie mcp-server-lib est chargée (pas le bouchon).
+Attendu   : la fonction JSON-RPC existe et le bouchon est absent.
+Pourquoi  : sinon ce test d'intégration ne prouverait rien."
   (should (fboundp 'mcp-server-lib-process-jsonrpc-parsed))
   (should-not (boundp 'mcp-stub-serveurs)))
 
 (ert-deftest integ-mcp/audit-liste-et-appel ()
+  "Objectif : gtd-audit par JSON-RPC.
+Attendu   : tools/list donne 3 outils, audit_fichier a un paramètre chemin et l'annotation readOnly ; tools/call renvoie RULE-TAG-TagDeclareDansListe.
+Pourquoi  : le schéma vient des docstrings « MCP Parameters: »."
   (with-mcp-gtd
     (integ-avec-serveur gtd-audit-mcp-enable gtd-audit-mcp-disable
       (let* ((liste (integ-requete (mcp-server-lib-create-tools-list-request) "gtd-audit"))
@@ -44,6 +50,9 @@
                                            "gtd-audit")))))))
 
 (ert-deftest integ-mcp/erreur-d-outil-renvoyee-au-client ()
+  "Objectif : appel refusé par JSON-RPC.
+Attendu   : la réponse contient une erreur ou isError.
+Pourquoi  : le client voit le refus."
   (with-mcp-gtd
     (integ-avec-serveur gtd-audit-mcp-enable gtd-audit-mcp-disable
       (let ((r (integ-requete (mcp-server-lib-create-tools-call-request
@@ -52,6 +61,9 @@
         (should (let-alist r (or .error (eq t .result.isError))))))))
 
 (ert-deftest integ-mcp/pilotage-acteur ()
+  "Objectif : actions_par_acteur par JSON-RPC.
+Attendu   : « Faire relire|TagActeur » sans « Secret ».
+Pourquoi  : même comportement qu'en appel direct."
   (with-mcp-gtd
     (integ-avec-serveur gtd-pilotage-mcp-enable gtd-pilotage-mcp-disable
       (let ((txt (integ-texte (integ-requete (mcp-server-lib-create-tools-call-request
@@ -61,6 +73,9 @@
         (should-not (string-match-p "Secret" txt))))))
 
 (ert-deftest integ-mcp/revue-ressources ()
+  "Objectif : lecture de gtd://regles/basic.
+Attendu   : le texte contient RULE-TODO-Planification.
+Pourquoi  : les ressources fonctionnent avec la vraie bibliothèque."
   (integ-avec-serveur gtd-revue-mcp-enable gtd-revue-mcp-disable
     (let* ((r (integ-requete (mcp-server-lib-create-resources-read-request "gtd://regles/basic")
                              "gtd-revue"))
@@ -68,6 +83,9 @@
       (should (string-match-p "RULE-TODO-Planification" txt)))))
 
 (ert-deftest integ-mcp/saisie-deux-parametres ()
+  "Objectif : capturer avec deux paramètres nommés.
+Attendu   : « ** NEXT Via JSON-RPC » est écrit dans l'Inbox.
+Pourquoi  : les paramètres sont transmis dans le bon ordre."
   (with-mcp-gtd
     (integ-avec-serveur gtd-saisie-mcp-enable gtd-saisie-mcp-disable
       (integ-requete (mcp-server-lib-create-tools-call-request
@@ -76,6 +94,9 @@
       (should (string-match-p "^\\*\\* NEXT Via JSON-RPC$" (test-mcp-contenu "Tmp/AClasser.txt"))))))
 
 (ert-deftest integ-mcp/tags-perso-pro ()
+  "Objectif : rechercher_tag par JSON-RPC.
+Attendu   : résultats perso et pro.
+Pourquoi  : le serveur gtd-tags fonctionne de bout en bout."
   (with-espaces-perso-pro
     (integ-avec-serveur gtd-tags-mcp-enable gtd-tags-mcp-disable
       (let ((txt (integ-texte (integ-requete (mcp-server-lib-create-tools-call-request

@@ -1,0 +1,4 @@
+# OBJECTIF : Un journal vide reçoit une vraie capture « Sd » (Détente).
+# CIBLE    : capture Sd
+# ATTENDU  : arbre Journal > année ISO > semaine ISO > jour, puis l'entrée horodatée et pointée.
+# POURQUOI : la capture fonctionne même sur un journal vide (correction du 2026-12-05).

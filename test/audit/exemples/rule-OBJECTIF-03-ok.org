@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-OBJECTIF-SansChildren
+# OBJECTIF : Un OBJECTIF n'a pas d'enfant.
+# ATTENDU  : aucune violation
+# POURQUOI : Aucun sous-titre sous l'OBJECTIF.
 
 * OBJECTIF Livrer la V2
 La V2 est en production.

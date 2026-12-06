@@ -1,9 +1,13 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-HABIT-ProjetPasUniquementHabit
+# OBJECTIF : Un PROJET contient au moins une action (HeadingAction).
+# ATTENDU  : aucune violation
+# POURQUOI : En plus du HABIT, il contient une NEXT.
 
 * PROJET Migration
-DEADLINE: <2026-11-20 ven.>
+DEADLINE: <{{J}}>
 ** OBJECTIF Résultat attendu
 Le livrable est validé par le client.
 ** HABIT Courir
-SCHEDULED: <2026-11-20 ven. +1w>
+SCHEDULED: <{{J}} +1w>
 ** NEXT Planifier la réunion de lancement

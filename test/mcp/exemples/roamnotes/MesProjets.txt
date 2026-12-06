@@ -1,0 +1,20 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# Exemple de MesProjets.txt pour les serveurs MCP (voir ../requetes.org).
+# - « Projet actif » est conforme : DEADLINE future, OBJECTIF, une NEXT, une DELEGATED à @Bob.
+# - « Projet sans action » viole RULE-HABIT-ProjetPasUniquementHabit et RULE-PROJECT-Deadline.
+# - « Secret » est sous un TOREVIEW : il ne doit JAMAIS sortir d'un serveur MCP (ExclusionToReview).
+# - « Tag inconnu » porte un tag absent de allTag.csv (RULE-TAG-TagDeclareDansListe).
+* PROJET [#A] Projet actif :projet1:
+DEADLINE: <{{J+20}}>
+** OBJECTIF But
+Un corps.
+** NEXT Agir avec Bob :Bob:
+** DELEGATED Faire relire :@Bob:
+SCHEDULED: <{{J+10}}>
+* PROJET Projet sans action
+** OBJECTIF But B
+corps
+** Note
+* TOREVIEW [{{J}}]Réunion
+** NEXT Secret sous toreview :@Bob:
+* TODO Tag inconnu :inconnu:

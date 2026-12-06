@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-DONE-AucuneRegle
+# OBJECTIF : Un DONE n'a aucune règle.
+# ATTENDU  : aucune violation
+# POURQUOI : Même avec une date passée, un DONE est conforme.
 
 * DONE Envoyer le devis
-SCHEDULED: <2026-11-09 lun.>
+SCHEDULED: <{{J-8}}>

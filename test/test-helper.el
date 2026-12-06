@@ -98,11 +98,180 @@
   "Horodatage Org actif à DAYS jours d'aujourd'hui."
   (format-time-string "<%Y-%m-%d %a>" (time-add nil (days-to-time days))))
 
+(defun test-date-repetee (days repeteur)
+  "Horodatage Org actif à DAYS jours d'aujourd'hui, avec le REPETEUR (ex. \"+1w\")."
+  (format-time-string (concat "<%Y-%m-%d %a " repeteur ">") (time-add nil (days-to-time days))))
+
 (defun test-write-file (dir name content)
   (let ((f (expand-file-name name dir)))
     (make-directory (file-name-directory f) t)
     (with-temp-file f (insert content))
     f))
+
+;;; Profils d'environnement
+
+(defun test-env-reload (my-env msystem)
+  "Recharge my-env.el avec MY_ENV/MSYSTEM, puis rétablit le profil de test."
+  (let ((old-env (getenv "MY_ENV")) (old-sys (getenv "MSYSTEM"))
+        (find-file-hook find-file-hook) (doom-theme nil) res)
+    (unwind-protect
+        (progn
+          (setenv "MY_ENV" my-env) (setenv "MSYSTEM" msystem)
+          (load (expand-file-name "lisp/environnement/my-env" test-root) nil 'nomessage)
+          (setq res (list :org org-directory :tmp org-tmp-directory
+                          :theme doom-theme
+                          :ro (memq 'my-read-only find-file-hook))))
+      (setenv "MY_ENV" old-env) (setenv "MSYSTEM" old-sys)
+      (load (expand-file-name "lisp/environnement/my-env" test-root) nil 'nomessage))
+    res))
+
+;;; Spécification par l'exemple (test/<domaine>/exemples/)
+;;
+;; Chaque domaine décrit ses cas dans des fichiers Org lisibles sans Lisp :
+;;  - en-tête de commentaires : « # OBJECTIF : … », « # ATTENDU : … »,
+;;    « # POURQUOI : … » (et « # RÈGLE : … » pour l'audit) ;
+;;  - tableaux Org (#+NAME: …) : une ligne = un cas, avec sa colonne « pourquoi » ;
+;;  - paires entrée / attendu pour les transformations.
+;; Les dates sont RELATIVES, pour que les exemples restent vrais dans le temps :
+;;   {{J}}     aujourd'hui            {{J+8}} dans 8 jours     {{J-8}} il y a 8 jours
+;;   {{ANNEE}} année courante         {{SEMAINE_ISO}} semaine ISO courante (2026-W49)
+;;   {{DATE}}  date du jour sans le nom du jour (2026-12-06)
+;;   {{ANNEE_ISO}} année de la semaine ISO (celle des arbres de dates par semaine)
+;; Dans un fichier « attendu », {{HORODATAGE}} accepte n'importe quel horodatage
+;; Org [...] et {{...}} n'importe quel texte sur la ligne.
+
+(defun test-exemple-dir (domaine)
+  "Dossier des exemples du DOMAINE (ex. \"audit\")."
+  (expand-file-name (format "test/%s/exemples/" domaine) test-root))
+
+(defun test-exemple-dates (texte)
+  "Remplace dans TEXTE les jetons de date relatifs ({{J}}, {{J+n}}, {{J-n}}…)."
+  (let ((case-fold-search nil))
+    (setq texte
+          (replace-regexp-in-string
+           "{{J\\(?:\\([+-]\\)\\([0-9]+\\)\\)?}}"
+           (lambda (m)
+             (let* ((signe (match-string 1 m))
+                    (n (if signe (string-to-number (match-string 2 m)) 0))
+                    (jours (if (equal signe "-") (- n) n)))
+               (format-time-string "%Y-%m-%d %a" (time-add nil (days-to-time jours)))))
+           texte t t))
+    (setq texte (replace-regexp-in-string "{{ANNEE_ISO}}" (format-time-string "%G") texte t t))
+    (setq texte (replace-regexp-in-string "{{ANNEE}}" (format-time-string "%Y") texte t t))
+    (setq texte (replace-regexp-in-string "{{DATE}}" (format-time-string "%Y-%m-%d") texte t t))
+    (replace-regexp-in-string "{{SEMAINE_ISO}}" (format-time-string "%G-W%V") texte t t)))
+
+(defun test-exemple-lire (fichier)
+  "Contenu de FICHIER, dates relatives remplacées."
+  (with-temp-buffer
+    (insert-file-contents fichier)
+    (test-exemple-dates (buffer-string))))
+
+(defun test-exemple-ecrire (source destination)
+  "Copie SOURCE vers DESTINATION en remplaçant les dates relatives."
+  (make-directory (file-name-directory destination) t)
+  (with-temp-file destination (insert (test-exemple-lire source)))
+  destination)
+
+(defun test-exemple-copier-dossier (source destination)
+  "Copie récursivement le dossier SOURCE vers DESTINATION (dates remplacées)."
+  (dolist (f (directory-files-recursively source "" nil))
+    (test-exemple-ecrire f (expand-file-name (file-relative-name f source) destination)))
+  (file-name-as-directory destination))
+
+(defun test-exemple-sans-commentaires (texte)
+  "TEXTE sans les lignes de commentaire Org « # … » (explications des exemples)."
+  (replace-regexp-in-string "^# .*\n" "" texte))
+
+(defun test-exemple-entete (fichier cle)
+  "Valeur de la ligne « # CLE : valeur » de FICHIER (nil si absente)."
+  (with-temp-buffer
+    (insert-file-contents fichier)
+    (goto-char (point-min))
+    (when (re-search-forward (format "^# %s *: *\\(.*?\\) *$" (regexp-quote cle)) nil t)
+      (match-string 1))))
+
+(defun test-exemple-gabarit-regexp (attendu)
+  "Expression régulière tirée du texte ATTENDU ({{HORODATAGE}}, {{...}})."
+  (let ((morceaux (split-string attendu "\\({{HORODATAGE}}\\|{{\\.\\.\\.}}\\)")))
+    (let ((jetons nil) (debut 0))
+      (while (string-match "{{HORODATAGE}}\\|{{\\.\\.\\.}}" attendu debut)
+        (push (match-string 0 attendu) jetons)
+        (setq debut (match-end 0)))
+      (setq jetons (nreverse jetons))
+      (concat "\\`"
+              (mapconcat #'identity
+                         (cl-loop for m in morceaux
+                                  for i from 0
+                                  collect (concat (regexp-quote m)
+                                                  (pcase (nth i jetons)
+                                                    ("{{HORODATAGE}}" "\\[[^]\n]+\\]")
+                                                    ("{{...}}" "[^\n]*")
+                                                    (_ ""))))
+                         "")
+              "\\'"))))
+
+(defun test-exemple-conforme-p (attendu obtenu)
+  "Non nil si OBTENU correspond au gabarit ATTENDU."
+  (string-match-p (test-exemple-gabarit-regexp attendu) obtenu))
+
+(defun test-exemple-table (fichier nom)
+  "Lignes du tableau Org #+NAME: NOM de FICHIER (sans l'en-tête), cellules nettoyées.
+Les dates relatives sont remplacées."
+  (with-temp-buffer
+    (insert (test-exemple-lire fichier))
+    (org-mode)
+    (goto-char (point-min))
+    (unless (re-search-forward (format "^[ \t]*#\\+NAME: *%s[ \t]*$" (regexp-quote nom)) nil t)
+      (error "Tableau %s absent de %s" nom fichier))
+    (forward-line 1)
+    (let ((lignes (cl-remove-if-not #'listp (org-table-to-lisp))))
+      (mapcar (lambda (l) (mapcar #'string-trim l)) (cdr lignes)))))
+
+(defun test-exemple-chemins (texte)
+  "Remplace {{USER}}, {{GTD}}, {{ORG}}, {{TMP}} par les dossiers du profil courant."
+  (dolist (p `(("{{USER}}" . ,user-directory) ("{{GTD}}" . ,gtd-directory)
+               ("{{ORG}}" . ,org-directory) ("{{TMP}}" . ,org-tmp-directory)))
+    (setq texte (replace-regexp-in-string (regexp-quote (car p)) (cdr p) texte t t)))
+  texte)
+
+(defun test-exemple-affichage (valeur)
+  "VALEUR telle qu'écrite dans un tableau : texte brut pour une chaîne, sinon sa forme Lisp."
+  (if (stringp valeur) valeur (prin1-to-string valeur)))
+
+(defun test-exemple-verifier-reglages (fichier nom)
+  "Vérifie le tableau NOM de FICHIER : | variable | valeur | pourquoi |.
+La valeur affichée de chaque variable (valeur par défaut) doit être celle du tableau."
+  (let ((lignes (test-exemple-table fichier nom)))
+    (should lignes)
+    (dolist (l lignes)
+      (let* ((var (intern (car l)))
+             (attendu (test-exemple-chemins (nth 1 l))))
+        (ert-info ((format "%s : attendu %s — %s" var attendu (nth 2 l)))
+          (should (boundp var))
+          (should (equal attendu (test-exemple-affichage (default-value var)))))))))
+
+(defun test-exemple-verifier-raccourcis (fichier nom)
+  "Vérifie le tableau NOM de FICHIER : | touche | carte | commande | pourquoi |.
+carte = global ou le nom d'une keymap (ex. org-mode-map)."
+  (let ((lignes (test-exemple-table fichier nom)))
+    (should lignes)
+    (dolist (l lignes)
+      (pcase-let ((`(,touche ,carte ,commande . ,_) l))
+        (ert-info ((format "%S" l))
+          (should (eq (intern commande)
+                      (if (equal carte "global")
+                          (global-key-binding (kbd touche))
+                        (lookup-key (symbol-value (intern carte)) (kbd touche))))))))))
+
+(defun test-exemple-valeur (cellule)
+  "Valeur Lisp d'une CELLULE de tableau : t, nil, nombre, \"texte\", symbole…"
+  (car (read-from-string cellule)))
+
+(defun test-exemple-liste (cellule)
+  "Liste des éléments d'une CELLULE séparés par « ; » (vide → nil)."
+  (unless (member cellule '("" "—" "-"))
+    (mapcar #'string-trim (split-string cellule ";" t "[ \t]+"))))
 
 ;;; Fixture GTD pour la couche MCP (test/mcp/)
 

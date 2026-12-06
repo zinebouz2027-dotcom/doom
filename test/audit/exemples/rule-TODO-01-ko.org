@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-TODO-Planification
+# OBJECTIF : Un TODO daté est signalé.
+# ATTENDU  : RULE-TODO-Planification
+# POURQUOI : Il a une SCHEDULED : un élément daté a déjà été clarifié, il devrait être une NEXT.
 
 * TODO Rappeler le garage
-SCHEDULED: <2026-12-04 ven.>
+SCHEDULED: <{{J+8}}>

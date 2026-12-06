@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-DELEGATED-TagActeurUnique
+# OBJECTIF : Une DELEGATED avec deux TagActeur est signalée.
+# ATTENDU  : RULE-DELEGATED-TagActeurUnique
+# POURQUOI : Deux TagActeur (@MarieDupont et @AbdelhalimBENJMILA) : on ne sait pas qui est responsable.
 
 * DELEGATED Réponse :@MarieDupont:@AbdelhalimBENJMILA:
-SCHEDULED: <2026-11-20 ven.>
+SCHEDULED: <{{J}}>

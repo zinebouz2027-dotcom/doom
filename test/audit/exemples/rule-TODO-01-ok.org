@@ -1,3 +1,7 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-TODO-Planification
+# OBJECTIF : Un TODO (non clarifié) n'a pas de date.
+# ATTENDU  : aucune violation
+# POURQUOI : Aucune SCHEDULED ni DEADLINE.
 
 * TODO Rappeler le garage

@@ -18,7 +18,9 @@
     "Directeur Opérationnel R&D Applications Logicielles"
     "125 Avenue Louis Roche" "Fabien\\.prestavoine@stago\\.com"
     "www\\.stago\\.fr" "^Avant d'imprimer" "^Always think "
-    "^De" "^Envoyé" "^À" "^Cc" "^Objet" "^From" "^Sent" "^Subject"
+    ;; En-têtes d'un mail transféré : « De : », « From: »… (le « : » évite
+    ;; d'effacer « Devis… », « À faire… » ou « Objectifs… »).
+    "^De *:" "^Envoyé *:" "^À *:" "^Cc *:" "^Objet *:" "^From *:" "^Sent *:" "^Subject *:"
     "^Cordialement" "^<.*@.*>" "🟡 C1" "^[[:space:]] +[[:space:]]$")
   "Regexps (sensibles à la casse) : toute ligne du corps qui matche est effacée."
   :type '(repeat regexp))

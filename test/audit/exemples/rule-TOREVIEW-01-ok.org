@@ -1,3 +1,7 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-TOREVIEW-Format
+# OBJECTIF : Un TOREVIEW a un titre [date]texte.
+# ATTENDU  : aucune violation
+# POURQUOI : Le titre commence par la date entre crochets, collée au texte.
 
-* TOREVIEW [2026-11-18 mer. 13:40]Réunion d'équipe
+* TOREVIEW [{{J}} 13:40]Réunion d'équipe

@@ -1,0 +1,6 @@
+# OBJECTIF : Un mail sans adresse dans le titre devient une action pour moi.
+# ATTENDU  : NEXT, titre inchangé.
+# POURQUOI : sans adresse, aucun tag ne peut être trouvé : l'action est à moi.
+** TODO Préparer la présentation
+*** Body
+Diapositives pour lundi.

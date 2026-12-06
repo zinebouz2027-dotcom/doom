@@ -1,3 +1,7 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-DELEGATED-PlanificationObligatoire
+# OBJECTIF : Une DELEGATED sans date est signalée.
+# ATTENDU  : RULE-DELEGATED-PlanificationObligatoire
+# POURQUOI : Ni SCHEDULED (relance) ni DEADLINE (fin attendue).
 
 * DELEGATED Réponse :@MarieDupont:

@@ -1,0 +1,51 @@
+# OBJECTIF : Spécifier les réponses des serveurs MCP sur des fichiers d'exemple.
+# ATTENDU  : tableaux ci-dessous.
+# POURQUOI : colonne « pourquoi ».
+#
+# Fichiers d'exemple : roamnotes/ (= org-directory : MesProjets.txt, allTag.csv,
+# Tmp/AClasser.txt, Tmp/InboxMail.txt) et espaces/perso/, espaces/pro/ (serveur gtd-tags).
+# paramètres : « nom=valeur », séparés par des virgules.
+# doit contenir / ne doit pas contenir : morceaux de texte séparés par « ; ».
+
+* Catalogue
+#+NAME: catalogue
+| serveur      | mode     | outils                                                     | pourquoi                                      |
+|--------------+----------+------------------------------------------------------------+-----------------------------------------------|
+| gtd-audit    | lecture  | audit_fichier ; audit_tous ; regles                        | AuditFormel                                   |
+| gtd-pilotage | lecture  | lister_projets ; actions_par_acteur ; chercher_tag ; vue_agenda | pilotage et référentiel des tags         |
+| gtd-revue    | lecture  | nom_weekly_courante ; weekly_derniere                      | référentiels et mémoire de l'AuditIA          |
+| gtd-tags     | lecture  | espaces ; rechercher_tag ; lister_tags                     | tags dans MesProjets perso et pro             |
+| gtd-saisie   | écriture | capturer ; trier_inbox_mail                                | le seul serveur qui modifie des fichiers      |
+
+* Réponses attendues (outils de lecture)
+#+NAME: requetes
+| serveur      | outil              | paramètres                | doit contenir                                                      | ne doit pas contenir   | pourquoi                                                              |
+|--------------+--------------------+---------------------------+--------------------------------------------------------------------+------------------------+-----------------------------------------------------------------------|
+| gtd-audit    | audit_fichier      | chemin=MesProjets.txt     | RULE-TAG-TagDeclareDansListe ; Tag non declare : inconnu ; RULE-HABIT-ProjetPasUniquementHabit | Secret | violations du fichier ; « Secret » est sous un TOREVIEW (exclu) |
+| gtd-audit    | audit_fichier      | chemin=Tmp/AClasser.txt   | Aucune violation detectee                                          |                        | l'Inbox d'exemple est conforme (TODO sans date)                       |
+| gtd-audit    | audit_tous         |                           | Total : ; MesProjets.txt:                                          |                        | audit de tous les fichiers GTD, avec un total                         |
+| gtd-audit    | regles             |                           | RULE-TODO-Planification ; RULE-WAITING-TagActeurUnique ; RULE-AREA-ChildrenAutorises | %s   | toutes les règles codées, une par délégation                          |
+| gtd-pilotage | lister_projets     |                           | Projet actif ; actif ; Projet sans action ; aucune                 | Secret                 | chaque PROJET avec son BilanProjet                                    |
+| gtd-pilotage | actions_par_acteur | tag_acteur=Bob            | Faire relire ; TagActeur ; Agir avec Bob ; TagContributeur         | Secret                 | @Bob responsable, Bob contributeur ; rien sous un TOREVIEW            |
+| gtd-pilotage | actions_par_acteur | tag_acteur=@Zoe           | Aucune action ouverte pour @Zoe                                    |                        | personne inconnue : réponse explicite                                 |
+| gtd-pilotage | chercher_tag       | texte=ALICE               | @Alice;alice@x.com;personne                                        | @Bob                   | recherche sans majuscules dans allTag.csv                             |
+| gtd-pilotage | vue_agenda         | touche=ea                 | Projet actif                                                       | Secret                 | vue Eisenhower ; ExclusionToReview respectée                          |
+| gtd-revue    | nom_weekly_courante |                          | WeeklyReview-{{SEMAINE_ISO}}.org                                   |                        | nom de la weekly de la semaine ISO courante                           |
+| gtd-revue    | weekly_derniere    |                           | AUCUNE                                                             |                        | aucune weekly archivée dans l'exemple                                 |
+| gtd-tags     | espaces            |                           | perso ; pro ; présent                                              | absent                 | les deux espaces sont trouvés                                         |
+| gtd-tags     | rechercher_tag     | tag=@Bob, espace=tous     | perso ; Appeler Bob ; pro ; Tests de charge                        | Secret ; Revue avec bob | recherche exacte : @Bob ≠ bob ; rien sous un TOREVIEW                |
+| gtd-tags     | rechercher_tag     | tag=@Bob, espace=perso    | Appeler Bob                                                        | Tests de charge        | un seul espace                                                        |
+| gtd-tags     | rechercher_tag     | tag=Sport, espace=perso   | Courir un semi ; local ; Acheter des chaussures ; hérité           |                        | les tags hérités comptent                                             |
+| gtd-tags     | lister_tags        | espace=pro                | @Bob ; bob ; NON déclaré ; @T                                      |                        | tags utilisés et leur déclaration dans allTag.csv de l'espace         |
+
+* Refus attendus (erreur d'outil)
+#+NAME: refus
+| serveur      | outil              | paramètres              | pourquoi                                                 |
+|--------------+--------------------+-------------------------+----------------------------------------------------------|
+| gtd-audit    | audit_fichier      | chemin=/etc/hosts       | hors de org-directory : refusé                           |
+| gtd-audit    | audit_fichier      | chemin=../../etc/passwd | remonter l'arborescence est refusé                       |
+| gtd-pilotage | actions_par_acteur | tag_acteur=@            | tag vide                                                 |
+| gtd-pilotage | vue_agenda         | touche=TMP              | seules les vues ea, ep, et, ec, ew, ed sont exposées      |
+| gtd-tags     | rechercher_tag     | tag=@Bob, espace=../etc | espace inconnu : aucun chemin ne vient du client         |
+| gtd-saisie   | capturer           | modele=j, texte=x       | seuls les modèles t et n sont autorisés                  |
+| gtd-saisie   | capturer           | modele=t, texte=        | texte vide                                               |

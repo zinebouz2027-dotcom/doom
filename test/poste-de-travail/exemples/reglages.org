@@ -1,0 +1,16 @@
+# OBJECTIF : Spécifier les réglages d'interface et d'édition.
+# ATTENDU  : chaque variable a la valeur du tableau (t = activé, nil = désactivé).
+# POURQUOI : colonne « pourquoi ».
+
+#+NAME: reglages
+| variable                  | valeur | pourquoi                                                          |
+|---------------------------+--------+-------------------------------------------------------------------|
+| completion-ignore-case    | t      | la complétion ne tient pas compte des majuscules                  |
+| enable-local-variables    | :all   | les variables locales des fichiers sont acceptées sans question   |
+| kill-whole-line           | t      | couper une ligne coupe aussi son retour à la ligne                |
+| require-final-newline     | t      | chaque fichier se termine par un retour à la ligne               |
+| display-line-numbers-type | nil    | pas de numéros de ligne                                           |
+| cua-mode                  | t      | copier / coller / annuler avec C-c / C-v / C-z                    |
+| global-auto-revert-mode   | t      | un fichier modifié ailleurs est rechargé automatiquement          |
+| dogears-idle              | 1      | une position est mémorisée après 1 seconde d'inactivité           |
+| dogears-limit             | 100    | historique de 100 positions                                       |

@@ -1,0 +1,6 @@
+# OBJECTIF : Une adresse absente de allTag.csv est conservée et signalée.
+# ATTENDU  : NEXT ; l'adresse reste dans le titre ; ligne « ATTENTION : mail inconnu » dans Output.
+# POURQUOI : on ne perd pas l'information ; il faudra déclarer la personne dans allTag.csv.
+** TODO Devis fournisseur contact@fournisseur.fr
+*** Body
+Devis en pièce jointe.

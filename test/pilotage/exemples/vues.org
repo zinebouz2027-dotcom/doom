@@ -1,0 +1,38 @@
+# OBJECTIF : Spécifier les vues d'agenda et la vue par acteur.
+# ATTENDU  : les tableaux ci-dessous.
+# POURQUOI : colonne « pourquoi » de chaque ligne.
+
+* Vues d'agenda personnalisées
+#+NAME: vues
+| touche | vue                     | pourquoi                                         |
+|--------+-------------------------+--------------------------------------------------|
+| ea     | Eisenhower — tout       | toutes les actions, hors détente                 |
+| ep     | Eisenhower — Personnel  | filtrée sur le contexte @P                       |
+| et     | Eisenhower — Travail    | filtrée sur le contexte @T                       |
+| ec     | Projets C               | projets de priorité C                            |
+| ew     | Weekly review           | ce qu'il faut revoir chaque semaine              |
+| ed     | Détente                 | activités @Detente, par durée                    |
+
+* Filtre du premier bloc Eisenhower selon le contexte
+#+NAME: eisenhower
+| contexte | le filtre commence par | pourquoi                                    |
+|----------+------------------------+---------------------------------------------|
+| A        | -@Detente              | tout, sauf la détente                       |
+| P        | +@P-@Detente           | contexte personnel, sauf la détente         |
+| T        | +@T-@Detente           | contexte travail, sauf la détente           |
+
+* Vue par acteur (M-a) pour @Bob : les 12 blocs
+#+NAME: acteur
+| bloc | filtre                        | pourquoi                                                 |
+|------+-------------------------------+----------------------------------------------------------|
+|    1 | @Bob+PRIORITY="A"             | ce dont @Bob est responsable, priorité A                 |
+|    6 | @Bob                          | ce dont @Bob est responsable, sans planification         |
+|    7 | Bob+PRIORITY="A"              | ce à quoi Bob contribue (TagContributeur), priorité A    |
+|   10 | Bob-@Bob+DEADLINE<="<+15d>"   | contributions de Bob avec échéance sous 15 jours         |
+
+* Raccourcis
+#+NAME: raccourcis
+| touche | commande                | pourquoi                                                |
+|--------+-------------------------+---------------------------------------------------------|
+| M-a    | fpe-org-agenda-tag      | vue par acteur                                          |
+| M-A    | fpe-org-agenda-tag-copy | copie de tout ce qui concerne l'acteur, et marque REVU  |

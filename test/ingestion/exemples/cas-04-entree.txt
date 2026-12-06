@@ -1,0 +1,6 @@
+# OBJECTIF : Une adresse connue mais sans tag est retirée sans ajouter de tag.
+# ATTENDU  : NEXT ; adresse retirée du titre ; aucun tag.
+# POURQUOI : vide@x.com est déclarée dans allTag.csv avec un tag vide (adresse à ignorer).
+** TODO Lettre d'information vide@x.com
+*** Body
+Nouveautés du mois.

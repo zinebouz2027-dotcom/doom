@@ -1,0 +1,7 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# Espace PERSO pour le serveur gtd-tags (voir ../../requetes.org).
+* PROJET Courir un semi :Sport:
+** OBJECTIF Finir
+Ok
+** NEXT Acheter des chaussures :@P:
+* NEXT Appeler Bob :@Bob:

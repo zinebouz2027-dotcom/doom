@@ -1,7 +1,11 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-PROJECT-Deadline
+# OBJECTIF : Un PROJET a une DEADLINE dans la semaine courante ou plus tard.
+# ATTENDU  : aucune violation
+# POURQUOI : La DEADLINE est aujourd'hui ({{J}}), donc dans la semaine courante.
 
 * PROJET Migration
-DEADLINE: <2026-11-20 ven.>
+DEADLINE: <{{J}}>
 ** OBJECTIF Résultat attendu
 Le livrable est validé par le client.
 ** NEXT Planifier la réunion de lancement

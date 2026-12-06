@@ -1,0 +1,6 @@
+# OBJECTIF : Le texte capturé est nettoyé (modèle n).
+# CAPTURE  : n | ** Relancer\nle devis  
+# ATTENDU  : « ** NEXT Relancer le devis » : une seule ligne, sans étoiles ni espaces en trop.
+# POURQUOI : un titre Org tient sur une ligne ; des étoiles en tête créeraient un faux niveau.
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+* Inbox

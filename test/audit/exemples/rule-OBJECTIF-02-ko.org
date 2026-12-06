@@ -1,5 +1,9 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-OBJECTIF-SansPlanification
+# OBJECTIF : Un OBJECTIF daté est signalé.
+# ATTENDU  : RULE-OBJECTIF-SansPlanification
+# POURQUOI : Il porte une DEADLINE : c'est le PROJET qui porte l'échéance, pas l'OBJECTIF.
 
 * OBJECTIF Livrer la V2
-DEADLINE: <2026-12-04 ven.>
+DEADLINE: <{{J+8}}>
 La V2 est en production.

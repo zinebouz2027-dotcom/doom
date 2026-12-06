@@ -1,0 +1,7 @@
+** NEXT Préparer la présentation
+*** Body
+Diapositives pour lundi.
+* Output
+** OK — {{...}}
+** Changements (1)
+- Titre : « ** TODO Préparer la présentation » → « ** NEXT Préparer la présentation »

@@ -1,0 +1,7 @@
+# OBJECTIF : Un « * Journal » existant n'est pas modifié, même avec des tags.
+# CIBLE    : Journal
+# ATTENDU  : fichier identique.
+# POURQUOI : le titre existe déjà au niveau 1 ; ses tags ne gênent pas la recherche.
+* Journal :perso:
+** 2026
+* Fin

@@ -1,3 +1,7 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-TAG-TagDeclareDansListe
+# OBJECTIF : Un tag absent de allTag.csv est signalé.
+# ATTENDU  : RULE-TAG-TagDeclareDansListe
+# POURQUOI : « Inconnu » n'est pas déclaré dans allTag.csv (Bureau, lui, l'est).
 
 * Réunion :Bureau:Inconnu:

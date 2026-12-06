@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-SOMEDAY-SansPlanification
+# OBJECTIF : Une SOMEDAY datée est signalée.
+# ATTENDU  : RULE-SOMEDAY-SansPlanification
+# POURQUOI : Une date est un engagement : ce n'est plus « un jour peut-être ».
 
 * SOMEDAY Apprendre le japonais
-SCHEDULED: <2026-12-04 ven.>
+SCHEDULED: <{{J+8}}>

@@ -1,0 +1,19 @@
+# OBJECTIF : Spécifier les réglages qui dépendent du profil (my-env, my-org-late).
+# ATTENDU  : chaque variable a la valeur du tableau. {{USER}}, {{GTD}}, {{ORG}}, {{TMP}} =
+#            dossiers du profil courant (voir profils.org).
+# POURQUOI : colonne « pourquoi ».
+
+#+NAME: reglages
+| variable                 | valeur                         | pourquoi                                                   |
+|--------------------------+--------------------------------+------------------------------------------------------------|
+| gtd-directory            | {{USER}}Perso/                 | espace perso du profil de test                             |
+| org-directory            | {{GTD}}RoamNotes/              | les fichiers GTD sont dans RoamNotes/                      |
+| org-default-notes-file   | {{TMP}}InboxMail.txt           | FichierInboxMail : mails Outlook à trier                   |
+| org-default-travail-file | {{TMP}}AClasser.txt            | FichierInbox : collecte (captures t et n)                  |
+| org-default-point-file   | {{TMP}}journal.txt             | FichierJournal : points et revues                          |
+| org-archive-location     | {{GTD}}Archive/%s_archive.txt:: | un fichier d'archive par fichier source                   |
+| org-roam-directory       | {{ORG}}                        | Org-roam travaille sur les mêmes fichiers                  |
+| org-drill-directory      | {{ORG}}                        | révisions espacées dans le dossier du profil               |
+| org-drill-scope          | directory                      | révisions sur tout le dossier                              |
+| org-roam-db-location     | ~/org-roam-perso.db            | une base Org-roam par espace                               |
+| org-id-locations-file    | ~/.orgids-perso                | un index des identifiants par espace                       |

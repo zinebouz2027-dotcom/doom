@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-NEXT-PlanificationFuturObligatoire
+# OBJECTIF : Une NEXT datée de la semaine courante est signalée.
+# ATTENDU  : RULE-NEXT-PlanificationFuturObligatoire
+# POURQUOI : La SCHEDULED est aujourd'hui ({{J}}) : une NEXT pour cette semaine ne se date pas.
 
 * NEXT Appeler le garage
-SCHEDULED: <2026-11-20 ven.>
+SCHEDULED: <{{J}}>

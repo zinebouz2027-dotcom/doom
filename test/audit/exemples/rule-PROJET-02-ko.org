@@ -1,7 +1,11 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-PROJECT-SansAreaEnfant
+# OBJECTIF : Une AREA sous un PROJET est signalée.
+# ATTENDU  : RULE-PROJECT-SansAreaEnfant
+# POURQUOI : Une AREA (complète, avec son OBJECTIF) est placée sous le PROJET : un domaine permanent ne peut pas dépendre d'un résultat fini.
 
 * PROJET Migration
-DEADLINE: <2026-11-20 ven.>
+DEADLINE: <{{J}}>
 ** OBJECTIF Résultat attendu
 Le livrable est validé par le client.
 ** NEXT Planifier la réunion de lancement

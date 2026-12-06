@@ -1,107 +1,99 @@
-;;; test-gtd-audit-exemples.el --- Exemples conformes / non conformes par règle -*- lexical-binding: t; -*-
-;; Chaque règle du DDD (docs/ddd/contextes/coeur/audit-gtd.org) a ses fichiers
-;; d'exemple dans test/audit/exemples/ :
-;;   rule-<MOTCLE>-<NN>-ok.org : AUCUNE violation attendue ;
-;;   rule-<MOTCLE>-<NN>-ko.org : EXACTEMENT une violation, celle de la règle.
-;; La date est figée au mercredi 2026-11-18 : SemaineCourante = 16 → 22/11/2026.
-;; Les tags sont ceux de test/audit/exemples/allTag.csv.
+;;; test-gtd-audit-exemples.el --- AuditFormel : exemples ok / ko par règle -*- lexical-binding: t; -*-
+;;
+;; Spécification par l'exemple de l'AuditFormel (docs/ddd/contextes/coeur/audit-gtd.org).
+;; Les cas sont dans test/audit/exemples/, lisibles sans Lisp :
+;;
+;;   rule-<MOTCLE>-<NN>-ok.org   doit donner AUCUNE violation
+;;   rule-<MOTCLE>-<NN>-ko.org   doit donner EXACTEMENT UNE violation : celle de la règle
+;;
+;; Chaque fichier explique son cas dans son en-tête :
+;;   # RÈGLE    : la règle illustrée
+;;   # OBJECTIF : ce que le cas vérifie
+;;   # ATTENDU  : « aucune violation » ou l'identifiant de la règle violée
+;;   # POURQUOI : la raison, en français
+;;
+;; Les dates sont relatives ({{J}}, {{J+8}}, {{J-8}}) et remplacées au lancement
+;; des tests : les exemples restent vrais dans le temps.
 (require 'test-helper)
 
-(defconst test-exemples-dir (expand-file-name "test/audit/exemples/" test-root))
+(defconst test-audit-exemples (test-exemple-dir "audit"))
 
-(defconst test-exemples-regles
-  '(("TAG-01"        . "RULE-TAG-TagDeclareDansListe")
-    ("AREA-01"       . "RULE-AREA-ObjectifUniqueEnPremier")
-    ("AREA-02"       . "RULE-AREA-ChildrenAutorises")
-    ("OBJECTIF-01"   . "RULE-OBJECTIF-CorpsNonVide")
-    ("OBJECTIF-02"   . "RULE-OBJECTIF-SansPlanification")
-    ("OBJECTIF-03"   . "RULE-OBJECTIF-SansChildren")
-    ("PROJET-01"     . "RULE-PROJECT-ObjectifUniqueEnPremier")
-    ("PROJET-02"     . "RULE-PROJECT-SansAreaEnfant")
-    ("PROJET-03"     . "RULE-PROJECT-Deadline")
-    ("PROJET-04"     . "RULE-PROJECT-AppartenanceAreaFacultative")
-    ("PROJET-05"     . "RULE-HABIT-ProjetPasUniquementHabit")
-    ("TODO-01"       . "RULE-TODO-Planification")
-    ("NEXT-01"       . "RULE-NEXT-SansDate")
-    ("NEXT-02"       . "RULE-NEXT-PlanificationFuturObligatoire")
-    ("WAITING-01"    . "RULE-WAITING-TagActeurUnique")
-    ("WAITING-02"    . "RULE-WAITING-PlanificationObligatoire")
-    ("DELEGATED-01"  . "RULE-DELEGATED-TagActeurUnique")
-    ("DELEGATED-02"  . "RULE-DELEGATED-PlanificationObligatoire")
-    ("TODELEGATE-01" . "RULE-TODELEGATE-TagActeurUnique")
-    ("TODELEGATE-02" . "RULE-TODELEGATE-PlanificationObligatoire")
-    ("SOMEDAY-01"    . "RULE-SOMEDAY-SansPlanification")
-    ("HABIT-01"      . "RULE-HABIT-ScheduledAvecRepetition")
-    ("TOREVIEW-01"   . "RULE-TOREVIEW-Format")
-    ("TOREVIEW-02"   . "RULE-TOREVIEW-DateReview")
-    ("TOREVIEW-03"   . "RULE-TOREVIEW-BodyAucuneRegle")
-    ("DONE-01"       . "RULE-DONE-AucuneRegle"))
-  "Numéro d'exemple → règle du DDD.")
+(defun test-audit-exemples-fichiers (&optional suffixe)
+  "Fichiers d'exemple, éventuellement limités à SUFFIXE (\"ok\" ou \"ko\")."
+  (directory-files test-audit-exemples t
+                   (format "\\`rule-.*-%s\\.org\\'" (or suffixe "\\(?:ok\\|ko\\)"))))
 
-(defconst test-exemples-sans-ko
-  '("RULE-PROJECT-AppartenanceAreaFacultative" "RULE-NEXT-SansDate"
-    "RULE-TOREVIEW-BodyAucuneRegle" "RULE-DONE-AucuneRegle")
-  "Règles « permissives » : elles n'ont qu'un exemple conforme.")
-
-(defun test-exemples-violations (fichier)
-  "Violations (RÈGLE . LIGNE) de FICHIER, date figée au 2026-11-18."
-  (let ((org-directory test-exemples-dir)
+(defun test-audit-exemples-violations (fichier)
+  "Violations (RÈGLE . LIGNE) de FICHIER, dates relatives remplacées."
+  (let ((org-directory test-audit-exemples)
         my-variable-all-tag gtd-audit--csv-error gtd-audit--csv-loaded)
-    (cl-letf (((symbol-function 'current-time)
-               (lambda () (encode-time 0 0 12 18 11 2026))))
-      (gtd-audit-load-tags)
-      (with-temp-buffer
-        (insert-file-contents fichier)
-        (org-mode)
-        (mapcar (lambda (v) (cons (cadr v) (line-number-at-pos (car v))))
-                (gtd-audit-buffer))))))
-
-(defun test-exemples-fichiers ()
-  (directory-files test-exemples-dir t "\\`rule-.*-\\(ok\\|ko\\)\\.org\\'"))
-
-(defun test-exemples-cle (fichier)
-  "« DELEGATED-01 » pour rule-DELEGATED-01-ko.org."
-  (let ((nom (file-name-nondirectory fichier)))
-    (string-match "\\`rule-\\(.*\\)-\\(ok\\|ko\\)\\.org\\'" nom)
-    (match-string 1 nom)))
+    (gtd-audit-load-tags)
+    (with-temp-buffer
+      (insert (test-exemple-lire fichier))
+      (org-mode)
+      (mapcar (lambda (v) (cons (cadr v) (line-number-at-pos (car v))))
+              (gtd-audit-buffer)))))
 
 (ert-deftest gtd-audit-exemples/csv-des-exemples ()
-  (let ((org-directory test-exemples-dir)
+  "Objectif : le allTag.csv des exemples se lit sans erreur.
+Attendu   : pas d'ErreurConfiguration ; @MarieDupont est un TagActeur, Bureau non.
+Pourquoi  : sans ce fichier, les exemples sur les tags n'auraient pas de sens."
+  (let ((org-directory test-audit-exemples)
         my-variable-all-tag gtd-audit--csv-error gtd-audit--csv-loaded)
     (gtd-audit-load-tags)
     (should-not gtd-audit--csv-error)
     (should (gtd-audit--actor-p "@MarieDupont"))
     (should-not (gtd-audit--actor-p "Bureau"))))
 
-(ert-deftest gtd-audit-exemples/chaque-fichier-est-repertorie ()
-  (dolist (f (test-exemples-fichiers))
-    (should (assoc (test-exemples-cle f) test-exemples-regles))))
+(ert-deftest gtd-audit-exemples/en-tetes-complets ()
+  "Objectif : chaque exemple explique son cas (RÈGLE, OBJECTIF, ATTENDU, POURQUOI).
+Attendu   : les quatre lignes d'en-tête sont présentes et non vides ; ATTENDU vaut
+            « aucune violation » pour un -ok et la RÈGLE elle-même pour un -ko.
+Pourquoi  : un humain doit pouvoir vérifier le cas sans lire de Lisp."
+  (dolist (f (test-audit-exemples-fichiers))
+    (ert-info ((file-name-nondirectory f))
+      (dolist (cle '("RÈGLE" "OBJECTIF" "ATTENDU" "POURQUOI"))
+        (should (test-exemple-entete f cle)))
+      (should (equal (test-exemple-entete f "ATTENDU")
+                     (if (string-suffix-p "-ok.org" f)
+                         "aucune violation"
+                       (test-exemple-entete f "RÈGLE")))))))
 
 (ert-deftest gtd-audit-exemples/conformes-sans-violation ()
-  (dolist (f (directory-files test-exemples-dir t "-ok\\.org\\'"))
-    (let ((v (test-exemples-violations f)))
+  "Objectif : chaque exemple -ok passe l'AuditFormel.
+Attendu   : aucune violation.
+Pourquoi  : un -ok montre ce que la règle autorise ; une violation serait un faux positif."
+  (dolist (f (test-audit-exemples-fichiers "ok"))
+    (let ((v (test-audit-exemples-violations f)))
       (ert-info ((format "%s → %S" (file-name-nondirectory f) v))
         (should-not v)))))
 
-(ert-deftest gtd-audit-exemples/non-conformes-une-seule-violation-attendue ()
-  (dolist (f (directory-files test-exemples-dir t "-ko\\.org\\'"))
-    (let ((attendue (cdr (assoc (test-exemples-cle f) test-exemples-regles)))
-          (v (test-exemples-violations f)))
+(ert-deftest gtd-audit-exemples/non-conformes-une-seule-violation ()
+  "Objectif : chaque exemple -ko déclenche sa règle, et seulement elle.
+Attendu   : exactement une violation, celle indiquée par « # ATTENDU ».
+Pourquoi  : une seule faute par exemple, pour que l'exemple prouve une seule règle."
+  (dolist (f (test-audit-exemples-fichiers "ko"))
+    (let ((attendue (test-exemple-entete f "ATTENDU"))
+          (v (test-audit-exemples-violations f)))
       (ert-info ((format "%s : attendu %s, obtenu %S" (file-name-nondirectory f) attendue v))
         (should (= 1 (length v)))
         (should (equal (caar v) attendue))))))
 
-(ert-deftest gtd-audit-exemples/chaque-regle-a-ses-exemples ()
-  (dolist (paire test-exemples-regles)
-    (let ((base (expand-file-name (format "rule-%s" (car paire)) test-exemples-dir)))
-      (ert-info ((format "%s (%s)" (car paire) (cdr paire)))
-        (should (file-exists-p (concat base "-ok.org")))
-        (if (member (cdr paire) test-exemples-sans-ko)
-            (should-not (file-exists-p (concat base "-ko.org")))
-          (should (file-exists-p (concat base "-ko.org"))))))))
-
-(ert-deftest gtd-audit-exemples/toutes-les-regles-codees-sont-couvertes ()
-  "Chaque règle contrôlée par gtd-audit.el a un exemple non conforme."
-  (let ((couvertes (mapcar #'cdr test-exemples-regles)))
+(ert-deftest gtd-audit-exemples/chaque-regle-codee-a-un-exemple-ko ()
+  "Objectif : aucune règle codée dans gtd-audit.el n'est sans exemple non conforme.
+Attendu   : chaque identifiant RULE-… du code apparaît comme ATTENDU d'un -ko.
+Pourquoi  : coder une règle sans exemple la rendrait invérifiable par un humain."
+  (let ((couvertes (mapcar (lambda (f) (test-exemple-entete f "ATTENDU"))
+                           (test-audit-exemples-fichiers "ko"))))
     (dolist (r (split-string (gtd-audit-mcp-regles) "\n" t))
       (ert-info (r) (should (member r couvertes))))))
+
+(ert-deftest gtd-audit-exemples/chaque-regle-a-un-exemple-ok ()
+  "Objectif : chaque règle illustrée a aussi un exemple conforme.
+Attendu   : pour chaque RÈGLE d'un -ko, un -ok existe avec la même RÈGLE.
+Pourquoi  : montrer seulement l'interdit ne dit pas ce qui est permis."
+  (let ((regles-ok (mapcar (lambda (f) (test-exemple-entete f "RÈGLE"))
+                           (test-audit-exemples-fichiers "ok"))))
+    (dolist (f (test-audit-exemples-fichiers "ko"))
+      (ert-info ((file-name-nondirectory f))
+        (should (member (test-exemple-entete f "RÈGLE") regles-ok))))))

@@ -1,0 +1,6 @@
+# OBJECTIF : Un chemin de plusieurs titres est créé niveau par niveau.
+# CIBLE    : B > C
+# ATTENDU  : « ** C » est créé sous le « * B » existant.
+# POURQUOI : chaque titre manquant du chemin est ajouté à son niveau, sous son parent.
+* A
+* B

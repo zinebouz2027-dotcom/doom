@@ -1,0 +1,6 @@
+# OBJECTIF : Un « ** Journal » de niveau 2 ne compte pas comme le titre attendu.
+# CIBLE    : Journal
+# ATTENDU  : un « * Journal » de niveau 1 est ajouté à la fin ; le « ** Journal » reste en place.
+# POURQUOI : la capture cherche « Journal » au niveau 1. Conseil : remonter l'ancien titre au niveau 1.
+* Autre
+** Journal

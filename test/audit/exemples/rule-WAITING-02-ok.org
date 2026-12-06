@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-WAITING-PlanificationObligatoire
+# OBJECTIF : Une WAITING a une date.
+# ATTENDU  : aucune violation
+# POURQUOI : DEADLINE dans 8 jours.
 
 * WAITING Validation du budget :@MarieDupont:
-DEADLINE: <2026-12-04 ven.>
+DEADLINE: <{{J+8}}>

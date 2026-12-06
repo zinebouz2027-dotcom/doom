@@ -1,0 +1,25 @@
+# OBJECTIF : Spécifier le noyau partagé du Domain GTD (groupes de TodoKeyword, réglages Org).
+# ATTENDU  : les tableaux ci-dessous.
+# POURQUOI : colonne « pourquoi ». Vocabulaire : docs/ddd/strategique/03-langage-omnipresent.org
+
+* Ligne #+TODO: de référence
+#+NAME: todo
+| ligne                                                                                    | pourquoi                                       |
+|------------------------------------------------------------------------------------------+------------------------------------------------|
+| AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW \vert DONE | ordre choisi le 2026-12-06 ; fixe le cycle C-c C-t |
+
+* Groupes de TodoKeyword
+#+NAME: groupes
+| groupe            | variable                      | TodoKeyword                                  | pourquoi                                                      |
+|-------------------+-------------------------------+----------------------------------------------+---------------------------------------------------------------|
+| HeadingAction     | gtd-modele-heading-action     | WAITING DELEGATED TODELEGATE NEXT SOMEDAY    | ce qui fait avancer un PROJET (RULE-HABIT-ProjetPasUniquementHabit) |
+| HeadingDelegation | gtd-modele-heading-delegation | WAITING DELEGATED TODELEGATE                 | un seul TagActeur et une date obligatoires                    |
+| HeadingSuivi      | gtd-modele-heading-suivi      | NEXT DELEGATED TODELEGATE WAITING HABIT      | ce qui compte dans le BilanProjet de l'agenda                 |
+| HeadingStructure  | gtd-modele-heading-structure  | AREA OBJECTIF PROJET                         | l'ossature verticale AREA → OBJECTIF → PROJET                 |
+
+* Réglages Org de base
+#+NAME: reglages
+| variable           | valeur  | pourquoi                                                     |
+|--------------------+---------+--------------------------------------------------------------|
+| org-log-into-drawer | t      | l'historique des états va dans un tiroir LOGBOOK             |
+| org-startup-folded | content | un fichier s'ouvre avec tous ses titres visibles             |

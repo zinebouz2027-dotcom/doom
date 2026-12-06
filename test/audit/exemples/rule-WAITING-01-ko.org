@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-WAITING-TagActeurUnique
+# OBJECTIF : Une WAITING sans TagActeur est signalée.
+# ATTENDU  : RULE-WAITING-TagActeurUnique
+# POURQUOI : Aucun tag @Nom : on ne sait pas qui on attend.
 
 * WAITING Validation du budget :Bureau:
-SCHEDULED: <2026-11-20 ven.>
+SCHEDULED: <{{J}}>

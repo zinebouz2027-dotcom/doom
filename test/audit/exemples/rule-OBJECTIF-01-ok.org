@@ -1,4 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-OBJECTIF-CorpsNonVide
+# OBJECTIF : Un OBJECTIF a un corps non vide ; un lien Org suffit.
+# ATTENDU  : aucune violation
+# POURQUOI : Le corps contient un lien vers le cahier des charges.
 
 * OBJECTIF Livrer la V2
 [[https://exemple.fr/cahier-des-charges][Cahier des charges]]

@@ -1,0 +1,7 @@
+** NEXT Lettre d'information
+*** Body
+Nouveautés du mois.
+* Output
+** OK — {{...}}
+** Changements (1)
+- Titre : « ** TODO Lettre d'information vide@x.com » → « ** NEXT Lettre d'information »

@@ -1,0 +1,19 @@
+# OBJECTIF : Spécifier le commit git automatique (et asynchrone) à la sauvegarde.
+# ATTENDU  : pour chaque scénario, le nombre de commits créés et le contenu du dernier commit.
+# POURQUOI : colonne « pourquoi ».
+#
+# racine      : « dans » = le fichier est dans un dépôt git suivi ; « hors » = en dehors
+#               des dossiers de my/autocommit-roots.
+# sauvegardes : contenus successifs du fichier, séparés par « ; » (une sauvegarde chacun).
+# attente     : « oui » = on attend la fin du commit avant la sauvegarde suivante ;
+#               « non » = sauvegardes rapprochées, pendant qu'un commit tourne.
+# commits     : nombre attendu ; « 1-2 » = 1 ou 2.
+
+#+NAME: scenarios
+| scénario                 | racine | sauvegardes              | attente | commits | dernier commit | pourquoi                                                              |
+|--------------------------+--------+--------------------------+---------+---------+----------------+-----------------------------------------------------------------------|
+| une sauvegarde           | dans   | un                       | oui     | 1       | un             | chaque sauvegarde avec un changement crée un commit                  |
+| contenu identique        | dans   | un ; un                  | oui     | 1       | un             | sans changement, pas de commit vide                                   |
+| deux versions            | dans   | un ; deux                | oui     | 2       | deux           | une version, un commit                                                |
+| sauvegardes rapprochées  | dans   | un ; deux ; trois ; quatre | non   | 1-2     | quatre         | pendant un commit, les sauvegardes sont regroupées en une relance     |
+| hors des racines         | hors   | un                       | oui     | 0       | —              | seuls les dossiers de my/autocommit-roots sont commités               |

@@ -1,0 +1,12 @@
+# OBJECTIF : Spécifier les réglages Org-roam (base de connaissance).
+# ATTENDU  : chaque variable a la valeur du tableau ; {{ORG}} = dossier RoamNotes du profil.
+# POURQUOI : colonne « pourquoi ».
+
+#+NAME: reglages
+| variable                      | valeur             | pourquoi                                                  |
+|-------------------------------+--------------------+-----------------------------------------------------------|
+| org-roam-directory            | {{ORG}}            | les notes et les fichiers GTD sont au même endroit        |
+| org-roam-file-extensions      | ("org" "txt")      | les fichiers GTD en .txt sont aussi des notes Org-roam     |
+| org-roam-completion-everywhere | t                 | proposer des liens en tapant                              |
+| org-id-link-to-org-use-id     | t                  | les liens utilisent l'identifiant du nœud (robuste)       |
+| org-roam-node-display-template | ${doom-hierarchy:*} | afficher le chemin complet du nœud                      |
