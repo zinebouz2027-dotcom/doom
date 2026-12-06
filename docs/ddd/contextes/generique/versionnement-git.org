@@ -10,4 +10,8 @@ Module : =my-autocommit.el=.
   - INV-GIT-3 : pas de commit si l'arbre est propre ;
   - INV-GIT-4 : message = nombre de fichiers + =status --porcelain= + diff complet.
 - Traces :: ~my/autocommit-debug~ ou =--debug-init= → =~/.cache/my-autocommit.log=.
-
+- Asynchrone (2026-12-06) ::
+  - INV-GIT-5 : la sauvegarde rend la main immédiatement ; =add=, =status=, =diff= et =commit= tournent en arrière-plan, enchaînés par des sentinelles de processus ;
+  - INV-GIT-6 : un seul cycle à la fois par dépôt ; une sauvegarde pendant un cycle provoque *une* relance à la fin, qui embarque toutes les sauvegardes intermédiaires ;
+  - INV-GIT-7 : un échec de git (dépôt absent, git introuvable) termine la chaîne sans bloquer les commits suivants ;
+  - INV-GIT-8 : en quittant Emacs, les commits en cours ont =my/autocommit-delai-sortie= secondes (5) pour finir.
