@@ -18,12 +18,12 @@
 
 ** Écarts entre les références et le code (2026-12-05)
 - [X] =RULE-TODO-Planification= : corrigé, un =HeadingTodo= daté est maintenant une violation (2026-12-05).
-- [ ] =RULE-PROJECT-Deadline= : non implémentée.
-- [ ] =RULE-HABIT-ScheduledAvecRepetition= : =DEADLINE= avec répéteur refusé à tort.
+- [X] =RULE-PROJECT-Deadline= : implémentée (2026-12-06).
+- [X] =RULE-HABIT-ScheduledAvecRepetition= : =DEADLINE= avec répéteur accepté (2026-12-06).
 - [X] Conflit =RULE-AREA-TousTodoKeywordsAutorises= / =RULE-HABIT-AreaUniquementHabitAutorise= : tranché le 2026-12-06, remplacé par =RULE-AREA-ChildrenAutorises= (voir [[file:../contextes/coeur/audit-gtd.org][audit formel]]).
-- [ ] =RULE-AREA-ChildrenAutorises= : à coder (Children autorisés : OBJECTIF, HABIT, AREA, PROJET ; tout le reste est interdit, y compris DONE et les Heading sans TodoKeyword).
-- [ ] =ReglesAuditGTD-BasicRule.md= : à mettre à jour avec =RULE-AREA-ChildrenAutorises= (la référence contient encore les deux règles contradictoires).
-- [ ] ~gtd-audit-mode~ n'est jamais activé dans =config.el= : l'audit après sauvegarde ne tourne pas.
+- [X] =RULE-AREA-ChildrenAutorises= : implémentée (2026-12-06).
+- [X] =ReglesAuditGTD-BasicRule.md= et =ReglesAuditGTD-Code.md= mis à jour (2026-12-06).
+- [X] ~gtd-audit-mode~ non activé : *décision* (2026-12-06), l'audit se lance à la demande avec ~M-x gtd-audit-buffer~.
 - [ ] Les types de tags =place=, =temps= et =context= sont définis mais ne sont utilisés par aucune règle.
 ** Résolu (2026-12-05)
 - [X] Listes d'états dupliquées : centralisées dans =lisp/noyau/gtd-modele.el= (=gtd-modele-heading-action=, =gtd-modele-heading-suivi=…), réutilisées par l'audit et l'agenda.

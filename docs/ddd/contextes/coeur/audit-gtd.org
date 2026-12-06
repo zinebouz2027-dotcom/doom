@@ -2,7 +2,7 @@
 #+STARTUP: content
 
 * Rôle
-Vérifier *automatiquement et de façon déterministe* que les fichiers GTD respectent les conventions
+Vérifier, *à la demande et de façon déterministe*, que les fichiers GTD respectent les conventions
 formelles de l'organisation. Ces conventions sont des choix personnels : elles ne se discutent pas
 dans ce contexte. Le jugement sur le *sens* relève du contexte [[file:revue-critique-ia.org][Revue critique (Audit IA)]].
 
@@ -37,7 +37,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | Règle                                   | Énoncé                                                                                     | Code |
 |-----------------------------------------+--------------------------------------------------------------------------------------------+------|
 | =RULE-AREA-ObjectifUniqueEnPremier=     | Une =AREA= a exactement un =OBJECTIF= parmi ses =Children=, en premier                 | ✅   |
-| =RULE-AREA-ChildrenAutorises=           | Les =Children= d'une =AREA= sont uniquement des =OBJECTIF=, =HABIT=, =AREA= et =PROJET= ; tout autre Child est une violation (décision du 2026-12-06, voir ci-dessous) | ❌   |
+| =RULE-AREA-ChildrenAutorises=           | Les =Children= d'une =AREA= sont uniquement des =OBJECTIF=, =HABIT=, =AREA= et =PROJET= ; tout autre Child est une violation (décision du 2026-12-06, voir ci-dessous) | ✅   |
 | =RULE-OBJECTIF-CorpsNonVide=            | Le corps d'un =OBJECTIF= est non vide ; un lien suffit, les métadonnées seules ne suffisent pas | ✅ |
 | =RULE-OBJECTIF-SansPlanification=       | Ni =SCHEDULED= ni =DEADLINE=                                                               | ✅   |
 | =RULE-OBJECTIF-SansChildren=            | Aucun enfant                                                                               | ✅   |
@@ -48,7 +48,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | =RULE-PROJECT-ObjectifUniqueEnPremier=      | Exactement un =OBJECTIF= parmi les =Children=, en premier                         | ✅   |
 | =RULE-PROJECT-AppartenanceAreaFacultative=  | Un projet peut être ou non sous une =AREA=                                             | —    |
 | =RULE-PROJECT-SansAreaEnfant=               | Aucune =AREA= dans le =SubtreeContent= (hors exclusion TOREVIEW)                  | ✅   |
-| =RULE-PROJECT-Deadline=                     | =DEADLINE= obligatoire, dans la =SemaineCourante= ou dans le futur                       | ❌   |
+| =RULE-PROJECT-Deadline=                     | =DEADLINE= obligatoire, dans la =SemaineCourante= ou dans le futur                       | ✅   |
 | =RULE-HABIT-ProjetPasUniquementHabit=       | Au moins un =HeadingAction= dans le =SubtreeContent=, en plus de l'=OBJECTIF=  | ✅   |
 
 ** Actions
@@ -60,7 +60,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | Exactement un =TagActeur=, tags hérités compris ; les autres types de tags restent autorisés | ✅ |
 | =RULE-{WAITING,DELEGATED,TODELEGATE}-PlanificationObligatoire= | =SCHEDULED= ou =DEADLINE= obligatoire                         | ✅   |
 | =RULE-SOMEDAY-SansPlanification=                | Ni =SCHEDULED= ni =DEADLINE=                                                  | ✅   |
-| =RULE-HABIT-ScheduledAvecRepetition=            | =SCHEDULED= *ou* =DEADLINE= avec un répéteur (=+=, =++=, =.+=)                 | ⚠    |
+| =RULE-HABIT-ScheduledAvecRepetition=            | =SCHEDULED= *ou* =DEADLINE= avec un répéteur (=+=, =++=, =.+=)                 | ✅   |
 | =RULE-DONE-AucuneRegle=                         | Aucune règle                                                                  | —    |
 
 ** Notes à relire
@@ -78,10 +78,6 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 * Écarts entre la spécification et le code
 | Règle / exigence                            | Spécification                                    | Code actuel                                         | Action                             |
 |---------------------------------------------+--------------------------------------------------+-----------------------------------------------------+------------------------------------|
-| =RULE-PROJECT-Deadline=                     | =DEADLINE= ≥ lundi courant obligatoire           | non contrôlé                                        | Ajouter la règle                   |
-| =RULE-HABIT-ScheduledAvecRepetition=        | =SCHEDULED= ou =DEADLINE= avec répéteur          | seul =SCHEDULED= est accepté                        | Accepter aussi =DEADLINE=          |
-| =RULE-AREA-ChildrenAutorises=               | =Children= d'une AREA : OBJECTIF, HABIT, AREA, PROJET | non contrôlé                                        | Ajouter la règle                   |
-| Déclenchement après sauvegarde (Code.md)    | l'audit tourne après *chaque* sauvegarde         | ~gtd-audit-mode~ n'est activé nulle part dans =config.el= | Ajouter ~(gtd-audit-mode 1)~ après ~load!~ |
 | Jeu d'exemples conformes / non conformes (Code.md) | un ZIP d'exemples par règle + script de test | tests ERT intégrés (15), sans fichiers d'exemples séparés | Optionnel                   |
 
 ** Décision : =Children= d'une AREA (2026-12-06)
@@ -124,5 +120,5 @@ Portée :
 - Navigation façon =F= (/follow/) de l'agenda : =n= et =p= déplacent le curseur et montrent la ligne source ; =f= active ou coupe le suivi ; =RET= va à la source.
 
 * Événements
-- Entrant :: =FichierOrgSauvegardé= (~after-save-hook~).
+- Entrant :: =AuditDemandé= (~M-x gtd-audit-buffer~, sur tout buffer Org ; pas d'exécution automatique, décision du 2026-12-06). ~gtd-audit-mode~ (audit après sauvegarde) existe mais n'est volontairement pas activé.
 - Sortant :: =RapportAuditProduit= (=*GTD-Error*=), qui alimente la revue quotidienne.

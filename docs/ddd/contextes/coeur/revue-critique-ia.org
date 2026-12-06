@@ -14,7 +14,7 @@ Ses conclusions sont des *interprétations argumentées et contestables*, pas de
 | Audit formel ([[file:audit-gtd.org][contexte 1]])           | Revue critique (ce contexte)                                    |
 |-------------------------------------------+-----------------------------------------------------------------|
 | forme, structure, dates, tags             | sens, cohérence, pertinence                                     |
-| déterministe, à chaque sauvegarde         | interprétatif, une fois par semaine                             |
+| déterministe, à la demande                | interprétatif, une fois par semaine                             |
 | violation = erreur                        | observation = question à discuter                               |
 | règles =RULE-<MOT-CLÉ>-<Nom>=             | critères =RULE-<MOT-CLÉ>-NN= et axes d'analyse                   |
 Invariants de frontière :

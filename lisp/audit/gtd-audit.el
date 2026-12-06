@@ -13,6 +13,8 @@
 (defvar-local gtd-audit--last-target nil)
 (require 'gtd-modele)
 (defconst gtd-audit--actions gtd-modele-heading-action "HeadingAction (noyau partagé).")
+(defconst gtd-audit--area-children '("OBJECTIF" "HABIT" "AREA" "PROJET")
+  "TodoKeyword autorisés pour les Children d'une AREA (RULE-AREA-ChildrenAutorises).")
 
 (defun gtd-audit-load-tags ()
   "Read allTag.csv once; supports the real headerless CSV."
@@ -141,7 +143,21 @@
           (push (gtd-audit--issue node "RULE-OBJECTIF-CorpsNonVide" "Corps vide") issues))
         (when stamps (push (gtd-audit--issue node "RULE-OBJECTIF-SansPlanification" "Planification interdite") issues))
         (when children (push (gtd-audit--issue node "RULE-OBJECTIF-SansChildren" "Enfants interdits") issues)))
+       ((equal todo "AREA")
+        ;; RULE-AREA-ChildrenAutorises : seulement OBJECTIF, HABIT, AREA, PROJET.
+        (dolist (child children)
+          (unless (member (gtd-audit--todo child) gtd-audit--area-children)
+            (push (gtd-audit--issue child "RULE-AREA-ChildrenAutorises"
+                                    (format "Interdit directement sous une AREA : %s"
+                                            (or (gtd-audit--todo child) "Heading sans TodoKeyword")))
+                  issues))))
        ((equal todo "PROJET")
+        ;; RULE-PROJECT-Deadline : DEADLINE obligatoire, DateCurrentWeek ou DateFutur.
+        (let ((fin (and deadline (gtd-audit--time (org-element-property :raw-value deadline)))))
+          (unless (and fin (not (time-less-p fin (car week))))
+            (push (gtd-audit--issue node "RULE-PROJECT-Deadline"
+                                    (if fin "DEADLINE passee (avant cette semaine)" "DEADLINE requise"))
+                  issues)))
         (when (cl-some (lambda (n) (equal (gtd-audit--todo n) "AREA")) desc)
           (push (gtd-audit--issue node "RULE-PROJECT-SansAreaEnfant" "AREA descendante interdite") issues))
         (unless (cl-some (lambda (n) (member (gtd-audit--todo n) gtd-audit--actions)) desc)
@@ -165,10 +181,11 @@
        ((equal todo "SOMEDAY")
         (when stamps (push (gtd-audit--issue node "RULE-SOMEDAY-SansPlanification" "Planification interdite") issues)))
        ((equal todo "HABIT")
-        (unless (and scheduled
-                     (string-match-p "\\(?:[+]\\|[+][+]\\|[.][+]\\)[0-9]+[hdwmy]"
-                                     (org-element-property :raw-value scheduled)))
-          (push (gtd-audit--issue node "RULE-HABIT-ScheduledAvecRepetition" "SCHEDULED repetitif requis") issues)))
+        (unless (cl-some (lambda (stamp)
+                           (string-match-p "\\(?:[+]\\|[+][+]\\|[.][+]\\)[0-9]+[hdwmy]" stamp))
+                         stamps)
+          (push (gtd-audit--issue node "RULE-HABIT-ScheduledAvecRepetition"
+                                  "SCHEDULED ou DEADLINE avec repeteur requis") issues)))
        ((equal todo "TOREVIEW")
         (let ((title (org-element-property :raw-value node)))
           (if (not (string-match "\\`\\[\\([0-9]\\{4\\}-[0-9]\\{2\\}-[0-9]\\{2\\}[^]]*\\)\\]\\(.+\\)\\'" title))
