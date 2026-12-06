@@ -21,6 +21,7 @@ AREA            responsabilité permanente, sans fin            (horizon 2)
  ├─ OBJECTIF    où arriver : résultat mesurable, 1er enfant obligatoire
  ├─ HABIT       comportement récurrent (répéteur +1w, .+1d…)
  └─ PROJET      résultat fini, avec une DEADLINE                (horizon 1)
+                (aucune action ni TODO directement sous une AREA)
      ├─ OBJECTIF   1er enfant obligatoire, corps non vide, sans date
      ├─ NEXT · TODELEGATE · DELEGATED · WAITING · SOMEDAY      (HeadingAction, horizon 0)
      └─ HABIT
@@ -40,7 +41,7 @@ Ligne à mettre en tête de chaque fichier GTD :
 | =SOMEDAY=    | peut-être un jour, sans engagement                                   | aucune date                                             |
 | =HABIT=      | récurrent                                                            | =SCHEDULED= ou =DEADLINE= avec répéteur                 |
 | =PROJET=     | résultat qui demande plusieurs actions                               | =OBJECTIF= en premier ; au moins un HeadingAction ; pas d'=AREA= dessous |
-| =AREA=       | domaine de responsabilité                                            | =OBJECTIF= unique en premier                            |
+| =AREA=       | domaine de responsabilité                                            | =OBJECTIF= unique en premier ; dessous seulement des =HABIT= et des =PROJET= (aucune action ni =TODO=) |
 | =OBJECTIF=   | résultat attendu d'un =PROJET= ou d'une =AREA=                       | corps non vide, sans date, sans enfant                  |
 | =TOREVIEW=   | note de réunion à clarifier (Journal)                                | titre =[date]texte= daté de la semaine ; son contenu n'est pas audité |
 | =DONE=       | terminé                                                              | —                                                       |

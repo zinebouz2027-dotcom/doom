@@ -43,7 +43,7 @@ Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondan
 * Heading par TodoKeyword
 | Concept              | TodoKeyword    | Définition (Domain + GTD)                                                                                           |
 |----------------------+----------------+---------------------------------------------------------------------------------------------------------------------|
-| =HeadingArea=        | =AREA=         | Responsabilité permanente à maintenir, sans état final (GTD : /Area of focus/, horizon 2)                           |
+| =HeadingArea=        | =AREA=         | Responsabilité permanente à maintenir, sans état final (GTD : /Area of focus/, horizon 2). Ses =Children= : un =HeadingObjectif= (en premier), des =HeadingRecurrent= et des =HeadingProjet=                           |
 | =HeadingObjectif=    | =OBJECTIF=     | Résultat mesurable et vérifiable qui dit *où arriver*, pas quoi faire. Premier des =Children= d'une =HeadingArea= ou d'un =HeadingProjet= |
 | =HeadingProjet=      | =PROJET=       | Résultat fini qui demande au moins une action, avec une situation observable « terminé » (GTD : horizon 1)          |
 | =HeadingTodo=        | =TODO=         | Élément *capturé mais pas encore clarifié* (GTD : /stuff/). Il est clarifié à la =WeeklyReview=, donc il n'a pas de date |
