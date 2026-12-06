@@ -78,7 +78,6 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 * Écarts entre la spécification et le code
 | Règle / exigence                            | Spécification                                    | Code actuel                                         | Action                             |
 |---------------------------------------------+--------------------------------------------------+-----------------------------------------------------+------------------------------------|
-| Jeu d'exemples conformes / non conformes (Code.md) | un ZIP d'exemples par règle + script de test | tests ERT intégrés (15), sans fichiers d'exemples séparés | Optionnel                   |
 
 ** Décision : =Children= d'une AREA (2026-12-06)
 Les deux règles de BasicRule se contredisaient :
@@ -112,6 +111,11 @@ Portée :
 - l'=ExclusionToReview= reste prioritaire ;
 - une =AREA= sous une =AREA= est soumise aux mêmes règles, y compris =RULE-AREA-ObjectifUniqueEnPremier= ;
 - une =AREA= reste interdite *sous un PROJET* (=RULE-PROJECT-SansAreaEnfant=).
+
+* Exemples par règle
+Chaque règle a un exemple conforme et un non conforme dans [[file:../../../../test/audit/exemples/README.org][test/audit/exemples/]]
+(=rule-<MOTCLE>-<NN>-ok.org= / =-ko.org=). Le test =test-gtd-audit-exemples.el= vérifie : aucune violation
+pour un =-ok=, exactement la violation attendue pour un =-ko=, et un exemple pour chaque règle codée.
 
 * Sortie (exigences de =ReglesAuditGTD-Code.md=)
 - L'audit ne bloque *jamais* la sauvegarde ; une erreur interne ne produit qu'un message.

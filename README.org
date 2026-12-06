@@ -47,7 +47,7 @@ Ligne à mettre en tête de chaque fichier GTD :
 | =OBJECTIF=   | résultat attendu d'un =PROJET= ou d'une =AREA=                       | corps non vide, sans date, sans enfant                  |
 | =TOREVIEW=   | note de réunion à clarifier (Journal)                                | titre =[date]texte= daté de la semaine ; son contenu n'est pas audité |
 | =DONE=       | terminé                                                              | —                                                       |
-Les règles complètes sont dans [[file:docs/ddd/references/ReglesAuditGTD-BasicRule.md][ReglesAuditGTD-BasicRule.md]].
+Les règles complètes sont dans [[file:docs/ddd/references/ReglesAuditGTD-BasicRule.md][ReglesAuditGTD-BasicRule.md]], avec un exemple conforme et un non conforme par règle dans [[file:test/audit/exemples/README.org][test/audit/exemples/]].
 Les règles pas encore codées (=RULE-PROJECT-Deadline=, =DEADLINE= avec répéteur pour =HABIT=…) sont listées dans [[file:docs/ddd/transverse/dette-de-modele.org][la dette de modèle]].
 
 ** Les tags
@@ -136,14 +136,14 @@ Détails : [[file:docs/mcp.org][docs/mcp.org]].
 
 * Tests
 #+begin_src sh
-bash test/runTest.sh                                              # syntaxe + 173 tests ERT
+bash test/runTest.sh                                              # syntaxe + 179 tests ERT
 MCP_SERVER_LIB_DIR=~/src/mcp-server-lib.el bash test/runTest.sh   # + 7 tests d'intégration MCP
 #+end_src
 Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapshot).
 
 | Sous-domaine        | Tests |
 |---------------------+-------|
-| audit               |    22 |
+| audit               |    28 |
 | pilotage            |    19 |
 | capture             |    16 |
 | ingestion           |    11 |
@@ -153,4 +153,4 @@ Les tests tournent aussi sur GitHub Actions à chaque push (Emacs 29.4 et snapsh
 | connaissance        |     1 |
 | poste-de-travail    |    26 |
 | mcp                 |    52 |
-| *Total*             |   173 |
+| *Total*             |   179 |

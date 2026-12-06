@@ -1,0 +1,6 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+
+* AREA Santé
+** OBJECTIF Rester en forme
+Courir trois fois par semaine.
+** NEXT Prendre rendez-vous chez le médecin

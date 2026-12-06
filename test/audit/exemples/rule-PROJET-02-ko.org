@@ -1,0 +1,10 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+
+* PROJET Migration
+DEADLINE: <2026-11-20 ven.>
+** OBJECTIF Résultat attendu
+Le livrable est validé par le client.
+** NEXT Planifier la réunion de lancement
+** AREA Exploitation
+*** OBJECTIF Service stable
+Disponibilité de 99 %.
