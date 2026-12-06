@@ -49,14 +49,14 @@
   :init
   (dogears-mode t))
 
-;; NB : `dogear-remember' et les variables `dogear-…' ci-dessous (sans « s »)
-;; n'appartiennent pas au paquet dogears ; conservés tels quels.
-(add-hook 'org-follow-link-hook #'dogear-remember)
-(add-hook 'xref-after-jump-hook #'dogear-remember)
+;; Mémoriser la position avant de suivre un lien Org ou un saut xref.
+;; (Corrigé : l'ancien code appelait `dogear-remember', sans « s », qui
+;; n'existe pas et levait une erreur à chaque lien suivi.)
+(add-hook 'org-follow-link-hook #'dogears-remember)
+(add-hook 'xref-after-jump-hook #'dogears-remember)
 
-(setq dogear-idle-timer 1.0       ;; Attend 1 seconde d'inactivité pour enregistrer (plus réactif)
-      dogear-move-threshold 5    ;; Enregistre si vous bougez de plus de 5 lignes
-      dogear-max-records 100)    ;; Garde un historique long pour ne rien perdre
+(setq dogears-idle 1        ;; enregistre après 1 seconde d'inactivité
+      dogears-limit 100)    ;; historique long pour ne rien perdre
 (setq dogears-sort-by-relevance nil)
 
 ;;;; Commandes d'accès rapide
@@ -81,13 +81,12 @@
 
 (defun switch-to-inboxmail ()
   (interactive)
-                                        ;  (call-process "c:/Users/prestavf/OneDrive - Diagnostica Stago/GTD/CleanMail.bat"
-                                        ;               nil "*CleanMail output*" nil)
-  (find-file "c:/Users/prestavf/OneDrive - Diagnostica Stago/GTD/RoamNotes/Tmp/InboxMail.txt"))
+  ;; Chemin issu du Profil d'environnement (plus de chemin Windows en dur).
+  (find-file org-default-notes-file))
 
 (defun switch-to-mesprojet ()
   (interactive)
-  (find-file "c:/Users/prestavf/OneDrive - Diagnostica Stago/GTD/RoamNotes/MesProjets.txt"))
+  (find-file (expand-file-name "MesProjets.txt" org-directory)))
 
 (defun switch-to-inbox ()
   (interactive)

@@ -3,9 +3,9 @@
 ;; Contextes bornés : Capture (lisp/capture/my-capture.el) et
 ;; Ingestion InboxMail (lisp/ingestion/inbox-mail.el).
 ;; C'est le SEUL serveur qui modifie des fichiers : l'activer à la demande.
-;; Chaque écriture est sauvegardée, ce qui déclenche l'AuditFormel (si
-;; `gtd-audit-mode' est actif) et un commit git (my-autocommit) : trace et
-;; retour arrière gratuits.
+;; Chaque écriture est sauvegardée, ce qui déclenche un commit git
+;; (my-autocommit) : trace et retour arrière gratuits. L'AuditFormel, lui,
+;; se lance à la demande (M-x gtd-audit-buffer, ou l'outil audit_fichier).
 ;; Activation par le client MCP :
 ;;   emacs-mcp-stdio.sh --server-id=gtd-saisie \
 ;;     --init-function=gtd-saisie-mcp-enable --stop-function=gtd-saisie-mcp-disable
