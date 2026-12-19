@@ -97,27 +97,29 @@
 :ROLE: Exécution
 :END:
 ** Collecter rapidement
-- [ ] Noter toute pensée, idée ou préoccupation apparue depuis la veille
-- [ ] Capturer messages urgents non encore intégrés (mail, Teams, notes)
+*** NEXT Noter toute pensée, idée ou préoccupation apparue depuis la veille
+*** NEXT Capturer messages urgents non encore intégrés (mail, Teams, notes)
 ** Revue de l’agenda
-- [ ] Vérifier les rendez-vous du jour
-- [ ] Vérifier les échéances du jour
-- [ ] Vérifier les contraintes fortes de temps ou d’énergie
+*** NEXT Vérifier les rendez-vous du jour
+*** NEXT Vérifier les échéances du jour
+*** NEXT Vérifier les contraintes fortes de temps ou d’énergie
 ** Revue des prochaines actions
-- [ ] Parcourir les listes de Next Actions
-- [ ] Identifier les actions faisables aujourd’hui
-- [ ] Ignorer les projets (ne regarder que les actions)
+*** NEXT Parcourir les listes de Next Actions
+*** NEXT Identifier les actions faisables aujourd’hui
+*** Faire Tchigong 1
+*** Faire Tchigong 2
+*** NEXT Ignorer les projets (ne regarder que les actions)
 ** Choix du focus du jour
-- [ ] Sélectionner 1 à 3 actions clés maximum
-- [ ] Vérifier l’alignement avec les priorités actuelles
-- [ ] Évaluer la charge réaliste de la journée
+*** NEXT Sélectionner 1 à 3 actions clés maximum
+*** NEXT Vérifier l’alignement avec les priorités actuelles
+*** NEXT Évaluer la charge réaliste de la journée
 ** Préparation mentale
-- [ ] Clarifier la première action à faire (sans ambiguïté)
-- [ ] Décider consciemment ce qui ne sera PAS fait aujourd’hui
+*** NEXT Clarifier la première action à faire (sans ambiguïté)
+*** NEXT Décider consciemment ce qui ne sera PAS fait aujourd’hui
 ** Mini revue de fin de journée
-- [ ] Cocher les actions réalisées
-- [ ] Reporter ou requalifier les actions non faites
-- [ ] Capturer tout nouvel élément apparu dans la journée
+*** NEXT Cocher les actions réalisées
+*** NEXT Reporter ou requalifier les actions non faites
+*** NEXT Capturer tout nouvel élément apparu dans la journée
 ")
 
 (defconst my/capture-modele-weekly-review
@@ -129,38 +131,38 @@
 :ROLE: Pilotage
 :END:
 ** Collecter
-- [ ] Vider toutes les inbox (Org, mail, papier, notes, messages)
-- [ ] Capturer toutes les idées ouvertes ou préoccupations mentales
-- [ ] S’assurer qu’aucune information n’est hors système
+*** NEXT Vider toutes les inbox (Org, mail, papier, notes, messages)
+*** NEXT Capturer toutes les idées ouvertes ou préoccupations mentales
+*** NEXT S’assurer qu’aucune information n’est hors système
 ** Clarifier
-- [ ] Traiter chaque élément collecté
-- [ ] Déterminer si l’élément est actionnable
-- [ ] Définir la Next Action si nécessaire
-- [ ] Créer ou mettre à jour les projets associés
-- [ ] Supprimer, archiver ou classer les éléments non actionnables
+*** NEXT Traiter chaque élément collecté
+*** NEXT Déterminer si l’élément est actionnable
+*** NEXT Définir la Next Action si nécessaire
+*** NEXT Créer ou mettre à jour les projets associés
+*** NEXT Supprimer, archiver ou classer les éléments non actionnables
 ** Revue complète des projets
-- [ ] Parcourir tous les projets actifs
-- [ ] Vérifier qu’une Next Action claire existe pour chaque projet
-- [ ] Identifier les projets bloqués ou en attente
-- [ ] Fermer les projets terminés ou obsolètes
+*** NEXT Parcourir tous les projets actifs
+*** NEXT Vérifier qu’une Next Action claire existe pour chaque projet
+*** NEXT Identifier les projets bloqués ou en attente
+*** NEXT Fermer les projets terminés ou obsolètes
 ** Revue des listes clés
-- [ ] Waiting For
-- [ ] Someday / Maybe
-- [ ] Listes de responsabilités managériales
-- [ ] Engagements transverses / inter-équipes
+*** NEXT Waiting For
+*** NEXT Someday / Maybe
+*** NEXT Listes de responsabilités managériales
+*** NEXT Engagements transverses / inter-équipes
 ** Revue de l’horizon proche
-- [ ] Priorités de la semaine à venir
-- [ ] Jalons importants ou livrables attendus
-- [ ] Risques ou tensions à anticiper
-- [ ] Capacité réelle vs charge prévue
+*** NEXT Priorités de la semaine à venir
+*** NEXT Jalons importants ou livrables attendus
+*** NEXT Risques ou tensions à anticiper
+*** NEXT Capacité réelle vs charge prévue
 ** Préparation de la semaine
-- [ ] Identifier les actions critiques de la semaine
-- [ ] Préparer mentalement les réunions importantes
-- [ ] Ajuster les listes d’actions en conséquence
+*** NEXT Identifier les actions critiques de la semaine
+*** NEXT Préparer mentalement les réunions importantes
+*** NEXT Ajuster les listes d’actions en conséquence
 ** Clôture de la weekly
-- [ ] Vérifier que le système est complet et fiable
-- [ ] Noter un point de vigilance ou d’amélioration
-- [ ] Se déclarer prêt pour la semaine suivante
+*** NEXT Vérifier que le système est complet et fiable
+*** NEXT Noter un point de vigilance ou d’amélioration
+*** NEXT Se déclarer prêt pour la semaine suivante
 ")
 
 ;;;; Modèles
