@@ -106,8 +106,9 @@
 ** Revue des prochaines actions
 *** NEXT Parcourir les listes de Next Actions
 *** NEXT Identifier les actions faisables aujourd’hui
-*** Faire Tchigong 1
-*** Faire Tchigong 2
+*** NEXT [#A] Faire Tchigong 1
+*** NEXT [#A] Faire Tchigong 2
+*** NEXT [#A] 
 *** NEXT Ignorer les projets (ne regarder que les actions)
 ** Choix du focus du jour
 *** NEXT Sélectionner 1 à 3 actions clés maximum
