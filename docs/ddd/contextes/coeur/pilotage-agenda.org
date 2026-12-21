@@ -9,6 +9,7 @@ Modules : =my-agenda.el=, =my-agenda-tag.el=.
 - Bloc :: requête =tags-todo= + réglages (~my/agenda-p-std~, ~my/agenda-p-skip~).
 - Bilan de projet (objet-valeur) :: =actif= | =futur= | =aucune=.
 - État de date d'une action (objet-valeur) :: =due= | =futur= | =sans-date=.
+- =JoursAvantDeadline= (objet-valeur) :: nombre de jours calendaires entre aujourd'hui et la =DEADLINE= propre d'un =HeadingProjet=.
 - Contexte de vue :: =A= (tout), =P= (=+@P=), =T= (=+@T=).
 
 ** Règles
@@ -19,12 +20,13 @@ Modules : =my-agenda.el=, =my-agenda-tag.el=.
 - INV-PIL-5 :: couleur des lignes PROJET : actif → ~success~, futur → ~shadow~, aucune → ~error~.
 - INV-PIL-6 :: le travail « hors détente » exclut =@Detente= ; la détente est triée par durée (=@10min=, =@20min=, =@30min=, sans durée) puis par priorité.
 - INV-PIL-7 :: les blocs vides sont supprimés de l'affichage (~org-agenda-delete-empty-blocks~).
+- INV-PIL-8 :: dans le bloc « Projets A et B » *uniquement*, chaque ligne =PROJET= (sous-projets compris) commence par =[JoursAvantDeadline]= (~my/agenda--prefixe-jours-deadline~) : =[12]= = dans 12 jours, =[0]= = aujourd'hui, =[-3]= = dépassée de 3 jours, =[-]= = pas de =DEADLINE=. Les lignes d'action et les autres blocs sont inchangés. L'affichage ne modifie ni le tri, ni le masquage (INV-PIL-3), ni la couleur (INV-PIL-5), ni les fichiers Org.
 - Horizon :: ~my/agenda-date~ N = dimanche de la =SemaineCourante= + N semaines.
 
 ** Catalogue des vues
 | Touche | Vue                       | Contenu                                                                                         |
 |--------+---------------------------+-------------------------------------------------------------------------------------------------|
-| =ea=   | Eisenhower — tout         | Projets A+B, NEXT/DELEGATED A, B, Projets C, échus, semaine, échéances, détente planifiée         |
+| =ea=   | Eisenhower — tout         | Projets A+B (avec =[JoursAvantDeadline]=, INV-PIL-8), NEXT/DELEGATED A, B, Projets C, échus, semaine, échéances, détente planifiée         |
 | =ep=   | Eisenhower — Personnel    | idem filtré =+@P=                                                                               |
 | =et=   | Eisenhower — Travail      | idem filtré =+@T=                                                                               |
 | =ec=   | Projets C                 | projets de priorité C et leurs actions                                                          |
