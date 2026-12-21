@@ -37,3 +37,34 @@ Pourquoi  : la sauvegarde ne bloque jamais, rien n'est perdu, et on ne crée pas
       (ert-info ((format "%s → %S" nom r))
         (should (<= mini (car r) (or maxi mini)))
         (should (equal (cdr r) (unless (equal dernier "—") dernier)))))))
+
+(defun test-versionnement-message (style avant apres)
+  "Lignes non vides du message créé quand note.txt passe des lignes AVANT à APRES."
+  (let* ((repo (test-git-repo))
+         (f (expand-file-name "note.txt" repo))
+         (my/autocommit-style style))
+    (dolist (lignes (list avant apres))
+      (with-temp-file f (dolist (l lignes) (insert l "\n")))
+      (my/autocommit-lancer repo)
+      (should (my/autocommit-attendre 20)))
+    (split-string (test-git-message repo) "\n" t "[ \t]+")))
+
+(ert-deftest versionnement-exemples/messages ()
+  "Objectif : chaque cas du tableau « messages ».
+Attendu   : le message du commit est exactement celui du tableau.
+Pourquoi  : un message court qui dit ce qui a changé (voir la colonne « pourquoi »)."
+  (dolist (l (test-exemple-table (expand-file-name "messages.org" test-versionnement-exemples)
+                                 "messages"))
+    (pcase-let ((`(,cas ,style ,avant ,apres ,message . ,_) l))
+      (ert-info (cas)
+        (should (equal (test-versionnement-message (intern style)
+                                                   (test-exemple-liste avant)
+                                                   (test-exemple-liste apres))
+                       (test-exemple-liste message)))))))
+
+(ert-deftest versionnement-exemples/reglages ()
+  "Objectif : réglages par défaut du message.
+Attendu   : les valeurs du tableau « reglages ».
+Pourquoi  : le message reste court sans rien configurer."
+  (test-exemple-verifier-reglages
+   (expand-file-name "reglages.org" test-versionnement-exemples) "reglages"))

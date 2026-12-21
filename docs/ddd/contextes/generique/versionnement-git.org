@@ -8,10 +8,26 @@ Module : =my-autocommit.el=.
   - INV-GIT-1 : si ~my/autocommit-roots~ est non nil, seuls les fichiers situés sous ces dossiers sont concernés ;
   - INV-GIT-2 : le dépôt est le =.git= le plus proche ; =git add -A= sur *tout* le dépôt ;
   - INV-GIT-3 : pas de commit si l'arbre est propre ;
-  - INV-GIT-4 : message = nombre de fichiers + =status --porcelain= + diff complet.
+  - INV-GIT-4 : message court = titre (=auto: fichiers (+ajouts -retraits)=) + détail selon ~my/autocommit-style~ ; le diff complet n'est pas recopié, il reste dans git (=git show=).
 - Traces :: ~my/autocommit-debug~ ou =--debug-init= → =~/.cache/my-autocommit.log=.
 - Asynchrone (2026-12-06) ::
   - INV-GIT-5 : la sauvegarde rend la main immédiatement ; =add=, =status=, =diff= et =commit= tournent en arrière-plan, enchaînés par des sentinelles de processus ;
   - INV-GIT-6 : un seul cycle à la fois par dépôt ; une sauvegarde pendant un cycle provoque *une* relance à la fin, qui embarque toutes les sauvegardes intermédiaires ;
   - INV-GIT-7 : un échec de git (dépôt absent, git introuvable) termine la chaîne sans bloquer les commits suivants ;
   - INV-GIT-8 : en quittant Emacs, les commits en cours ont =my/autocommit-delai-sortie= secondes (5) pour finir.
+- Message court (2026-12-21) ::
+  - INV-GIT-9 : trois styles, ~titre~ (une ligne), ~resume~ (compte par fichier), ~lignes~ (lignes modifiées, par défaut) ;
+  - INV-GIT-10 : une ligne modifiée s'affiche =-avant => +après= ; l'association suit l'ordre des lignes dans un même bloc du diff, les lignes en surplus restent seules ;
+  - INV-GIT-11 : la taille est bornée par ~my/autocommit-max-lignes~ (6 par fichier), ~my/autocommit-max-fichiers~ (10) et ~my/autocommit-max-largeur~ (100, de chaque côté du « => ») ; ce qui est omis est compté ;
+  - INV-GIT-12 : le message ne dépend pas de la configuration git du poste (couleurs, préfixes, noms accentués).
+- Confidentialité :: avec ~lignes~, du texte des fichiers apparaît dans les messages ; ~resume~ et ~titre~ n'en citent pas.
+- Exemples vérifiés :: =test/versionnement/exemples/messages.org=.
+
+Exemple (style ~lignes~) :
+#+begin_example
+auto: journal.txt (+2 -1)
+
+journal.txt (+2 -1)
+  -* TODO Lire le devis => +* NEXT Relire le devis
+  +SCHEDULED: <2026-12-22>
+#+end_example

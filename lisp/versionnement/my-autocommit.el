@@ -3,9 +3,9 @@
 ;;; Commentary:
 ;; À chaque sauvegarde d'un fichier appartenant à un dépôt git, ce dépôt est
 ;; commité localement : tous ses changements sont ajoutés, quel que soit le
-;; type de fichier. Le message liste les fichiers modifiés (statut court) puis
-;; le diff complet. Pour limiter aux dossiers choisis, renseigner
-;; `my/autocommit-roots'.
+;; type de fichier. Le message est court (voir `my/autocommit-style') ; le diff
+;; complet reste dans git (`git show'). Pour limiter aux dossiers choisis,
+;; renseigner `my/autocommit-roots'.
 ;;
 ;; ASYNCHRONE : la sauvegarde rend la main tout de suite ; les commandes git
 ;; tournent en arrière-plan (processus enchaînés : add → status → diff →
@@ -24,6 +24,7 @@
 
 (require 'cl-lib)
 (require 'subr-x)
+(require 'seq)
 
 (defvar my/autocommit-roots nil
   "Dossiers limitant les commits automatiques.
@@ -108,14 +109,88 @@ C'est le dépôt git le plus proche de FILE, quel qu'il soit."
              (my/autocommit--cycle root))
     (remhash root my/autocommit--etat)))
 
+(defvar my/autocommit-style 'lignes
+  "Contenu du message : `titre', `resume' (+/- par fichier) ou `lignes' (extrait).")
+
+(defvar my/autocommit-max-lignes 6
+  "Nombre maximal de lignes modifiées citées par fichier.")
+
+(defvar my/autocommit-max-fichiers 10
+  "Nombre maximal de fichiers détaillés dans le message.")
+
+(defvar my/autocommit-max-largeur 100
+  "Largeur maximale de chaque ligne citée (de chaque côté du « => »).")
+
+(defun my/autocommit--apparier (moins plus)
+  "Associe dans l'ordre les lignes MOINS et PLUS d'un même bloc du diff.
+Une paire donne « -avant => +après » ; les lignes en surplus restent seules."
+  (let (res)
+    (while (or moins plus)
+      (push (string-join (delq nil (list (pop moins) (pop plus))) " => ") res))
+    (nreverse res)))
+
+(defun my/autocommit--analyse (diff)
+  "Analyse DIFF ; renvoie une liste de (FICHIER AJOUTS RETRAITS LIGNES)."
+  (let (fichiers courant dans-bloc moins plus)
+    (cl-flet ((vider ()
+                (when courant
+                  (setf (nth 3 courant)
+                        (append (nth 3 courant)
+                                (my/autocommit--apparier (nreverse moins)
+                                                         (nreverse plus)))))
+                (setq moins nil plus nil)))
+      (dolist (l (split-string diff "\n"))
+        (cond
+         ((string-match "\\`diff --git .* \"?b/\\(.*?\\)\"?\\'" l)
+          (let ((nom (match-string 1 l)))
+            (vider)
+            (setq courant (list nom 0 0 nil) dans-bloc nil)
+            (push courant fichiers)))
+         ((null courant))
+         ((string-prefix-p "@@" l) (vider) (setq dans-bloc t))
+         ((and dans-bloc (string-match-p "\\`[-+]" l))
+          (let ((ajout (eq (aref l 0) ?+))
+                (texte (truncate-string-to-width
+                        l my/autocommit-max-largeur nil nil "…")))
+            (cl-incf (nth (if ajout 1 2) courant))
+            (unless (string-blank-p (substring l 1))
+              (if ajout (push texte plus) (push texte moins)))))))
+      (vider))
+    (nreverse fichiers)))
+
+(defun my/autocommit--message (diff)
+  "Message de commit court construit depuis DIFF, selon `my/autocommit-style'."
+  (let* ((fichiers (my/autocommit--analyse diff))
+         (nb (length fichiers))
+         (noms (mapcar (lambda (f) (file-name-nondirectory (car f))) fichiers)))
+    (with-temp-buffer
+      (insert (format "auto: %s%s (+%d -%d)\n"
+                      (string-join (seq-take noms 2) ", ")
+                      (if (> nb 2) (format " et %d autre(s)" (- nb 2)) "")
+                      (apply #'+ (mapcar #'cadr fichiers))
+                      (apply #'+ (mapcar #'caddr fichiers))))
+      (unless (eq my/autocommit-style 'titre)
+        (pcase-dolist (`(,nom ,plus ,moins ,lignes)
+                       (seq-take fichiers my/autocommit-max-fichiers))
+          (insert (format "\n%s (+%d -%d)\n" nom plus moins))
+          (when (eq my/autocommit-style 'lignes)
+            (dolist (l (seq-take lignes my/autocommit-max-lignes))
+              (insert "  " l "\n"))
+            (when (> (length lignes) my/autocommit-max-lignes)
+              (insert (format "  … %d autre(s) ligne(s)\n"
+                              (- (length lignes) my/autocommit-max-lignes))))))
+        (when (> nb my/autocommit-max-fichiers)
+          (insert (format "\n… %d autre(s) fichier(s)\n"
+                          (- nb my/autocommit-max-fichiers)))))
+      (buffer-string))))
+
 (defun my/autocommit--commit (root statut diff)
-  "Écrit le message (STATUT, DIFF) et lance git commit dans ROOT."
-  (let* ((nb (length (split-string statut "\n" t)))
-         (fichier-message (make-temp-file "autocommit-msg-")))
-    (with-temp-file fichier-message
-      (insert (format "Sauvegarde auto : %d fichier(s) modifié(s)\n\n" nb)
-              "Fichiers :\n" statut "\n\n"
-              "Diff :\n" diff))
+  "Écrit le message court (d'après DIFF) et lance git commit dans ROOT."
+  (let ((nb (length (split-string statut "\n" t)))
+        (fichier-message (make-temp-file "autocommit-msg-")))
+    (let ((coding-system-for-write 'utf-8-unix))
+      (with-temp-file fichier-message
+        (insert (my/autocommit--message diff))))
     (my/autocommit--git-async
      root (list "commit" "-q" "-F" fichier-message)
      (lambda (code sortie)
@@ -141,7 +216,8 @@ C'est le dépôt git le plus proche de FILE, quel qu'il soit."
               (progn (my/autocommit--trace "aucun changement à commiter")
                      (my/autocommit--fin root))
             (my/autocommit--git-async
-             root '("diff" "--cached")
+             root '("-c" "core.quotePath=false" "diff" "--cached" "-U0"
+                     "--no-color" "--no-ext-diff" "--src-prefix=a/" "--dst-prefix=b/")
              (lambda (_code diff) (my/autocommit--commit root statut diff))))))))))
 
 (defun my/autocommit-lancer (root)

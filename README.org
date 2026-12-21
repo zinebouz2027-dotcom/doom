@@ -94,7 +94,7 @@ Le profil est choisi par la variable d'environnement =MY_ENV= (=PERSO= ou non), 
 | =lisp/ingestion/=         | Ingestion InboxMail (soutien)        | mails Outlook → =NEXT= ou =DELEGATED=                       |
 | =lisp/environnement/=     | Profil d'environnement (soutien)     | chemins selon le poste et l'espace                          |
 | =lisp/noyau/=             | Noyau partagé                        | groupes de =TodoKeyword= (=HeadingAction=…), réglages Org   |
-| =lisp/versionnement/=     | Versionnement (générique)            | commit git automatique, asynchrone                          |
+| =lisp/versionnement/=     | Versionnement (générique)            | commit git automatique, asynchrone, message court           |
 | =lisp/connaissance/=      | Connaissance (générique)             | Org-roam, org-drill                                        |
 | =lisp/poste-de-travail/=  | Poste de travail (générique)         | interface, édition, complétion, navigation                 |
 | =lisp/mcp/=               | Couche MCP                           | 5 serveurs MCP                                             |
@@ -155,8 +155,8 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | ingestion           |    13 |                 15 |
 | environnement       |    16 |                  2 |
 | noyau               |     6 |                  1 |
-| versionnement       |    11 |                  1 |
+| versionnement       |    19 |                  3 |
 | connaissance        |     2 |                  1 |
 | poste-de-travail    |    31 |                  7 |
 | mcp                 |    55 |                  9 |
-| *Total*             |   214 |                105 |
+| *Total*             |   222 |                107 |

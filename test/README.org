@@ -62,7 +62,7 @@ Dans un tableau de réglages : ={{USER}}=, ={{GTD}}=, ={{ORG}}=, ={{TMP}}= = dos
 | ingestion        | [[file:ingestion/exemples/][ingestion/exemples/]] | 7 cas de tri de l'InboxMail (entrée / attendu)                    |
 | capture          | [[file:capture/exemples/][capture/exemples/]]     | modèles de capture, M-p, préparation du Journal, capture MCP      |
 | environnement    | [[file:environnement/exemples/][environnement/exemples/]] | 6 profils (Windows / Linux, perso / travail, WHITE, RO), réglages |
-| versionnement    | [[file:versionnement/exemples/][versionnement/exemples/]] | 5 scénarios de commit automatique                          |
+| versionnement    | [[file:versionnement/exemples/][versionnement/exemples/]] | 5 scénarios de commit, 9 messages, réglages par défaut     |
 | poste-de-travail | [[file:poste-de-travail/exemples/][poste-de-travail/exemples/]] | raccourcis, réglages, ~motif, M-., M-/                 |
 | connaissance     | [[file:connaissance/exemples/][connaissance/exemples/]] | réglages Org-roam                                         |
 | noyau            | [[file:noyau/exemples/][noyau/exemples/]]         | ligne #+TODO:, groupes de TodoKeyword, réglages Org              |

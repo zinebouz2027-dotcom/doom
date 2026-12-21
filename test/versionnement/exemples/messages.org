@@ -1,0 +1,20 @@
+# OBJECTIF : Spécifier le message des commits automatiques.
+# ATTENDU  : pour chaque cas, les lignes du message créé quand note.txt passe de « avant » à « après ».
+# POURQUOI : colonne « pourquoi ».
+#
+# style         : valeur de my/autocommit-style.
+# avant / après : lignes de note.txt, séparées par « ; » (« — » = fichier vide).
+# message       : lignes attendues, séparées par « ; », sans les lignes vides ni le retrait.
+
+#+NAME: messages
+| cas                      | style  | avant                | après                               | message                                                                                                        | pourquoi                                                |
+|--------------------------+--------+----------------------+-------------------------------------+----------------------------------------------------------------------------------------------------------------+---------------------------------------------------------|
+| titre seul               | titre  | TODO Lire            | NEXT Lire                           | auto: note.txt (+1 -1)                                                                                         | le plus court : une seule ligne                         |
+| résumé                   | resume | TODO Lire            | NEXT Lire                           | auto: note.txt (+1 -1) ; note.txt (+1 -1)                                                                      | le compte par fichier, sans le texte des notes          |
+| ligne modifiée           | lignes | TODO Lire            | NEXT Lire                           | auto: note.txt (+1 -1) ; note.txt (+1 -1) ; -TODO Lire => +NEXT Lire                                           | avant et après se lisent sur une seule ligne            |
+| ligne ajoutée            | lignes | un                   | un ; deux                           | auto: note.txt (+1 -0) ; note.txt (+1 -0) ; +deux                                                              | rien à associer : la ligne reste seule                  |
+| ligne supprimée          | lignes | un ; deux            | un                                  | auto: note.txt (+0 -1) ; note.txt (+0 -1) ; -deux                                                              | rien à associer : la ligne reste seule                  |
+| modifiée puis ajoutée    | lignes | TODO Lire ; fin      | NEXT Lire ; SCHEDULED: demain ; fin | auto: note.txt (+2 -1) ; note.txt (+2 -1) ; -TODO Lire => +NEXT Lire ; +SCHEDULED: demain                      | la paire d'abord, puis la ligne en surplus              |
+| deux lignes voisines     | lignes | a1 ; b1              | a2 ; b2                             | auto: note.txt (+2 -2) ; note.txt (+2 -2) ; -a1 => +a2 ; -b1 => +b2                                            | association dans l'ordre des lignes                     |
+| deux endroits du fichier | lignes | a ; milieu ; b       | milieu ; b ; c                      | auto: note.txt (+1 -1) ; note.txt (+1 -1) ; -a ; +c                                                            | on n'associe jamais deux lignes éloignées               |
+| ligne qui commence par - | lignes | un ; -- signature    | un                                  | auto: note.txt (+0 -1) ; note.txt (+0 -1) ; --- signature                                                      | ne pas la confondre avec l'en-tête « --- » du diff      |
