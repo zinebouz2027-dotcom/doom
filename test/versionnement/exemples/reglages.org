@@ -1,0 +1,11 @@
+# OBJECTIF : Spécifier les réglages par défaut du message de commit automatique.
+# ATTENDU  : chaque variable a la valeur du tableau.
+# POURQUOI : colonne « pourquoi ».
+
+#+NAME: reglages
+| variable                   | valeur | pourquoi                                                     |
+|----------------------------+--------+--------------------------------------------------------------|
+| my/autocommit-style        | lignes | montrer les lignes modifiées directement dans le message     |
+| my/autocommit-max-lignes   | 6      | un gros fichier n'occupe pas tout le message                 |
+| my/autocommit-max-fichiers | 10     | un gros commit garde un message court                        |
+| my/autocommit-max-largeur  | 100    | un long paragraphe est coupé                                 |

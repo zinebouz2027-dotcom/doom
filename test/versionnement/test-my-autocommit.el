@@ -14,6 +14,20 @@
         (string-to-number (buffer-string))
       0)))
 
+(defun test-git-message (dir)
+  "Message du dernier commit de DIR."
+  (with-temp-buffer
+    (call-process "git" nil t nil "-C" dir "log" "-1" "--format=%B")
+    (string-trim (buffer-string))))
+
+(defun test-git-ecrire (dir &rest fichiers)
+  "Écrit FICHIERS (nom contenu nom contenu…) dans DIR, puis attend le commit."
+  (while fichiers
+    (let ((coding-system-for-write 'utf-8-unix))
+      (with-temp-file (expand-file-name (pop fichiers) dir) (insert (pop fichiers)))))
+  (my/autocommit-lancer dir)
+  (should (my/autocommit-attendre 20)))
+
 (defun test-save-in (file content)
   (with-current-buffer (find-file-noselect file)
     (erase-buffer) (insert content)
@@ -44,15 +58,15 @@ Pourquoi  : on commite le dépôt le plus proche, seulement dans les dossiers ch
 
 (ert-deftest my-autocommit/commit-a-la-sauvegarde ()
   "Objectif : contenu et nombre de commits.
-Attendu   : 1er commit « Sauvegarde auto : 1 fichier(s) modifié(s) » avec le diff ; même contenu : pas de commit ; nouveau contenu : 2e commit.
+Attendu   : 1er commit « auto: note.txt (+1 -0) » avec la ligne modifiée ; même contenu : pas de commit ; nouveau contenu : 2e commit.
 Pourquoi  : un commit par vrai changement, avec un message qui dit quoi."
   (let* ((repo (test-git-repo)) (f (expand-file-name "note.txt" repo)))
     (test-save-in f "un\n")
     (should (= 1 (test-git-count repo)))
     (with-temp-buffer
       (call-process "git" nil t nil "-C" repo "log" "-1" "--format=%B")
-      (should (string-match-p "\\`Sauvegarde auto : 1 fichier(s) modifié(s)" (buffer-string)))
-      (should (string-match-p "Diff :" (buffer-string))))
+      (should (string-match-p "\\`auto: note.txt (\\+1 -0)" (buffer-string)))
+      (should (string-match-p "^  \\+un$" (buffer-string))))
     ;; Sans changement : pas de nouveau commit.
     (test-save-in f "un\n")
     (should (= 1 (test-git-count repo)))
@@ -153,3 +167,67 @@ Pourquoi  : on ne perd pas une sauvegarde en quittant Emacs."
     (should-not (my/autocommit-en-cours-p))
     (should (= 1 (test-git-count repo)))))
 
+;;;; Message court (les cas simples sont dans exemples/messages.org)
+
+(ert-deftest my-autocommit/message-limite-les-lignes ()
+  "Objectif : gros fichier à côté d'un petit.
+Attendu   : 2 lignes citées puis « … 3 autre(s) ligne(s) » ; le petit fichier reste détaillé.
+Pourquoi  : la limite est par fichier, un gros fichier ne cache pas les autres."
+  (let ((repo (test-git-repo)) (my/autocommit-max-lignes 2))
+    (test-git-ecrire repo "a.txt" "1\n2\n3\n4\n5\n" "b.txt" "petit\n")
+    (should (equal (test-git-message repo)
+                   (concat "auto: a.txt, b.txt (+6 -0)\n\n"
+                           "a.txt (+5 -0)\n  +1\n  +2\n  … 3 autre(s) ligne(s)\n\n"
+                           "b.txt (+1 -0)\n  +petit")))))
+
+(ert-deftest my-autocommit/message-limite-les-fichiers ()
+  "Objectif : commit de nombreux fichiers.
+Attendu   : 2 noms dans le titre, 2 fichiers détaillés, puis « … 1 autre(s) fichier(s) ».
+Pourquoi  : le message reste court, même après un gros changement."
+  (let ((repo (test-git-repo)) (my/autocommit-max-fichiers 2) (my/autocommit-style 'resume))
+    (test-git-ecrire repo "a.txt" "a\n" "b.txt" "b\n" "c.txt" "c\n")
+    (should (equal (test-git-message repo)
+                   (concat "auto: a.txt, b.txt et 1 autre(s) (+3 -0)\n\n"
+                           "a.txt (+1 -0)\n\nb.txt (+1 -0)\n\n… 1 autre(s) fichier(s)")))))
+
+(ert-deftest my-autocommit/message-limite-la-largeur ()
+  "Objectif : très longue ligne.
+Attendu   : la ligne est coupée à 10 caractères et finit par « … ».
+Pourquoi  : un long paragraphe ne remplit pas le message."
+  (let ((repo (test-git-repo)) (my/autocommit-max-largeur 10))
+    (test-git-ecrire repo "a.txt" (concat (make-string 50 ?x) "\n"))
+    (should (string-suffix-p "\n  +xxxxxxxx…" (test-git-message repo)))))
+
+(ert-deftest my-autocommit/message-noms-accentues ()
+  "Objectif : nom de fichier avec accent et espace, dans un sous-dossier.
+Attendu   : le nom est lisible dans le titre, le chemin complet dans le détail.
+Pourquoi  : sans réglage, git écrit « \\303\\240 » à la place de « à »."
+  (let ((repo (test-git-repo)))
+    (make-directory (expand-file-name "Tmp" repo))
+    (test-git-ecrire repo "Tmp/à classer.txt" "été\n")
+    (should (equal (test-git-message repo)
+                   "auto: à classer.txt (+1 -0)\n\nTmp/à classer.txt (+1 -0)\n  +été"))))
+
+(ert-deftest my-autocommit/message-suppression-renommage-binaire ()
+  "Objectif : changements sans ligne ajoutée.
+Attendu   : fichier supprimé : ses lignes en « - » ; renommage et binaire : (+0 -0).
+Pourquoi  : ces changements sont commités et nommés eux aussi."
+  (let ((repo (test-git-repo)))
+    (test-git-ecrire repo "a.txt" "un\n" "b.txt" "deux\n")
+    (delete-file (expand-file-name "a.txt" repo))
+    (test-git-ecrire repo)
+    (should (equal (test-git-message repo) "auto: a.txt (+0 -1)\n\na.txt (+0 -1)\n  -un"))
+    (rename-file (expand-file-name "b.txt" repo) (expand-file-name "c.txt" repo))
+    (test-git-ecrire repo "d.bin" (string 0 1 2 0))
+    (should (equal (test-git-message repo)
+                   "auto: c.txt, d.bin (+0 -0)\n\nc.txt (+0 -0)\n\nd.bin (+0 -0)"))))
+
+(ert-deftest my-autocommit/message-ignore-la-config-git ()
+  "Objectif : options de diff personnelles (diff.noprefix, color.ui).
+Attendu   : le même message qu'avec la configuration par défaut.
+Pourquoi  : le message ne doit pas dépendre du poste (Windows / Linux)."
+  (let ((repo (test-git-repo)))
+    (dolist (o '(("diff.noprefix" "true") ("color.ui" "always")))
+      (apply #'call-process "git" nil nil nil "-C" repo "config" o))
+    (test-git-ecrire repo "a.txt" "un\n")
+    (should (equal (test-git-message repo) "auto: a.txt (+1 -0)\n\na.txt (+1 -0)\n  +un"))))
