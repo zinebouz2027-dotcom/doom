@@ -42,14 +42,26 @@ Format YYYY-MM-DD."
   "Bloc `tags-todo' pour FILTRE avec les réglages `my/agenda-p-std'."
   `(tags-todo ,filtre ,my/agenda-p-std))
 
-(defun my/agenda--bloc-projets (filtre titre prios)
+;;;; Projets : JoursAvantDeadline
+
+(defun my/agenda--prefixe-jours-deadline ()
+  "Préfixe « [N] » du PROJET au point : jours avant sa DEADLINE.
+Négatif si elle est dépassée, « [-] » sans DEADLINE.
+Renvoie une chaîne vide pour toute autre entrée."
+  (if (equal (org-get-todo-state) "PROJET")
+      (let ((deadline (org-entry-get nil "DEADLINE")))
+        (format "[%s] " (if deadline (org-time-stamp-to-now deadline) "-")))
+    ""))
+
+(defun my/agenda--bloc-projets (filtre titre prios &optional prefixe)
   "Bloc `tags-todo' intitulé TITRE : projets de priorité PRIOS et leurs actions.
 FILTRE est la recherche tags/todo de base.
 Les actions datées dans le futur sont masquées (voir
-`my/agenda-skip-actions-futures')."
+`my/agenda-skip-actions-futures').
+PREFIXE remplace le format de préfixe par défaut, \"%b\"."
   `(tags-todo ,filtre
     ((org-agenda-overriding-header ,titre)
-     (org-agenda-prefix-format "%b")
+     (org-agenda-prefix-format ,(or prefixe "%b"))
      (org-agenda-skip-function '(or (my/agenda-skip-projets ',prios)
                                     (my/agenda-skip-actions-futures)))
      (org-agenda-sorting-strategy '(category-keep)))))
@@ -201,7 +213,8 @@ Seules comptent les actions dont ce PROJET est le parent le plus proche
     (list
      ;; Projets A et B + toutes leurs actions, même sans priorité
      (my/agenda--bloc-projets (concat actif "/!PROJET|NEXT|DELEGATED|TODELEGATE|WAITING|HABIT")
-                              "Projets A et B" '("A" "B"))
+                              "Projets A et B" '("A" "B")
+                              "%(my/agenda--prefixe-jours-deadline)%b")
      (my/agenda--bloc (concat actif "&+PRIORITY=\"A\"/!+NEXT|DELEGATED"))
      (my/agenda--bloc (concat actif "&+PRIORITY=\"B\"/!+NEXT|DELEGATED"))
      (my/agenda--bloc-projets (concat actif "/!PROJET|NEXT|DELEGATED|TODELEGATE|WAITING|HABIT")

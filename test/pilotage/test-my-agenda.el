@@ -118,3 +118,61 @@ Attendu   : suppression des blocs vides et coloration des projets sont dans org-
 Pourquoi  : sans ces hooks, l'agenda garde ses blocs vides et ses projets non colorés."
   (should (memq 'org-agenda-delete-empty-blocks org-agenda-finalize-hook))
   (should (memq 'my/agenda-colorer-projets org-agenda-finalize-hook)))
+
+(defconst test-agenda-deadlines
+  (concat "#+TODO: AREA PROJET NEXT | DONE\n"
+          "* PROJET [#A] Lointain\nDEADLINE: " (test-date 12) "\n"
+          "** NEXT Action datée\nDEADLINE: " (test-date 0) "\n"
+          "** PROJET [#B] Sous-projet\n"
+          "*** NEXT Action fille\n"
+          "* PROJET [#B] Du jour\nDEADLINE: " (test-date 0) "\n"
+          "* PROJET [#B] En retard\nDEADLINE: " (test-date -3) "\n"
+          "* PROJET [#C] Projet C\nDEADLINE: " (test-date 5) "\n"))
+
+(ert-deftest my-agenda/prefixe-jours-deadline ()
+  "Objectif : JoursAvantDeadline d'un titre (INV-PIL-8).
+Attendu   : [12] dans 12 jours, [0] aujourd'hui, [-3] dépassée, [-] sans DEADLINE propre ; rien pour une action.
+Pourquoi  : l'échéance d'un projet se lit sans ouvrir le projet."
+  (with-org-buffer test-agenda-deadlines
+    (dolist (c '(("Lointain" . "[12] ") ("Du jour" . "[0] ") ("En retard" . "[-3] ")
+                 ("Sous-projet" . "[-] ") ("Action datée" . "")))
+      (ert-info ((car c))
+        (test-goto-heading (car c))
+        (should (equal (my/agenda--prefixe-jours-deadline) (cdr c)))))))
+
+(ert-deftest my-agenda/jours-deadline-seulement-projets-a-et-b ()
+  "Objectif : affichage de JoursAvantDeadline dans les vues ea, ep et et (INV-PIL-8).
+Attendu   : exactement 4 lignes commencent par [N], toutes des PROJET du bloc « Projets A et B ».
+Pourquoi  : les lignes d'action et les autres blocs ne doivent pas changer."
+  (dolist (vue '(("ea" . "") ("ep" . "@P") ("et" . "@T")))
+    (let* ((dir (make-temp-file "agenda-deadline-" t))
+           (src (test-write-file
+                 dir "src.org"
+                 (concat (if (equal (cdr vue) "") ""
+                           (format "#+FILETAGS: :%s:\n" (cdr vue)))
+                         test-agenda-deadlines)))
+           (org-agenda-files (list src))
+           (org-agenda-window-setup 'current-window)
+           (org-agenda-sticky nil))
+      (unwind-protect
+          (ert-info ((car vue))
+            (save-window-excursion
+              (org-agenda nil (car vue))
+              (let* ((texte (buffer-substring-no-properties (point-min) (point-max)))
+                     (bloc (car (split-string texte "=\\{10,\\}")))
+                     (prefixees (lambda (s)
+                                  (cl-remove-if-not
+                                   (lambda (l) (string-match-p "\\`\\[-?[0-9]*\\] " l))
+                                   (split-string s "\n")))))
+                (should (string-prefix-p "Projets A et B" bloc))
+                (should (= 4 (length (funcall prefixees texte))))
+                (should (equal (funcall prefixees texte) (funcall prefixees bloc)))
+                (dolist (re '("^\\[12\\] PROJET \\[#A\\] Lointain"
+                              "^\\[-\\] Lointain->PROJET \\[#B\\] Sous-projet"
+                              "^\\[0\\] PROJET \\[#B\\] Du jour"
+                              "^\\[-3\\] PROJET \\[#B\\] En retard"
+                              "^Lointain->NEXT Action datée"))
+                  (should (string-match-p re bloc)))
+                (should (string-match-p "^PROJET \\[#C\\] Projet C" texte)))))
+        (when (get-file-buffer src) (kill-buffer (get-file-buffer src)))
+        (delete-directory dir t)))))

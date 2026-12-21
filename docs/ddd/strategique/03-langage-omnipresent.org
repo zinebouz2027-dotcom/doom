@@ -38,6 +38,7 @@ Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondan
 | =DateCurrentWeek=   | Date comprise dans la =SemaineCourante=                                             |
 | =DateFutur=         | Date strictement postérieure au dimanche de la =SemaineCourante=                    |
 | =DateEchue=         | Date ≤ aujourd'hui. Sert aux vues d'agenda, *pas* à l'audit (dans le code : =due=) |
+| =JoursAvantDeadline= | Jours calendaires entre aujourd'hui et la =DEADLINE= d'un =HeadingProjet= : positif = à venir, 0 = aujourd'hui, négatif = dépassée. Affiché dans l'agenda (INV-PIL-8) |
 | =ToReviewDate=      | Date entre crochets en tête du titre d'un =HeadingToReview=. /Ancien terme : TOREVIEW_Date./ |
 
 * Heading par TodoKeyword
