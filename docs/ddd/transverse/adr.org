@@ -48,6 +48,7 @@ ce registre dit *pourquoi il est ainsi*.
 | 0012 | 2026-12-22 | La vue =ec= montre les =ActionDuJour=                     | Acceptée |
 | 0013 | 2026-12-22 | Une seule spécification, dans ce dépôt                    | Acceptée |
 | 0014 | 2026-12-22 | Décisions consignées dans un fichier ADR unique           | Acceptée |
+| 0015 | 2026-12-22 | Consignes de travail pour Claude dans =CLAUDE.md=         | Acceptée |
 
 Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les PR et la documentation.
 
@@ -163,3 +164,11 @@ Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les 
 - Contexte :: les décisions étaient dispersées entre les contextes, la dette de modèle et les PR. L'autre forme courante est un fichier par décision.
 - Décision :: un registre unique, =docs/ddd/transverse/adr.org=, avec un index.
 - Conséquences :: tout se lit et se cherche au même endroit ; si le fichier devient trop long, il pourra être découpé.
+
+** ADR-0015 — Consignes de travail pour Claude dans =CLAUDE.md=
+- Date :: 2026-12-22
+- Statut :: Acceptée
+- Source :: PR n° 30
+- Contexte :: les consignes (doc, tests, ADR) étaient redemandées à chaque modification. Autre solution : les garder seulement dans les instructions du projet claude.ai. Motif de l'utilisateur : non consigné.
+- Décision :: les consignes sont versionnées dans [[file:../../../CLAUDE.md][CLAUDE.md]], à la racine du dépôt ; un ADR n'est écrit qu'après avoir demandé son contenu à l'utilisateur.
+- Conséquences :: mêmes règles à chaque session de Claude Code ; une question de plus à chaque modification principale ; le texte collé dans claude.ai est à garder cohérent avec ce fichier.
