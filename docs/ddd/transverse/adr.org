@@ -56,7 +56,7 @@ Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les 
 - Date :: 2026-12-05
 - Statut :: Acceptée
 - Source :: PR n° 1 et 2
-- Contexte :: la configuration porte des règles GTD personnelles, qu'on ne retrouve pas dans Org standard. Motif détaillé : non consigné.
+- Contexte :: la configuration porte des règles GTD personnelles, qu'on ne retrouve pas dans Org standard. Motif de l'utilisateur : démontrer la démarche DDD.
 - Décision :: documenter selon le Domain-Driven Design dans =docs/ddd/= : stratégique, contextes bornés, transverse. Les règles GTD de l'utilisateur, dans =references/=, priment sur le code.
 - Conséquences :: un vocabulaire commun ([[file:../strategique/03-langage-omnipresent.org][langage omniprésent]]), mais tout changement de comportement oblige à mettre la spec à jour.
 
@@ -88,7 +88,7 @@ Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les 
 - Date :: 2026-12-06
 - Statut :: Acceptée
 - Source :: PR n° 11 et 15, [[file:../strategique/06-processus-gtd.org][processus GTD]]
-- Contexte :: ~org-todo-keywords~ n'était défini nulle part. L'autre solution était une définition globale. Motif du choix : non consigné.
+- Contexte :: ~org-todo-keywords~ n'était défini nulle part. L'autre solution était une définition globale. Motif de l'utilisateur : pouvoir gérer chaque fichier différemment.
 - Décision :: pas de définition globale ; chaque fichier GTD porte sa ligne =#+TODO:=, dont la séquence de référence est ~gtd-modele-todo-keywords~.
 - Conséquences :: sans cette ligne, Org ne reconnaît pas =NEXT= : l'action manque dans l'agenda et l'audit. Un fichier créé par le code doit donc la recevoir (ADR-0011).
 
@@ -104,9 +104,9 @@ Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les 
 - Date :: 2026-12-06
 - Statut :: Acceptée
 - Source :: PR n° 9, [[file:../references/ReglesAuditGTD-Code.md][ReglesAuditGTD-Code.md]]
-- Contexte :: l'audit était d'abord prévu à chaque sauvegarde. Motif du changement : non consigné.
+- Contexte :: l'audit était d'abord prévu à chaque sauvegarde. Motif de l'utilisateur : une erreur ne doit pas bloquer la sauvegarde ; on enregistre d'abord, puis on corrige pendant la DailyReview ou la WeeklyReview.
 - Décision :: l'audit se lance avec ~M-x gtd-audit-buffer~, sans raccourci ni exécution automatique. ~gtd-audit-mode~ existe mais n'est pas activé.
-- Conséquences :: aucune interruption pendant la saisie, mais une violation reste invisible tant que l'audit n'est pas lancé.
+- Conséquences :: aucune interruption pendant la saisie, mais une violation reste invisible tant que l'audit n'est pas lancé : il faut donc le lancer pendant ces revues.
 
 ** ADR-0008 — Commit git asynchrone à la sauvegarde
 - Date :: 2026-12-06
