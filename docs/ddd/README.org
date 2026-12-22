@@ -31,6 +31,7 @@ Point d'entrée de la documentation DDD du dépôt.
 - [[file:contextes/couche-mcp.org][Couche MCP — Open Host Service du Domain GTD]]
 
 * Transverse
+- [[file:transverse/adr.org][ADR — registre des décisions d'architecture]]
 - [[file:transverse/invariants-architecture.org][Invariants d'architecture]]
 - [[file:transverse/dette-de-modele.org][Constats et dette de modèle (relevés pendant l'analyse)]]
 - [[file:transverse/refactorisation.org][Pistes de refactorisation guidées par le DDD]]
