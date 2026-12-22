@@ -281,4 +281,4 @@ Pourquoi  : Org ne reconnaît une action que si son mot-clé est déclaré dans 
           (org-agenda nil "ec")
           (goto-char (point-min))
           (ert-info ((format "%S" (car cas)))
-            (should (eq (cdr cas) (and (re-search-forward "NEXT \\[#A\\]" nil t) t)))))))))
+            (should (eq (cdr cas) (and (re-search-forward "^NEXT Faire Tchigong" nil t) t)))))))))

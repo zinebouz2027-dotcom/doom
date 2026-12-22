@@ -22,6 +22,15 @@ Modules : =my-agenda.el=, =my-agenda-tag.el=.
 - INV-PIL-7 :: les blocs vides sont supprimés de l'affichage (~org-agenda-delete-empty-blocks~).
 - INV-PIL-8 :: dans le bloc « Projets A et B » *uniquement*, chaque ligne =PROJET= (sous-projets compris) commence par =[JoursAvantDeadline]= (~my/agenda--prefixe-jours-deadline~) : =[12]= = dans 12 jours, =[0]= = aujourd'hui, =[-3]= = dépassée de 3 jours, =[-]= = pas de =DEADLINE=. Les lignes d'action et les autres blocs sont inchangés. L'affichage ne modifie ni le tri, ni le masquage (INV-PIL-3), ni la couleur (INV-PIL-5), ni les fichiers Org.
 - INV-PIL-9 :: une =ActionDuJour= est un =HeadingSuivi= qui porte *lui-même* =[#A]= (la priorité de son PROJET ne compte pas) et qui n'est pas =futur= (INV-PIL-1) : =due=, ou =sans-date= si ~my/agenda-actions-sans-date~ est non nil. Les actions =@Detente= en font partie. Un fichier sans ligne =#+TODO:= contenant =NEXT= n'y apparaît pas : Org n'y reconnaît pas les actions.
+- INV-PIL-10 :: dans la vue =ec=, chaque ligne s'écrit =TYPE titre :tags: (parent < grand-parent < …)=.
+  - Les titres du dessus vont du plus proche au plus haut ; sans titre au-dessus, pas de parenthèses.
+  - L'arbre de dates du Journal (« Journal », année, mois ou semaine, jour) n'est pas affiché.
+  - =[#A]= n'est pas affiché (toutes les lignes l'ont) ; le fichier Org n'est pas modifié.
+  - Tri par type : =NEXT=, =TODELEGATE=, =HABIT=, =WAITING=, =DELEGATED= (~my/agenda-actions-du-jour-ordre~), puis ordre des fichiers.
+#+begin_example
+NEXT Appeler le responsable HSE (Fiche d'entreprise < Prévention)
+WAITING Recevoir le plan :@Bob: (Visite des locaux < Fiche d'entreprise < Prévention)
+#+end_example
 - Horizon :: ~my/agenda-date~ N = dimanche de la =SemaineCourante= + N semaines.
 
 ** Catalogue des vues
@@ -30,7 +39,7 @@ Modules : =my-agenda.el=, =my-agenda-tag.el=.
 | =ea=   | Eisenhower — tout         | Projets A+B (avec =[JoursAvantDeadline]=, INV-PIL-8), NEXT/DELEGATED A, B, Projets C, échus, semaine, échéances, détente planifiée         |
 | =ep=   | Eisenhower — Personnel    | idem filtré =+@P=                                                                               |
 | =et=   | Eisenhower — Travail      | idem filtré =+@T=                                                                               |
-| =ec=   | Actions du jour (#A)      | =ActionDuJour= (INV-PIL-9), =@Detente= comprise, tous projets confondus                         |
+| =ec=   | Actions du jour (#A)      | =ActionDuJour= (INV-PIL-9), =@Detente= comprise, tous projets confondus, triée par type (INV-PIL-10) |
 | =ew=   | Revue hebdomadaire        | TOREVIEW, =@ATrier=, priorité D non datée, planifié/échu (hors HABIT), échéances à 1 et 4 semaines |
 | =ed=   | Détente                   | =@Detente= par priorité et par durée                                                            |
 | =TMP=  | Vue par acteur (générée)  | pour un tag =@X= : priorités A/B/C, échéance ≤ 15 j, planifié ≤ 7 j, non daté ; puis la même chose pour =X= sans =@= |
