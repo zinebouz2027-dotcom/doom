@@ -123,6 +123,8 @@ pour un =-ok=, exactement la violation de la ligne ATTENDU pour un =-ko=, et un 
 - Il privilégie les fonctions natives d'Org (~org-element~, ~org-get-tags~, ~org-time-string-to-time~).
 - Le buffer =*GTD-Error*= contient une ligne par violation : =lien vers fichier::ligne|RULE-…|explication=.
 - Navigation façon =F= (/follow/) de l'agenda : =n= et =p= déplacent le curseur et montrent la ligne source ; =f= active ou coupe le suivi ; =RET= va à la source.
+- Surbrillance :: quand le curseur est sur une violation, sa ligne est en surbrillance dans le fichier source (face ~gtd-audit-ligne-source~), une seule à la fois et sans modifier le fichier. Elle est retirée par =f= (suivi coupé), =RET=, =q=, ou quand =*GTD-Error*= est fermé.
+- Mise à jour :: =r= relance ~gtd-audit-buffer~ sur le fichier audité, modifications non enregistrées comprises, et garde la position du curseur. =allTag.csv= n'est pas relu : après y avoir ajouté un tag, lancer d'abord ~M-x gtd-audit-load-tags~.
 
 * Événements
 - Entrant :: =AuditDemandé= (~M-x gtd-audit-buffer~, sur tout buffer Org ; pas d'exécution automatique, décision du 2026-12-06). ~gtd-audit-mode~ (audit après sauvegarde) existe mais n'est volontairement pas activé.
