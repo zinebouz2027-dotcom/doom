@@ -82,7 +82,12 @@ Le profil est choisi par la variable d'environnement =MY_ENV= (=PERSO= ou non), 
 | =~mepr=         | dans le minibuffer : recherche approximative (=mes pro= : recherche exacte multi-mots) |
 | =M-.=           | dans un fichier Org : lien Org-roam vers =MesProjets.txt= ou =Reference*.txt= seulement |
 | =M-§=           | dans un fichier Org : lien Org-roam vers n'importe quel nœud                        |
-| =M-/=           | compléter un mot avec les mots de =GTD/RoamNotes= (sans sous-dossiers ni liens roam) ; =M-/= de nouveau : mot suivant, =RET= : insérer |
+| =M-/=           | compléter un mot avec les mots de =GTD/RoamNotes= (sans sous-dossiers ni liens roam) |
+
+=M-/=, =M-.= et =M-§= ouvrent une liste au curseur, filtrée par le mot déjà tapé. La même touche passe
+à l'élément suivant, =RET= insère, =C-g= annule. S'il n'y a qu'un résultat, il est inséré directement.
+Pour =M-.= et =M-§= : si du texte est sélectionné, le choix se fait dans le minibuffer et la sélection
+devient le texte du lien. Pour créer un nouveau nœud : =M-x org-roam-node-insert=.
 
 * Organisation du code par sous-domaine
 | Dossier                   | Sous-domaine (type)                  | Rôle                                                        |
