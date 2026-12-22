@@ -1,0 +1,12 @@
+# OBJECTIF : changer la date avec C-c C-s (INV-PIL-11)
+# LECTURE  : une ligne = la planification avant, la date choisie avec C-c C-s, puis la planification après.
+#            Une ligne SCHEDWEEK reste SCHEDWEEK ; une ligne SCHEDULED reste SCHEDULED.
+
+| avant                                 |     date choisie | après                                 | pourquoi                          |
+|---------------------------------------+------------------+---------------------------------------+-----------------------------------|
+| SCHEDWEEK: <2026-12-22 Tue +1d>       |       2026-12-24 | SCHEDWEEK: <2026-12-24 Thu +1d>       | mot-clé et répéteur conservés     |
+| SCHEDWEEK: <2026-12-22 Tue +2d>       |       2026-12-24 | SCHEDWEEK: <2026-12-24 Thu +2d>       | un autre répéteur aussi           |
+| SCHEDWEEK: <2026-12-22 Tue 09:00 +1d> | 2026-12-24 10:30 | SCHEDWEEK: <2026-12-24 Thu 10:30 +1d> | l'heure peut changer              |
+| SCHEDWEEK: <2026-12-22 Tue +1d>       |       2026-12-26 | SCHEDWEEK: <2026-12-28 Mon +1d>       | samedi choisi : repoussé au lundi |
+| SCHEDWEEK: <2026-12-22 Tue>           |       2026-12-24 | SCHEDWEEK: <2026-12-24 Thu>           | aucun répéteur n'est ajouté       |
+| SCHEDULED: <2026-12-22 Tue +1d>       |       2026-12-26 | SCHEDULED: <2026-12-26 Sat +1d>       | SCHEDULED ne change pas           |

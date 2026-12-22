@@ -150,11 +150,20 @@ Pourquoi  : écrire la ligne sans se tromper de format."
 
 (ert-deftest my-schedweek/commandes-d-org ()
   "Objectif : C-c C-s et C-u C-c C-s sur une ligne SCHEDWEEK.
-Attendu   : C-c C-s la remplace par un SCHEDULED (pas deux dates) ; C-u la supprime.
+Attendu   : C-c C-s change la date et garde SCHEDWEEK (exemples/schedweek-changer-date.org) ; C-u la supprime.
 Pourquoi  : les commandes habituelles restent cohérentes."
-  (with-action "* HABIT Relire\nSCHEDWEEK: <2026-12-22 Tue +1d>\n"
-    (org-schedule nil "2026-12-24")
-    (should (equal "* HABIT Relire\nSCHEDULED: <2026-12-24 Thu +1d>\n" (test-sw-entree))))
+  (let ((lignes (with-temp-buffer
+                  (insert-file-contents
+                   (expand-file-name "test/pilotage/exemples/schedweek-changer-date.org" test-root))
+                  (org-mode)
+                  (re-search-forward "^| avant")
+                  (cddr (org-table-to-lisp)))))
+    (should (>= (length lignes) 5))
+    (dolist (l lignes)
+      (ert-info ((format "%s / %s" (nth 0 l) (nth 1 l)))
+        (with-action (format "* HABIT Relire\n%s\n" (nth 0 l))
+          (org-schedule nil (nth 1 l))
+          (should (equal (format "* HABIT Relire\n%s\n" (nth 2 l)) (test-sw-entree)))))))
   (with-action "* HABIT Relire\nSCHEDWEEK: <2026-12-22 Tue +1d>\n"
     (org-schedule '(4))
     (should-not (string-match-p "SCHED" (test-sw-entree)))))
@@ -167,3 +176,15 @@ Pourquoi  : prévenir si une nouvelle version d'Org change ces motifs."
     (ert-info ((symbol-name m))
       (should (string-match-p (symbol-value m) "SCHEDWEEK: <2026-12-22 Tue 10:00>"))
       (should (string-match-p (symbol-value m) "SCHEDULED: <2026-12-22 Tue 10:00>")))))
+
+(ert-deftest my-schedweek/changer-la-date-depuis-l-agenda ()
+  "Objectif : C-c C-s sur une ligne d'agenda, avec une action SCHEDWEEK.
+Attendu   : la ligne reste SCHEDWEEK dans le fichier, avec la nouvelle date.
+Pourquoi  : replanifier depuis l'agenda ne doit pas perdre le saut du week-end."
+  (with-agenda-sw (concat "* HABIT [#A] Relire\nSCHEDWEEK: " (test-date-repetee 0 "+1d") "\n")
+    (org-agenda nil "ec")
+    (goto-char (point-min)) (search-forward "Relire")
+    (org-agenda-schedule nil "2026-12-24")
+    (with-current-buffer (get-file-buffer src)
+      (should (string-match-p "^SCHEDWEEK: <2026-12-24 Thu \\+1d>$" (buffer-string)))
+      (should-not (string-match-p "SCHEDULED" (buffer-string))))))

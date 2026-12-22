@@ -39,7 +39,7 @@ SCHEDWEEK: <2026-12-25 ven. +1d>
   - La ligne suffit, sans propriété. Elle se tape à la main ou s'écrit avec ~M-x schedweek~ (fichier ou agenda).
   - Après =DONE=, l'action retrouve son =TodoKeyword= (à défaut =HABIT=), et non le premier de =#+TODO:=.
   - L'agenda n'annonce pas la répétition les samedis et dimanches à venir.
-  - =C-c C-s= la remplace par un =SCHEDULED= ; =C-u C-c C-s= la supprime.
+  - =C-c C-s= change la date et garde =SCHEDWEEK:= et le répéteur (l'heure actuelle est proposée à la saisie) ; un samedi ou un dimanche choisi devient lundi. =C-u C-c C-s= supprime la ligne. Exemples : =test/pilotage/exemples/schedweek-changer-date.org=.
   - Les jours fériés ne sont pas gérés.
   - Ce mot-clé n'existe pas dans Org : =my-schedweek.el= complète ses motifs internes. Sans ce module (autre application, autre poste), la ligne n'est plus une planification.
   - Exemples ok / ko : [[file:../../../../test/pilotage/exemples/schedweek/README.org][test/pilotage/exemples/schedweek/]] ; dates après =DONE= : =test/pilotage/exemples/schedweek.org=.
