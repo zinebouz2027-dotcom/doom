@@ -1,0 +1,7 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : Date entre crochets.
+# ATTENDU    : RULE-HABIT-ScheduledAvecRepetition
+# POURQUOI   : […] est une date inactive pour Org : il faut <…>.
+
+* HABIT Relire les alertes
+SCHEDWEEK: [2026-12-24 Thu +2d]

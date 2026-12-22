@@ -2,7 +2,7 @@
 #+STARTUP: content
 
 * Contexte borné 2 — Pilotage de l'attention (cœur)
-Modules : =my-agenda.el=, =my-agenda-tag.el=.
+Modules : =my-agenda.el=, =my-agenda-tag.el=, =my-schedweek.el=.
 
 ** Concepts
 - Vue :: commande d'agenda (~org-agenda-custom-commands~) composée de Blocs.
@@ -31,6 +31,18 @@ Modules : =my-agenda.el=, =my-agenda-tag.el=.
 NEXT Appeler le responsable HSE (Fiche d'entreprise < Prévention)
 WAITING Recevoir le plan :@Bob: (Visite des locaux < Fiche d'entreprise < Prévention)
 #+end_example
+- INV-PIL-11 :: =SCHEDWEEK:= est un mot-clé de planification lu partout comme =SCHEDULED:= (agenda, retards, vues, audit, MCP), pour une répétition du lundi au vendredi. Après =DONE=, la date avance selon le répéteur ; si elle tombe un samedi ou un dimanche, elle est repoussée au lundi.
+#+begin_example
+,* HABIT Relire les alertes
+SCHEDWEEK: <2026-12-25 ven. +1d>
+#+end_example
+  - La ligne suffit, sans propriété. Elle se tape à la main ou s'écrit avec ~M-x schedweek~ (fichier ou agenda).
+  - Après =DONE=, l'action retrouve son =TodoKeyword= (à défaut =HABIT=), et non le premier de =#+TODO:=.
+  - L'agenda n'annonce pas la répétition les samedis et dimanches à venir.
+  - =C-c C-s= la remplace par un =SCHEDULED= ; =C-u C-c C-s= la supprime.
+  - Les jours fériés ne sont pas gérés.
+  - Ce mot-clé n'existe pas dans Org : =my-schedweek.el= complète ses motifs internes. Sans ce module (autre application, autre poste), la ligne n'est plus une planification.
+  - Exemples ok / ko : [[file:../../../../test/pilotage/exemples/schedweek/README.org][test/pilotage/exemples/schedweek/]] ; dates après =DONE= : =test/pilotage/exemples/schedweek.org=.
 - Horizon :: ~my/agenda-date~ N = dimanche de la =SemaineCourante= + N semaines.
 
 ** Catalogue des vues

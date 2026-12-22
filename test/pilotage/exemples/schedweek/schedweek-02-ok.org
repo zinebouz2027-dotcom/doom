@@ -1,0 +1,8 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : Le vendredi, la date passe au lundi.
+# ATTENDU    : aucune violation
+# APRES-DONE : SCHEDWEEK: <2026-12-28 Mon +1d>
+# POURQUOI   : Vendredi + 1 jour = samedi, repoussé au lundi.
+
+* HABIT Relire les alertes
+SCHEDWEEK: <2026-12-25 Fri +1d>

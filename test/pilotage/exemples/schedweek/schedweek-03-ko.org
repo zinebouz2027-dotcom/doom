@@ -1,0 +1,8 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : Une ligne de texte sépare le titre de SCHEDWEEK.
+# ATTENDU    : RULE-HABIT-ScheduledAvecRepetition
+# POURQUOI   : La ligne doit être juste sous le titre, comme un SCHEDULED.
+
+* HABIT Relire les alertes
+Lire les alertes de l'ANSM.
+SCHEDWEEK: <2026-12-25 Fri 09:00 +1d>

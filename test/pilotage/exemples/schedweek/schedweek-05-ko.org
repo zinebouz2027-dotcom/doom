@@ -1,0 +1,10 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : SCHEDWEEK après le tiroir de propriétés.
+# ATTENDU    : RULE-HABIT-ScheduledAvecRepetition
+# POURQUOI   : La ligne n'est plus juste sous le titre : Org ne la lit pas.
+
+* HABIT Relire les alertes
+:PROPERTIES:
+:ID: exemple-05
+:END:
+SCHEDWEEK: <2026-12-25 Fri +1d>

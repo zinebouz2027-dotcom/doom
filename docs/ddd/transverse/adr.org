@@ -49,6 +49,7 @@ ce registre dit *pourquoi il est ainsi*.
 | 0013 | 2026-12-22 | Une seule spécification, dans ce dépôt                    | Acceptée |
 | 0014 | 2026-12-22 | Décisions consignées dans un fichier ADR unique           | Acceptée |
 | 0015 | 2026-12-22 | Consignes de travail pour Claude dans =CLAUDE.md=         | Acceptée |
+| 0016 | 2026-12-22 | =SCHEDWEEK:= comme mot-clé de planification               | Acceptée |
 
 Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les PR et la documentation.
 
@@ -172,3 +173,11 @@ Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les 
 - Contexte :: les consignes (doc, tests, ADR) étaient redemandées à chaque modification. Autre solution : les garder seulement dans les instructions du projet claude.ai. Motif de l'utilisateur : non consigné.
 - Décision :: les consignes sont versionnées dans [[file:../../../CLAUDE.md][CLAUDE.md]], à la racine du dépôt ; un ADR n'est écrit qu'après avoir demandé son contenu à l'utilisateur.
 - Conséquences :: mêmes règles à chaque session de Claude Code ; une question de plus à chaque modification principale ; le texte collé dans claude.ai est à garder cohérent avec ce fichier.
+
+** ADR-0016 — =SCHEDWEEK:= comme mot-clé de planification
+- Date :: 2026-12-22
+- Statut :: Acceptée
+- Source :: PR n° 31, [[file:../contextes/coeur/pilotage-agenda.org][pilotage]] (INV-PIL-11)
+- Contexte :: =+1d= tombe le samedi, et Org n'a pas de répéteur « jours ouvrés ». Autres solutions écartées : propriété sur l'action, règle par contexte =@T=, cinq actions =+1w=, date calculée. Motif de l'utilisateur : non consigné.
+- Décision :: une ligne =SCHEDWEEK:= suffit ; Org la lit comme =SCHEDULED:=, et une date de week-end est repoussée au lundi après =DONE=. =SCHEDULED:= ne change pas.
+- Conséquences :: fichiers simples à lire, mais dépendance aux fonctions internes d'Org (INV-ARCH-4) ; ligne ignorée hors de cette configuration ; jours fériés non gérés.

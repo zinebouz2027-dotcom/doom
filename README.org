@@ -41,7 +41,7 @@ Ligne à mettre en tête de chaque fichier GTD :
 | =DELEGATED=  | confié à quelqu'un *sur qui j'ai autorité* (=SCHEDULED= = relance)   | un seul TagActeur + une date                            |
 | =WAITING=    | j'attends quelqu'un *sur qui je n'ai pas autorité*                   | un seul TagActeur + une date                            |
 | =SOMEDAY=    | peut-être un jour, sans engagement                                   | aucune date                                             |
-| =HABIT=      | récurrent                                                            | =SCHEDULED= ou =DEADLINE= avec répéteur                 |
+| =HABIT=      | récurrent                                                            | =SCHEDULED= ou =DEADLINE= avec répéteur ; jours ouvrés : =SCHEDWEEK: <… +1d>= |
 | =PROJET=     | résultat qui demande plusieurs actions                               | =OBJECTIF= en premier ; au moins un HeadingAction ; pas d'=AREA= dessous |
 | =AREA=       | domaine de responsabilité                                            | =OBJECTIF= unique en premier ; dessous seulement =HABIT=, =AREA= et =PROJET= |
 | =OBJECTIF=   | résultat attendu d'un =PROJET= ou d'une =AREA=                       | corps non vide, sans date, sans enfant                  |
@@ -152,7 +152,7 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | Sous-domaine        | Tests | Fichiers d'exemple |
 |---------------------+-------+--------------------|
 | audit               |    28 |                 50 |
-| pilotage            |    34 |                  4 |
+| pilotage            |    48 |                 16 |
 | capture             |    30 |                 15 |
 | ingestion           |    13 |                 15 |
 | environnement       |    16 |                  2 |
@@ -161,4 +161,4 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | connaissance        |     2 |                  1 |
 | poste-de-travail    |    31 |                  7 |
 | mcp                 |    55 |                  9 |
-| *Total*             |   234 |                107 |
+| *Total*             |   248 |                119 |

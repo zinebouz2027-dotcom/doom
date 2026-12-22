@@ -1,0 +1,7 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : SCHEDWEEK sans les deux-points.
+# ATTENDU    : RULE-HABIT-ScheduledAvecRepetition
+# POURQUOI   : Il faut écrire « SCHEDWEEK: » ; sinon c'est du texte ordinaire.
+
+* HABIT Relire les alertes
+SCHEDWEEK <2026-12-25 Fri +1d>

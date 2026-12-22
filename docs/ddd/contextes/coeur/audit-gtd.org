@@ -60,7 +60,7 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | =RULE-{WAITING,DELEGATED,TODELEGATE}-TagActeurUnique= | Exactement un =TagActeur=, tags hérités compris ; les autres types de tags restent autorisés | ✅ |
 | =RULE-{WAITING,DELEGATED,TODELEGATE}-PlanificationObligatoire= | =SCHEDULED= ou =DEADLINE= obligatoire                         | ✅   |
 | =RULE-SOMEDAY-SansPlanification=                | Ni =SCHEDULED= ni =DEADLINE=                                                  | ✅   |
-| =RULE-HABIT-ScheduledAvecRepetition=            | =SCHEDULED= *ou* =DEADLINE= avec un répéteur (=+=, =++=, =.+=)                 | ✅   |
+| =RULE-HABIT-ScheduledAvecRepetition=            | =SCHEDULED= (ou =SCHEDWEEK=) *ou* =DEADLINE= avec un répéteur (=+=, =++=, =.+=) | ✅   |
 | =RULE-DONE-AucuneRegle=                         | Aucune règle                                                                  | —    |
 
 ** Notes à relire

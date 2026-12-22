@@ -1,0 +1,12 @@
+# OBJECTIF : SCHEDWEEK, répétition du lundi au vendredi (INV-PIL-11)
+# LECTURE  : une ligne = « SCHEDWEEK: <avant> » sur un HABIT, qui devient « SCHEDWEEK: <après> » avec DONE.
+#            Dates fixes, car le cas dépend du jour de la semaine (le 2026-12-22 est un mardi).
+
+| avant                    | après                    | pourquoi                                      |
+|--------------------------+--------------------------+-----------------------------------------------|
+| 2026-12-22 Tue +1d       | 2026-12-23 Wed +1d       | mardi → mercredi                              |
+| 2026-12-24 Thu +1d       | 2026-12-25 Fri +1d       | jeudi → vendredi (jours fériés non gérés)     |
+| 2026-12-25 Fri +1d       | 2026-12-28 Mon +1d       | vendredi → lundi                              |
+| 2026-12-25 Fri 09:00 +1d | 2026-12-28 Mon 09:00 +1d | l'heure est conservée                         |
+| 2026-12-24 Thu +2d       | 2026-12-28 Mon +2d       | samedi → lundi                                |
+| 2026-12-24 Thu +3d       | 2026-12-28 Mon +3d       | dimanche → lundi                              |

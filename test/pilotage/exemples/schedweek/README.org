@@ -1,0 +1,20 @@
+#+TITLE: SCHEDWEEK — exemples ok et ko
+#+STARTUP: content
+
+=SCHEDWEEK:= s'écrit comme =SCHEDULED:=, mais saute le samedi et le dimanche ([[file:../../../../docs/ddd/contextes/coeur/pilotage-agenda.org][INV-PIL-11]]).
+Les exemples de =SCHEDULED= sont dans =test/audit/exemples/= ; ils ne changent pas.
+
+* Comment lire un exemple
+- Un =-ok= est bien écrit : aucune violation de l'audit, et la ligne =APRES-DONE= donne le résultat après =DONE=.
+- Un =-ko= est mal écrit : l'audit donne *exactement une* violation, celle de la ligne =ATTENDU=.
+- La ligne =POURQUOI= explique le cas en français.
+Les dates sont fixes, car le cas dépend du jour de la semaine (le 2026-12-22 est un mardi).
+
+* Index
+| N° | ok : bien écrit                                              | ko : mal écrit                                          |
+|----+--------------------------------------------------------------+---------------------------------------------------------|
+| 01 | [[file:schedweek-01-ok.org][mardi → mercredi]]                        | [[file:schedweek-01-ko.org][pas de répéteur]]                          |
+| 02 | [[file:schedweek-02-ok.org][vendredi → lundi]]                        | [[file:schedweek-02-ko.org][deux-points oubliés]]                      |
+| 03 | [[file:schedweek-03-ok.org][l'heure est conservée]]                   | [[file:schedweek-03-ko.org][texte entre le titre et la ligne]]         |
+| 04 | [[file:schedweek-04-ok.org][tous les deux jours, samedi → lundi]]     | [[file:schedweek-04-ko.org][date entre crochets]]                      |
+| 05 | [[file:schedweek-05-ok.org][avant le tiroir de propriétés]]           | [[file:schedweek-05-ko.org][après le tiroir de propriétés]]            |
