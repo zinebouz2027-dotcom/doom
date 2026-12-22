@@ -18,7 +18,7 @@ Clé (Windows ?, Perso ?) → (racine, sous-dossier GTD, sous-dossiers séparés
 =user-directory= → =gtd-directory= → =org-directory= (=RoamNotes/=) → =org-tmp/perso/data-directory=, puis en phase 2 :
 - ~org-default-notes-file~ = =Tmp/InboxMail.txt= ;
 - ~org-default-travail-file~ = =Tmp/AClasser.txt= (pour tous les profils) ;
-- ~org-default-point-file~ = =Tmp/journal.txt= ;
+- ~org-default-point-file~ = =Tmp/journal.txt= (pour tous les profils) ;
 - ~org-agenda-files~ = tous les =*.txt= de =org-directory= (récursif) ;
 - ~org-archive-location~ = =Archive/<fichier>_archive::<horodatage du démarrage>.txt=.
 

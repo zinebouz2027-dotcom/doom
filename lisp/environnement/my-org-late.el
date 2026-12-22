@@ -33,11 +33,11 @@
 ;;;; Fichiers Org
 
 (setq org-default-notes-file (concat org-tmp-directory "InboxMail.txt"))
-;; Inbox : toujours RoamNotes/Tmp/AClasser.txt, quel que soit le profil
+;; Inbox et Journal : toujours dans RoamNotes/Tmp/, quel que soit le profil
 ;; (org-tmp-directory ne contient Tmp/ que sur le profil Windows travail).
 (setq org-default-travail-file (concat org-directory "Tmp/AClasser.txt"))
 (make-directory (file-name-directory org-default-travail-file) t)
-(setq org-default-point-file (concat org-tmp-directory "journal.txt"))
+(setq org-default-point-file (concat org-directory "Tmp/journal.txt"))
 
 ;; Tous les .txt sous org-directory, calculé une fois au démarrage.
 (setq org-agenda-files (directory-files-recursively org-directory "\\.txt$"))

@@ -30,7 +30,8 @@
 Les colonnes sont, dans l'ordre :
 - la racine (`user-directory') ;
 - le sous-répertoire GTD (`gtd-directory'), relatif à la racine ;
-- si non nil, les dossiers Tmp/, Perso/ et Data/ de RoamNotes sont séparés ; sinon tout est directement dans RoamNotes/ ;
+- si non nil, les dossiers Tmp/, Perso/ et Data/ de RoamNotes sont séparés ; sinon tout est directement dans RoamNotes/
+  (sauf AClasser.txt et journal.txt, toujours dans Tmp/ : voir my-org-late.el) ;
 - l'emplacement de la base Org-roam (`org-roam-db-location')
 - l'emplacement de la base .orgids (`org-id-locations-file').")
 
