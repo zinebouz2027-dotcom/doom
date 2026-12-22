@@ -1,0 +1,165 @@
+#+TITLE: ADR — registre des décisions d'architecture
+#+STARTUP: content
+
+* Rôle
+Un ADR (/Architecture Decision Record/) garde la trace d'une décision qui engage la suite : ce qui a été
+décidé, pourquoi, et ce que cela entraîne. Les contextes bornés disent *comment le système est* ;
+ce registre dit *pourquoi il est ainsi*.
+
+À ne pas confondre avec la =DecisionVolontaire= de l'[[file:../contextes/coeur/revue-critique-ia.org][AuditIA]], qui porte sur le contenu des fichiers GTD.
+
+** Quand ajouter un ADR
+- Le choix touche plusieurs modules, l'emplacement ou le format des fichiers, une règle GTD ou un outil.
+- Ou bien une autre solution raisonnable a été écartée.
+- Une correction de bug ou un réglage d'affichage isolé n'en a pas besoin.
+
+** Règles
+- Un ADR est ajouté dans la même PR que le changement qu'il explique.
+- Les numéros se suivent et ne sont jamais réutilisés.
+- Une décision acceptée n'est pas réécrite : si elle change, un nouvel ADR la remplace, et l'ancien passe à « Remplacée par ADR-NNNN ».
+- Un motif inconnu s'écrit « non consigné » ; il n'est pas deviné.
+- Statuts :: Proposée · Acceptée · Remplacée par ADR-NNNN · Abandonnée.
+
+** Modèle
+#+begin_src org
+,** ADR-NNNN — Titre court de la décision
+- Date :: AAAA-MM-JJ
+- Statut :: Proposée
+- Source :: PR n° N
+- Contexte :: le problème, et les autres solutions envisagées.
+- Décision :: ce qui est choisi.
+- Conséquences :: ce que cela facilite, ce que cela coûte, ce qu'il faut surveiller.
+#+end_src
+
+* Index
+| ADR  | Date       | Décision                                                  | Statut   |
+|------+------------+-----------------------------------------------------------+----------|
+| 0001 | 2026-12-05 | Spécification DDD, un fichier par contexte borné          | Acceptée |
+| 0002 | 2026-12-05 | Chargement de la configuration en deux phases             | Acceptée |
+| 0003 | 2026-12-05 | Code rangé par sous-domaine, avec un noyau partagé        | Acceptée |
+| 0004 | 2026-12-05 | Couche MCP : un serveur par contexte, écriture isolée     | Acceptée |
+| 0005 | 2026-12-06 | Une ligne =#+TODO:= par fichier GTD                       | Acceptée |
+| 0006 | 2026-12-06 | =Children= autorisés sous une =AREA=                      | Acceptée |
+| 0007 | 2026-12-06 | AuditFormel à la demande                                  | Acceptée |
+| 0008 | 2026-12-06 | Commit git asynchrone à la sauvegarde                     | Acceptée |
+| 0009 | 2026-12-06 | Tests par l'exemple, lisibles sans Lisp                   | Acceptée |
+| 0010 | 2026-12-22 | =AClasser.txt= et =journal.txt= toujours dans =Tmp/=      | Acceptée |
+| 0011 | 2026-12-22 | Captures perso dans des fichiers séparés                  | Acceptée |
+| 0012 | 2026-12-22 | La vue =ec= montre les =ActionDuJour=                     | Acceptée |
+| 0013 | 2026-12-22 | Une seule spécification, dans ce dépôt                    | Acceptée |
+| 0014 | 2026-12-22 | Décisions consignées dans un fichier ADR unique           | Acceptée |
+
+Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les PR et la documentation.
+
+* Décisions
+** ADR-0001 — Spécification DDD, un fichier par contexte borné
+- Date :: 2026-12-05
+- Statut :: Acceptée
+- Source :: PR n° 1 et 2
+- Contexte :: la configuration porte des règles GTD personnelles, qu'on ne retrouve pas dans Org standard. Motif de l'utilisateur : démontrer la démarche DDD.
+- Décision :: documenter selon le Domain-Driven Design dans =docs/ddd/= : stratégique, contextes bornés, transverse. Les règles GTD de l'utilisateur, dans =references/=, priment sur le code.
+- Conséquences :: un vocabulaire commun ([[file:../strategique/03-langage-omnipresent.org][langage omniprésent]]), mais tout changement de comportement oblige à mettre la spec à jour.
+
+** ADR-0002 — Chargement de la configuration en deux phases
+- Date :: 2026-12-05 (date de documentation ; le choix est antérieur)
+- Statut :: Acceptée
+- Source :: =config.el=, INV-ARCH-1
+- Contexte :: Doom fixe ses propres valeurs au chargement d'Org (~org-capture-templates~, ~org-default-notes-file~…) et écrase celles définies avant.
+- Décision :: ~(require 'org-drill)~, qui charge Org, sépare deux phases. Ce qui doit écraser Doom va en phase 2.
+- Conséquences :: l'ordre des ~load!~ compte ; déplacer un module d'une phase à l'autre peut changer son effet sans erreur visible.
+
+** ADR-0003 — Code rangé par sous-domaine, avec un noyau partagé
+- Date :: 2026-12-05
+- Statut :: Acceptée
+- Source :: PR n° 4
+- Contexte :: l'audit et l'agenda avaient chacun leur liste d'états GTD, et les deux listes différaient.
+- Décision :: =lisp/= et =test/= suivent les sous-domaines ; les groupes de =TodoKeyword= sont définis une seule fois dans =lisp/noyau/gtd-modele.el=.
+- Conséquences :: un état ajouté dans le noyau profite à tous les modules ; toute modification du noyau les touche tous.
+
+** ADR-0004 — Couche MCP : un serveur par contexte, écriture isolée
+- Date :: 2026-12-05
+- Statut :: Acceptée
+- Source :: PR n° 4 et 6, [[file:../contextes/couche-mcp.org][couche MCP]]
+- Contexte :: des clients IA doivent lire le système GTD, et parfois y écrire.
+- Décision :: un serveur par contexte qui a un service à publier ; toute écriture passe par le seul serveur =gtd-saisie=. Aucune règle métier dans la couche.
+- Conséquences :: un interrupteur unique couvre l'écriture ; il y a plusieurs serveurs à déclarer.
+
+** ADR-0005 — Une ligne =#+TODO:= par fichier GTD
+- Date :: 2026-12-06
+- Statut :: Acceptée
+- Source :: PR n° 11 et 15, [[file:../strategique/06-processus-gtd.org][processus GTD]]
+- Contexte :: ~org-todo-keywords~ n'était défini nulle part. L'autre solution était une définition globale. Motif de l'utilisateur : pouvoir gérer chaque fichier différemment.
+- Décision :: pas de définition globale ; chaque fichier GTD porte sa ligne =#+TODO:=, dont la séquence de référence est ~gtd-modele-todo-keywords~.
+- Conséquences :: sans cette ligne, Org ne reconnaît pas =NEXT= : l'action manque dans l'agenda et l'audit. Un fichier créé par le code doit donc la recevoir (ADR-0011).
+
+** ADR-0006 — =Children= autorisés sous une =AREA=
+- Date :: 2026-12-06
+- Statut :: Acceptée
+- Source :: PR n° 8 et 9, [[file:../contextes/coeur/audit-gtd.org][audit formel]]
+- Contexte :: deux règles se contredisaient : « tous les TodoKeyword » et « seulement l'OBJECTIF et des HABIT ».
+- Décision :: =RULE-AREA-ChildrenAutorises= les remplace : seulement =OBJECTIF= (en premier), =HABIT=, =AREA= et =PROJET=.
+- Conséquences :: une action sans projet va dans un projet ou dans l'Inbox.
+
+** ADR-0007 — AuditFormel à la demande
+- Date :: 2026-12-06
+- Statut :: Acceptée
+- Source :: PR n° 9, [[file:../references/ReglesAuditGTD-Code.md][ReglesAuditGTD-Code.md]]
+- Contexte :: l'audit était d'abord prévu à chaque sauvegarde. Motif de l'utilisateur : une erreur ne doit pas bloquer la sauvegarde ; on enregistre d'abord, puis on corrige pendant la DailyReview ou la WeeklyReview.
+- Décision :: l'audit se lance avec ~M-x gtd-audit-buffer~, sans raccourci ni exécution automatique. ~gtd-audit-mode~ existe mais n'est pas activé.
+- Conséquences :: aucune interruption pendant la saisie, mais une violation reste invisible tant que l'audit n'est pas lancé : il faut donc le lancer pendant ces revues.
+
+** ADR-0008 — Commit git asynchrone à la sauvegarde
+- Date :: 2026-12-06
+- Statut :: Acceptée
+- Source :: PR n° 13, [[file:../contextes/generique/versionnement-git.org][versionnement]]
+- Contexte :: le commit automatique bloquait Emacs à chaque sauvegarde.
+- Décision :: ~add~, ~status~, ~diff~ et ~commit~ tournent en arrière-plan, un cycle à la fois par dépôt.
+- Conséquences :: la sauvegarde rend la main tout de suite ; des sauvegardes rapprochées sont regroupées ; un échec de git ne bloque rien, donc il peut passer inaperçu.
+
+** ADR-0009 — Tests par l'exemple, lisibles sans Lisp
+- Date :: 2026-12-06
+- Statut :: Acceptée
+- Source :: PR n° 14 et 16, [[file:../../../test/README.org][test/README.org]]
+- Contexte :: les règles doivent pouvoir être relues sans lire le code des tests, et les exemples datés devenaient faux avec le temps.
+- Décision :: chaque sous-domaine a ses exemples dans =test/<sous-domaine>/exemples/=, avec des dates relatives (={{J}}=, ={{J+8}}=).
+- Conséquences :: les exemples servent aussi de documentation ; une nouvelle règle demande ses exemples.
+
+** ADR-0010 — =AClasser.txt= et =journal.txt= toujours dans =Tmp/=
+- Date :: 2026-12-22
+- Statut :: Acceptée
+- Source :: PR n° 19 et 20, [[file:../contextes/soutien/profil-environnement.org][profil d'environnement]]
+- Contexte :: =Tmp/= n'était utilisé que par le profil Windows travail ; ailleurs, une capture =NEXT= allait directement dans =RoamNotes/=. L'autre solution était d'activer les sous-dossiers séparés pour tous les profils, ce qui déplaçait aussi =InboxMail.txt=.
+- Décision :: ces deux fichiers sont dans =RoamNotes/Tmp/= pour tous les profils.
+- Conséquences :: même emplacement partout ; =InboxMail.txt= dépend encore du profil ; =M-/= ne propose plus les mots de ces fichiers, car il ignore les sous-dossiers.
+
+** ADR-0011 — Captures perso dans des fichiers séparés
+- Date :: 2026-12-22
+- Statut :: Acceptée
+- Source :: PR n° 21, 22 et 26, [[file:../contextes/soutien/capture-journal.org][capture]]
+- Contexte :: distinguer les captures personnelles des autres. Autres solutions écartées : un tag écrit sur chaque capture, ou aucun tag.
+- Décision :: le groupe =P= reprend =t=, =n=, =j=, =p=, =D= et =w= avec les mêmes gabarits, dans =PersoAClasser.txt= et =PersoJournal.txt=. À la création, le fichier reçoit =#+FILETAGS: :@P:= et une ligne =#+TODO:= complète (INV-CAP-3).
+- Conséquences :: modifier une check-list la change des deux côtés ; un fichier existant n'est jamais modifié, son en-tête est donc à vérifier à la main.
+
+** ADR-0012 — La vue =ec= montre les =ActionDuJour=
+- Date :: 2026-12-22
+- Statut :: Acceptée
+- Source :: PR n° 23, 25 et 27, commit =f3bcccb=, [[file:../contextes/coeur/pilotage-agenda.org][pilotage]]
+- Contexte :: =ec= montrait les projets de priorité C, déjà visibles dans =ea=, =ep= et =et=.
+- Décision :: =ec= liste les actions marquées elles-mêmes =[#A]=, non futures, détente comprise (INV-PIL-9), triées par type et suivies de leurs titres parents (INV-PIL-10).
+- Conséquences :: =[#A]= sur une action veut dire « aujourd'hui » ; les lignes =[#A]= d'une ancienne DailyReview restent dans =ec= tant qu'elles ne sont pas terminées.
+
+** ADR-0013 — Une seule spécification, dans ce dépôt
+- Date :: 2026-12-22
+- Statut :: Acceptée
+- Source :: décision de l'utilisateur, sans PR
+- Contexte :: une copie de la spec dans le projet Claude « Fab:Emacs » n'était plus à jour.
+- Décision :: =docs/ddd/= est la seule spécification ; le document du projet Claude n'est plus qu'un renvoi.
+- Conséquences :: la spec évolue dans la même PR que le code ; rien à synchroniser.
+
+** ADR-0014 — Décisions consignées dans un fichier ADR unique
+- Date :: 2026-12-22
+- Statut :: Acceptée
+- Source :: la PR qui ajoute ce fichier
+- Contexte :: les décisions étaient dispersées entre les contextes, la dette de modèle et les PR. L'autre forme courante est un fichier par décision.
+- Décision :: un registre unique, =docs/ddd/transverse/adr.org=, avec un index.
+- Conséquences :: tout se lit et se cherche au même endroit ; si le fichier devient trop long, il pourra être découpé.
