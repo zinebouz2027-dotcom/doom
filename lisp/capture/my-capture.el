@@ -117,6 +117,7 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
 *** NEXT [#A] Faire abdo taichi 
 *** NEXT [#A] Faire abdo taichi 
 *** NEXT [#A] Faire abdo taichi 
+*** NEXT [#A] Souffler dans une paille et bouteille chez Monica
 *** NEXT Ignorer les projets (ne regarder que les actions)
 ** Choix du focus du jour
 *** NEXT Sélectionner 1 à 3 actions clés maximum
