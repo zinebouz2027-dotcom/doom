@@ -120,7 +120,7 @@ Question GTD : « Est-ce actionnable ? »
            ├──► TODELEGATE ──┴──► DELEGATED ──┤──► DONE
            ├──► WAITING ──────────────────────┘──► DONE / NEXT (quand l'attente prend fin)
            ├──► PROJET ──► DONE (=ProjetFerme=, retiré à la revue suivante)
-           └──► HABIT (ne se termine pas : le répéteur le replanifie)
+           └──► HABIT (ne se termine pas : le répéteur le replanifie ; SCHEDWEEK évite le week-end)
 
  TOREVIEW ──► REVU [date]   (ou supprimé une fois clarifié)
 #+end_src
