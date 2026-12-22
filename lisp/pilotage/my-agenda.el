@@ -147,7 +147,7 @@ PROJET : masqué si toutes ses actions sont datées dans le futur."
 Une action du jour porte elle-même la priorité [#A] (celle de son PROJET ne
 compte pas) et n'est pas datée uniquement dans le futur (voir
 `my/agenda-skip-actions-futures')."
-  `(tags-todo ,(concat "+PRIORITY=\"A\"/!"
+  `(tags-todo ,(concat "+PRIORITY=\"A\""
                        (string-join my/agenda--etats-actions "|"))
     ((org-agenda-overriding-header "Actions du jour (#A)")
      (org-agenda-prefix-format "%b")
