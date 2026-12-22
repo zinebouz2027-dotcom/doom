@@ -1,8 +1,8 @@
 #+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
 # RÈGLE    : RULE-AREA-ChildrenAutorises
-# OBJECTIF : Sous une AREA : seulement OBJECTIF, HABIT, AREA et PROJET.
+# OBJECTIF : Sous une AREA : OBJECTIF, HABIT, AREA, PROJET, NEXT, WAITING, DELEGATED et TODELEGATE.
 # ATTENDU  : aucune violation
-# POURQUOI : Les enfants directs sont un OBJECTIF, un HABIT, une AREA (sous-domaine, avec son OBJECTIF) et un PROJET complet.
+# POURQUOI : Les enfants directs sont un OBJECTIF, un HABIT, une AREA (sous-domaine, avec son OBJECTIF), un PROJET complet et des actions isolées.
 
 * AREA Santé
 ** OBJECTIF Rester en forme
@@ -17,3 +17,10 @@ DEADLINE: <{{J+8}}>
 *** OBJECTIF Résultat attendu
 Le livrable est validé par le client.
 *** NEXT Planifier la réunion de lancement
+** NEXT Prendre rendez-vous chez le médecin
+** WAITING Recevoir les résultats d'analyse :@MarieDupont:
+SCHEDULED: <{{J+8}}>
+** DELEGATED Réserver le terrain :@MarieDupont:
+SCHEDULED: <{{J+8}}>
+** TODELEGATE Demander l'achat des maillots :@MarieDupont:
+SCHEDULED: <{{J+8}}>

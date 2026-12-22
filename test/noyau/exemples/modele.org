@@ -14,6 +14,7 @@
 |-------------------+-------------------------------+----------------------------------------------+---------------------------------------------------------------|
 | HeadingAction     | gtd-modele-heading-action     | WAITING DELEGATED TODELEGATE NEXT SOMEDAY    | ce qui fait avancer un PROJET (RULE-HABIT-ProjetPasUniquementHabit) |
 | HeadingDelegation | gtd-modele-heading-delegation | WAITING DELEGATED TODELEGATE                 | un seul TagActeur et une date obligatoires                    |
+| ActionArea        | gtd-modele-heading-action-area | NEXT WAITING DELEGATED TODELEGATE           | action isolée permise directement sous une AREA (ADR-0017)    |
 | HeadingSuivi      | gtd-modele-heading-suivi      | NEXT DELEGATED TODELEGATE WAITING HABIT      | ce qui compte dans le BilanProjet de l'agenda                 |
 | HeadingStructure  | gtd-modele-heading-structure  | AREA OBJECTIF PROJET                         | l'ossature verticale AREA → OBJECTIF → PROJET                 |
 

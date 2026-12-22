@@ -237,6 +237,7 @@ Les éléments sont d'abord compris **dans leurs relations**, pas seulement un p
 - Quel niveau de responsabilité l'OBJECTIF exprime-t-il ?
 - Cela doit-il rester vrai indéfiniment ?
 - L'AREA correspond-elle à une responsabilité permanente réelle ? Chevauche-t-elle une autre AREA ?
+- Plusieurs actions placées directement sous l'AREA visent-elles le même résultat ? Si oui, faut-il en faire un PROJET ?
 
 #### PROJET et son OBJECTIF
 - Quel résultat dois-je obtenir ?

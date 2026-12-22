@@ -14,6 +14,11 @@ TODO, HABIT et PROJET en sont volontairement exclus.")
   '("WAITING" "DELEGATED" "TODELEGATE")
   "TodoKeyword d'un HeadingDelegation : TagActeur unique et Planification requis.")
 
+(defconst gtd-modele-heading-action-area
+  (cons "NEXT" gtd-modele-heading-delegation)
+  "TodoKeyword d'une ActionArea : action isolée, permise directement sous une AREA.
+Ce sont les HeadingAction sauf SOMEDAY (non engagé).")
+
 (defconst gtd-modele-heading-suivi
   '("NEXT" "DELEGATED" "TODELEGATE" "WAITING" "HABIT")
   "TodoKeyword d'un HeadingSuivi : actions comptées dans le BilanProjet de l'agenda.

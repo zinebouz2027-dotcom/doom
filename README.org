@@ -21,12 +21,14 @@ AREA            responsabilité permanente, sans fin            (horizon 2)
  ├─ OBJECTIF    où arriver : résultat mesurable, 1er enfant obligatoire
  ├─ HABIT       comportement récurrent (répéteur +1w, .+1d…)
  ├─ AREA        sous-domaine (mêmes règles)
+ ├─ NEXT · TODELEGATE · DELEGATED · WAITING   action isolée, sans étapes
  └─ PROJET      résultat fini, avec une DEADLINE                (horizon 1)
      ├─ OBJECTIF   1er enfant obligatoire, corps non vide, sans date
      ├─ NEXT · TODELEGATE · DELEGATED · WAITING · SOMEDAY      (HeadingAction, horizon 0)
      └─ HABIT
 
-Sous une AREA, rien d'autre que OBJECTIF, HABIT, AREA et PROJET (=RULE-AREA-ChildrenAutorises=).
+Rien d'autre directement sous une AREA (=RULE-AREA-ChildrenAutorises=).
+Une action isolée qui a des étapes devient un PROJET (=RULE-AREA-ActionSansChildren=).
 #+end_src
 
 ** Les TodoKeyword et leurs règles
@@ -43,7 +45,7 @@ Ligne à mettre en tête de chaque fichier GTD :
 | =SOMEDAY=    | peut-être un jour, sans engagement                                   | aucune date                                             |
 | =HABIT=      | récurrent                                                            | =SCHEDULED= ou =DEADLINE= avec répéteur ; jours ouvrés : =SCHEDWEEK: <… +1d>= |
 | =PROJET=     | résultat qui demande plusieurs actions                               | =OBJECTIF= en premier ; au moins un HeadingAction ; pas d'=AREA= dessous |
-| =AREA=       | domaine de responsabilité                                            | =OBJECTIF= unique en premier ; dessous seulement =HABIT=, =AREA= et =PROJET= |
+| =AREA=       | domaine de responsabilité                                            | =OBJECTIF= unique en premier ; dessous seulement =HABIT=, =AREA=, =PROJET= et actions isolées (=NEXT=, =WAITING=, =DELEGATED=, =TODELEGATE=) |
 | =OBJECTIF=   | résultat attendu d'un =PROJET= ou d'une =AREA=                       | corps non vide, sans date, sans enfant                  |
 | =TOREVIEW=   | note de réunion à clarifier (Journal)                                | titre =[date]texte= daté de la semaine ; son contenu n'est pas audité |
 | =DONE=       | terminé                                                              | —                                                       |

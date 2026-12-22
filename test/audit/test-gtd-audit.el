@@ -214,8 +214,12 @@ Pourquoi  : BasicRule accepte SCHEDULED ou DEADLINE, pourvu qu'il y ait un rép�
 
 (ert-deftest gtd-audit/area-children-autorises ()
   "Objectif : enfants autorisés sous une AREA.
-Attendu   : HABIT, PROJET complet et AREA (avec OBJECTIF) : aucune violation.
-Pourquoi  : RULE-AREA-ChildrenAutorises autorise OBJECTIF, HABIT, AREA et PROJET."
+Attendu   : HABIT, PROJET complet, AREA (avec OBJECTIF), NEXT, WAITING, DELEGATED et TODELEGATE : aucune violation.
+Pourquoi  : une action isolée et clarifiée peut appartenir à un domaine sans projet (ADR-0017)."
+  (should-not (test-gtd-rules (test-gtd-area "** NEXT a\n")))
+  (dolist (mot '("WAITING" "DELEGATED" "TODELEGATE"))
+    (should-not (test-gtd-rules
+                 (test-gtd-area (concat "** " mot " a :@Bob:\nSCHEDULED: " (test-date 10) "\n")))))
   (should-not (test-gtd-rules (test-gtd-area (concat "** HABIT h\nSCHEDULED: " (test-date-repetee 0 "+1w") "\n"))))
   (should-not (test-gtd-rules
                (test-gtd-area (concat "** PROJET P\nDEADLINE: " (test-date 30)
@@ -224,34 +228,52 @@ Pourquoi  : RULE-AREA-ChildrenAutorises autorise OBJECTIF, HABIT, AREA et PROJET
 
 (ert-deftest gtd-audit/area-children-interdits ()
   "Objectif : enfants interdits sous une AREA.
-Attendu   : NEXT, TODO, SOMEDAY, DONE, titre sans mot-clé, WAITING et TOREVIEW : chacun déclenche RULE-AREA-ChildrenAutorises.
-Pourquoi  : tout ce qui n'est pas OBJECTIF, HABIT, AREA ou PROJET est interdit directement sous une AREA."
-  (dolist (enfant (list "** NEXT a\n" "** TODO a\n" "** SOMEDAY a\n" "** DONE fini\n"
+Attendu   : TODO, SOMEDAY, DONE, titre sans mot-clé et TOREVIEW : chacun déclenche RULE-AREA-ChildrenAutorises.
+Pourquoi  : seuls OBJECTIF, HABIT, AREA, PROJET et les actions isolées clarifiées sont permis directement sous une AREA."
+  (dolist (enfant (list "** TODO a\n" "** SOMEDAY a\n" "** DONE fini\n"
                         "** Note sans mot-cle\n"
-                        (concat "** WAITING a :@Bob:\nSCHEDULED: " (test-date 10) "\n")
                         (concat "** TOREVIEW " (format-time-string "[%Y-%m-%d %a]") "R\n")))
     (should (member "RULE-AREA-ChildrenAutorises" (test-gtd-rules (test-gtd-area enfant))))))
 
 (ert-deftest gtd-audit/area-children-directs-seulement ()
   "Objectif : portée de la règle AREA.
-Attendu   : une NEXT dans un PROJET sous l'AREA est permise ; une AREA sous un TOREVIEW n'est pas contrôlée.
+Attendu   : une SOMEDAY dans un PROJET sous l'AREA est permise ; une AREA sous un TOREVIEW n'est pas contrôlée.
 Pourquoi  : la règle porte sur les enfants directs, et l'ExclusionToReview est prioritaire."
-  ;; Une NEXT sous un PROJET lui-même sous une AREA est permise.
+  ;; Une SOMEDAY sous un PROJET lui-même sous une AREA est permise.
   (should-not (member "RULE-AREA-ChildrenAutorises"
                       (test-gtd-rules (test-gtd-area (concat "** PROJET P\nDEADLINE: " (test-date 30)
-                                                             "\n*** OBJECTIF B\ncorps\n*** NEXT a\n")))))
+                                                             "\n*** OBJECTIF B\ncorps\n*** SOMEDAY a\n")))))
   ;; Sous un TOREVIEW (exclusion prioritaire), rien n'est contrôlé.
   (should-not (member "RULE-AREA-ChildrenAutorises"
                       (test-gtd-rules (concat "* TOREVIEW " (format-time-string "[%Y-%m-%d %a]")
-                                              "R\n** AREA A\n*** NEXT x\n")))))
+                                              "R\n** AREA A\n*** TODO x\n")))))
 
 (ert-deftest gtd-audit/area-violation-pointe-sur-l-enfant ()
   "Objectif : ligne indiquée par la violation AREA.
-Attendu   : la violation pointe sur la ligne 4 (la NEXT fautive) et cite « NEXT ».
+Attendu   : la violation pointe sur la ligne 4 (le TODO fautif) et cite « TODO ».
 Pourquoi  : on doit arriver directement sur l'élément à déplacer."
-  (with-org-buffer (test-gtd-area "** NEXT fautive\n")
+  (with-org-buffer (test-gtd-area "** TODO fautif\n")
     (let ((v (cl-find "RULE-AREA-ChildrenAutorises" (gtd-audit-buffer) :key #'cadr :test #'equal)))
       (should v)
       (should (= 4 (line-number-at-pos (car v))))
-      (should (string-match-p "NEXT" (nth 2 v))))))
+      (should (string-match-p "TODO" (nth 2 v))))))
+
+;;;; RULE-AREA-ActionSansChildren
+
+(ert-deftest gtd-audit/area-action-sans-children ()
+  "Objectif : une ActionArea n'a pas d'enfant avec TodoKeyword.
+Attendu   : violation sur la ligne 4 (l'action) pour NEXT, WAITING, DELEGATED et TODELEGATE avec une étape,
+            même terminée ; rien pour une note sans mot-clé, ni sous un PROJET.
+Pourquoi  : une action en plusieurs étapes est un PROJET déguisé (ADR-0017)."
+  (dolist (mot '("NEXT" "WAITING" "DELEGATED" "TODELEGATE"))
+    (dolist (etape '("NEXT" "DONE"))
+      (ert-info ((concat mot " > " etape))
+        (with-org-buffer (test-gtd-area (concat "** " mot " a\n*** " etape " etape\n"))
+          (let ((v (cl-find "RULE-AREA-ActionSansChildren" (gtd-audit-buffer) :key #'cadr :test #'equal)))
+            (should v)
+            (should (= 4 (line-number-at-pos (car v)))))))))
+  (should-not (test-gtd-rules (test-gtd-area "** NEXT a\n*** Une note\n")))
+  (should-not (test-gtd-rules
+               (test-gtd-area (concat "** PROJET P\nDEADLINE: " (test-date 30)
+                                      "\n*** OBJECTIF B\ncorps\n*** NEXT a\n**** NEXT etape\n")))))
 

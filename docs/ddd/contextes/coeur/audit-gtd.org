@@ -37,7 +37,8 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | Règle                                   | Énoncé                                                                                     | Code |
 |-----------------------------------------+--------------------------------------------------------------------------------------------+------|
 | =RULE-AREA-ObjectifUniqueEnPremier=     | Une =AREA= a exactement un =OBJECTIF= parmi ses =Children=, en premier                 | ✅   |
-| =RULE-AREA-ChildrenAutorises=           | Les =Children= d'une =AREA= sont uniquement des =OBJECTIF=, =HABIT=, =AREA= et =PROJET= ; tout autre Child est une violation (décision du 2026-12-06, voir ci-dessous) | ✅   |
+| =RULE-AREA-ChildrenAutorises=           | Les =Children= d'une =AREA= sont uniquement des =OBJECTIF=, =HABIT=, =AREA=, =PROJET= et =ActionArea= ; tout autre Child est une violation (décision du 2026-12-22, voir ci-dessous) | ✅   |
+| =RULE-AREA-ActionSansChildren=          | Une =ActionArea= n'a aucun Child direct avec TodoKeyword ; sinon, c'est un =PROJET=        | ✅   |
 | =RULE-OBJECTIF-CorpsNonVide=            | Le corps d'un =OBJECTIF= est non vide ; un lien suffit, les métadonnées seules ne suffisent pas | ✅ |
 | =RULE-OBJECTIF-SansPlanification=       | Ni =SCHEDULED= ni =DEADLINE=                                                               | ✅   |
 | =RULE-OBJECTIF-SansChildren=            | Aucun enfant                                                                               | ✅   |
@@ -79,32 +80,31 @@ Colonne « Code » : ✅ conforme · ⚠ partiel · ❌ divergent ou absent · �
 | Règle / exigence                            | Spécification                                    | Code actuel                                         | Action                             |
 |---------------------------------------------+--------------------------------------------------+-----------------------------------------------------+------------------------------------|
 
-** Décision : =Children= d'une AREA (2026-12-06)
-Les deux règles de BasicRule se contredisaient :
-- =RULE-AREA-TousTodoKeywordsAutorises= : « une AREA peut contenir tous les TodoKeywords » ;
-- =RULE-HABIT-AreaUniquementHabitAutorise= : « une AREA contient uniquement son OBJECTIF et des HABIT ».
-
-Elles sont *remplacées* par une seule règle, validée par l'utilisateur (=DecisionVolontaire=) :
+** Décision : =Children= d'une AREA (2026-12-22)
+Remplace la décision du 2026-12-06, qui interdisait toute action directement sous une =AREA=
+(voir ADR-0006 et ADR-0017 dans le [[file:../../transverse/adr.org][registre ADR]]) :
 #+begin_quote
 =RULE-AREA-ChildrenAutorises= : les =Children= d'une =HeadingArea= sont uniquement des
-=HeadingObjectif=, =HeadingRecurrent= (=HABIT=), =HeadingArea= et =HeadingProjet=.
-Tout autre Child direct est une violation. Une action qui n'appartient à aucun projet va dans
-un projet ou dans l'Inbox.
-#+end_quote
-Justification GTD : un domaine se maintient avec des habitudes et se découpe en sous-domaines ;
-tout résultat fini devient un projet.
+=HeadingObjectif=, =HeadingRecurrent= (=HABIT=), =HeadingArea=, =HeadingProjet= et =ActionArea=
+(=NEXT=, =WAITING=, =DELEGATED=, =TODELEGATE=). Tout autre Child direct est une violation.
 
-| Child direct d'une AREA                                                   | Statut                                      |
-|---------------------------------------------------------------------------+---------------------------------------------|
-| =OBJECTIF=                                                                | autorisé (unique et en premier : =RULE-AREA-ObjectifUniqueEnPremier=) |
-| =HABIT=                                                                   | autorisé                                    |
-| =AREA= (sous-domaine)                                                     | autorisé                                    |
-| =PROJET=                                                                  | autorisé                                    |
-| =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY= (=HeadingAction=) | *violation*                                 |
-| =TODO=                                                                    | *violation*                                 |
-| =DONE=                                                                    | *violation* : un =PROJET= ou un =HABIT= terminé doit être archivé ou supprimé |
-| =TOREVIEW=                                                                | *violation*                                 |
-| =Heading= sans TodoKeyword (notes, regroupements)                         | *violation*                                 |
+=RULE-AREA-ActionSansChildren= : une =ActionArea= n'a aucun Child direct avec TodoKeyword.
+#+end_quote
+Justification GTD : une action isolée relève d'un domaine sans avoir besoin d'un projet ;
+un résultat qui demande plusieurs actions reste un projet.
+
+| Child direct d'une AREA                                | Statut                                      |
+|--------------------------------------------------------+---------------------------------------------|
+| =OBJECTIF=                                             | autorisé (unique et en premier : =RULE-AREA-ObjectifUniqueEnPremier=) |
+| =HABIT=                                                | autorisé                                    |
+| =AREA= (sous-domaine)                                  | autorisé                                    |
+| =PROJET=                                               | autorisé                                    |
+| =NEXT=, =WAITING=, =DELEGATED=, =TODELEGATE= (=ActionArea=) | autorisé, sans Child avec TodoKeyword (=RULE-AREA-ActionSansChildren=) ; les règles propres à chaque mot-clé (date, =TagActeur=) s'appliquent |
+| =SOMEDAY=                                              | *violation* : non engagé, à garder dans une liste à part |
+| =TODO=                                                 | *violation* : pas encore clarifié, il reste dans l'Inbox |
+| =DONE=                                                 | *violation* : un élément terminé doit être archivé ou supprimé |
+| =TOREVIEW=                                             | *violation*                                 |
+| =Heading= sans TodoKeyword (notes, regroupements)      | *violation*                                 |
 
 Portée :
 - la règle porte sur les =Children= *directs* ; sous un =PROJET=, ce sont les règles du projet qui s'appliquent ;

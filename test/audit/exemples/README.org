@@ -32,7 +32,8 @@ Déclarés dans [[file:allTag.csv][allTag.csv]] : =@MarieDupont=, =@AbdelhalimBE
 | Exemple | Règle | Ce que l'exemple vérifie | ok | ko |
 |---------+-------+--------------------------+----+----|
 | =AREA-01= | =RULE-AREA-ObjectifUniqueEnPremier= | Une AREA a un seul OBJECTIF, placé en premier enfant. | [[file:rule-AREA-01-ok.org][ok]] | [[file:rule-AREA-01-ko.org][ko]] |
-| =AREA-02= | =RULE-AREA-ChildrenAutorises= | Sous une AREA : seulement OBJECTIF, HABIT, AREA et PROJET. | [[file:rule-AREA-02-ok.org][ok]] | [[file:rule-AREA-02-ko.org][ko]] |
+| =AREA-02= | =RULE-AREA-ChildrenAutorises= | Sous une AREA : OBJECTIF, HABIT, AREA, PROJET, NEXT, WAITING, DELEGATED et TODELEGATE. | [[file:rule-AREA-02-ok.org][ok]] | [[file:rule-AREA-02-ko.org][ko]] |
+| =AREA-03= | =RULE-AREA-ActionSansChildren= | Une action directement sous une AREA n'a pas d'enfant avec TodoKeyword. | [[file:rule-AREA-03-ok.org][ok]] | [[file:rule-AREA-03-ko.org][ko]] |
 | =DELEGATED-01= | =RULE-DELEGATED-TagActeurUnique= | Une DELEGATED a exactement un TagActeur. | [[file:rule-DELEGATED-01-ok.org][ok]] | [[file:rule-DELEGATED-01-ko.org][ko]] |
 | =DELEGATED-02= | =RULE-DELEGATED-PlanificationObligatoire= | Une DELEGATED a une date. | [[file:rule-DELEGATED-02-ok.org][ok]] | [[file:rule-DELEGATED-02-ko.org][ko]] |
 | =DONE-01= | =RULE-DONE-AucuneRegle= | Un DONE n'a aucune règle. | [[file:rule-DONE-01-ok.org][ok]] | — |

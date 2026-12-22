@@ -21,7 +21,8 @@
 - [X] =RULE-PROJECT-Deadline= : implémentée (2026-12-06).
 - [X] =RULE-HABIT-ScheduledAvecRepetition= : =DEADLINE= avec répéteur accepté (2026-12-06).
 - [X] Conflit =RULE-AREA-TousTodoKeywordsAutorises= / =RULE-HABIT-AreaUniquementHabitAutorise= : tranché le 2026-12-06, remplacé par =RULE-AREA-ChildrenAutorises= (voir [[file:../contextes/coeur/audit-gtd.org][audit formel]]).
-- [X] =RULE-AREA-ChildrenAutorises= : implémentée (2026-12-06).
+- [X] =RULE-AREA-ChildrenAutorises= : implémentée (2026-12-06), élargie aux =ActionArea= le 2026-12-22 (ADR-0017).
+- [ ] Une =NEXT= hors projet (donc aussi une =ActionArea=), sans date ni priorité =[#A]= ou =[#B]=, n'apparaît dans aucun bloc des vues =ea=, =ep= et =et= (2026-12-22). Existait déjà pour l'Inbox ; à trancher.
 - [X] =ReglesAuditGTD-BasicRule.md= et =ReglesAuditGTD-Code.md= mis à jour (2026-12-06).
 - [X] ~gtd-audit-mode~ non activé : *décision* (2026-12-06), l'audit se lance à la demande avec ~M-x gtd-audit-buffer~.
 - [ ] Les types de tags =place=, =temps= et =context= sont définis mais ne sont utilisés par aucune règle. *Décision (2026-12-06)* : rien pour l'instant.
