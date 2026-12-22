@@ -143,6 +143,27 @@ n'est pas une action (passage par TOREVIEW avec C-c C-t), l'état est HABIT."
 (with-eval-after-load 'org-agenda
   (advice-add 'org-agenda-get-scheduled :filter-return #'schedweek--sans-weekend))
 
+;;;; Changer la date avec C-c C-s
+
+(defun schedweek--remettre-mot-cle ()
+  "Dans la planification de l'entrée au point, remplace SCHEDULED: par SCHEDWEEK:."
+  (save-excursion
+    (org-back-to-heading t)
+    (forward-line)
+    (when (re-search-forward "\\<SCHEDULED:" (line-end-position) t)
+      (replace-match schedweek-mot-cle t t)))
+  (schedweek-reporter-weekend))
+
+(defun schedweek--garder-mot-cle (fonction arg type &rest args)
+  "Autour de `org--deadline-or-schedule' : une ligne SCHEDWEEK le reste.
+Org écrit toujours SCHEDULED: ; il conserve le répéteur et propose l'heure actuelle à la saisie.
+Vaut aussi pour l'agenda et pour une région.  C-u C-c C-s supprime toujours la date."
+  (let ((schedweek (and (eq type 'scheduled) (schedweek--date))))
+    (prog1 (apply fonction arg type args)
+      (when (and schedweek (not (equal arg '(4))))
+        (schedweek--remettre-mot-cle)))))
+(advice-add 'org--deadline-or-schedule :around #'schedweek--garder-mot-cle)
+
 ;;;; Commande
 
 (defun schedweek ()
@@ -165,10 +186,7 @@ Remplace un SCHEDULED ou un SCHEDWEEK existant.  La ligne peut aussi être tapé
        (re-search-forward "\\<SCHEDULED: *<\\([^>]+\\)>" (line-end-position))
        (goto-char (match-end 1))
        (insert " +1d")
-       (beginning-of-line)
-       (search-forward "SCHEDULED:" (line-end-position))
-       (replace-match schedweek-mot-cle t t)
-       (schedweek-reporter-weekend)
+       (schedweek--remettre-mot-cle)
        (message "SCHEDWEEK : %s" (schedweek--date))))))
 
 (provide 'my-schedweek)
