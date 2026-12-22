@@ -61,7 +61,7 @@ Les règles pas encore codées (=RULE-PROJECT-Deadline=, =DEADLINE= avec répét
 | 1. Collecter | tâche → =TODO= ; réunion → =TOREVIEW= ; mails → =NEXT= ou =DELEGATED= | capture =t=, =n=, =T*=, =p=, =f=, =P*= (perso) ; =fab/trie-inbox-mail=  |
 | 2. Clarifier | chaque =TODO= / =TOREVIEW= devient une action, un projet, une référence, ou il est supprimé | DailyReview =D=, WeeklyReview =w=      |
 | 3. Organiser | ranger sous la bonne =AREA= / le bon =PROJET=, poser tags et dates | =MesProjets.txt=                                           |
-| 4. Revoir    | audit à la demande (=M-x gtd-audit-buffer=) ; revue quotidienne, par personne, hebdomadaire ; AuditIA | =*GTD-Error*=, vues =ew=, =M-a= / =M-A=     |
+| 4. Revoir    | audit à la demande (=M-x gtd-audit-buffer=) ; revue quotidienne, par personne, hebdomadaire ; AuditIA | =*GTD-Error*= (=n= / =p= : erreur suivante / précédente, ligne en surbrillance ; =r= : mettre à jour), vues =ew=, =M-a= / =M-A= |
 | 5. Agir      | choisir selon le contexte et la priorité                         | vues =ec= (actions du jour), =ea=, =ep=, =et= (Eisenhower), =ed= (détente)          |
 Graphique détaillé : [[file:docs/ddd/strategique/06-processus-gtd.org][processus GTD]].
 

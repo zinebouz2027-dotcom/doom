@@ -7,6 +7,7 @@ Les diagnostics sont affichés dans le buffer `*GTD-Error*`, avec pour chaque vi
 ## Format de sortie erreur
 chaque erreur est sous le format : 'lien dans le fichier|numéro erreur|explication'
 lorsque je navige dans ce buffer `*GTD-Error*`, visualise en surbrillance la ligne dans le fichier en erreur comme le fait F (Follow mode) dans org-agenda
+la touche `r` dans ce buffer relance `gtd-audit-buffer` sur le fichier audité pour mettre à jour les erreurs
 
 
 #### Générer un ZIP contenant

@@ -194,8 +194,28 @@
               (push (gtd-audit--issue node "RULE-TOREVIEW-DateReview" "Date hors semaine") issues))))))
       (nreverse issues))))
 
+;; Surbrillance de la ligne source de la violation au point.
+(defface gtd-audit-ligne-source '((t :inherit highlight :extend t))
+  "Ligne en erreur, montrée dans le fichier source depuis *GTD-Error*.")
+(defvar gtd-audit--overlay nil "Surbrillance courante (une seule à la fois).")
+(defun gtd-audit--unhighlight ()
+  "Retire la surbrillance de la ligne source."
+  (when (overlayp gtd-audit--overlay) (delete-overlay gtd-audit--overlay))
+  (setq gtd-audit--overlay nil))
+(defun gtd-audit--highlight (marker)
+  "Met en surbrillance la ligne de MARKER, sans modifier le fichier."
+  (gtd-audit--unhighlight)
+  (with-current-buffer (marker-buffer marker)
+    (save-excursion
+      (goto-char marker)
+      (setq gtd-audit--overlay
+            (make-overlay (line-beginning-position) (line-beginning-position 2)))
+      (overlay-put gtd-audit--overlay 'face 'gtd-audit-ligne-source))))
+
 ;; Clickable Org-style links are buttons carrying source markers.
 (defun gtd-audit--visit (button)
+  (gtd-audit--unhighlight)
+  (setq gtd-audit--last-target nil)     ; surbrillance de nouveau au retour
   (let ((marker (button-get button 'gtd-target)))
     (when (and (markerp marker) (marker-buffer marker))
       (pop-to-buffer (marker-buffer marker))
@@ -204,10 +224,14 @@
       (recenter))))
 (defun gtd-audit--render (issues source)
   (let ((buffer (get-buffer-create "*GTD-Error*")))
+    (gtd-audit--unhighlight)
     (with-current-buffer buffer
+      ;; Activer le mode d'abord : il efface les variables locales du buffer.
+      (unless (derived-mode-p 'gtd-audit-error-mode) (gtd-audit-error-mode))
       (let ((inhibit-read-only t))
         (erase-buffer)
-        (setq-local gtd-audit--source-buffer source)
+        (setq-local gtd-audit--source-buffer source
+                    gtd-audit--last-target nil)
         (when gtd-audit--csv-error (insert "CONFIG|CSV|" gtd-audit--csv-error "\n"))
         (dolist (issue issues)
           (pcase-let ((`(,marker ,rule ,message) issue))
@@ -223,7 +247,6 @@
                                 'action #'gtd-audit--visit 'follow-link t
                                 'gtd-target marker))))
         (unless (or issues gtd-audit--csv-error) (insert "Aucune violation detectee.\n"))
-        (gtd-audit-error-mode)
         (goto-char (point-min))))
     buffer))
 
@@ -233,9 +256,13 @@
     (let* ((button (or (button-at (point))
                        (save-excursion (beginning-of-line) (button-at (point)))))
            (target (and button (button-get button 'gtd-target))))
+      (unless target
+        (gtd-audit--unhighlight)
+        (setq gtd-audit--last-target nil))
       (when (and (markerp target) (marker-buffer target)
                  (not (equal target gtd-audit--last-target)))
         (setq gtd-audit--last-target target)
+        (gtd-audit--highlight target)
         (let ((window (display-buffer (marker-buffer target)
                                       '(display-buffer-reuse-window display-buffer-pop-up-window))))
           (when (window-live-p window)
@@ -248,7 +275,30 @@
   (interactive)
   (setq gtd-audit--follow-enabled (not gtd-audit--follow-enabled))
   (message "GTD follow: %s" (if gtd-audit--follow-enabled "ON" "OFF"))
+  (gtd-audit--unhighlight)
+  (setq gtd-audit--last-target nil)
   (when gtd-audit--follow-enabled (gtd-audit--follow)))
+(defun gtd-audit-refresh ()
+  "Relance `gtd-audit-buffer' sur le fichier audité et met à jour *GTD-Error*.
+Le curseur reste sur la même ligne, ou sur la dernière si la liste a raccourci."
+  (interactive)
+  (unless (derived-mode-p 'gtd-audit-error-mode)
+    (user-error "À lancer depuis *GTD-Error*"))
+  (unless (buffer-live-p gtd-audit--source-buffer)
+    (user-error "Le fichier audité est fermé : rouvre-le et relance M-x gtd-audit-buffer"))
+  (let* ((ligne (line-number-at-pos))
+         (violations (with-current-buffer gtd-audit--source-buffer (gtd-audit-buffer))))
+    (goto-char (point-min))
+    (forward-line (1- ligne))
+    (when (and (eobp) (not (bobp))) (forward-line -1))
+    (gtd-audit--follow)
+    (message "Audit mis à jour : %d violation(s)" (length violations))))
+(defun gtd-audit-quit ()
+  "Ferme *GTD-Error* et retire la surbrillance."
+  (interactive)
+  (gtd-audit--unhighlight)
+  (setq gtd-audit--last-target nil)
+  (quit-window))
 (defun gtd-audit-next-error ()
   (interactive)
   (forward-line 1)
@@ -266,10 +316,13 @@
     (define-key map (kbd "n") #'gtd-audit-next-error)
     (define-key map (kbd "p") #'gtd-audit-previous-error)
     (define-key map (kbd "f") #'gtd-audit-toggle-follow)
+    (define-key map (kbd "r") #'gtd-audit-refresh)
+    (define-key map (kbd "q") #'gtd-audit-quit)
     (define-key map (kbd "RET") #'push-button)
     map))
 (define-derived-mode gtd-audit-error-mode special-mode "GTD-Error"
-  "Errors with org-agenda-like follow. n/p move; f toggles follow; RET visits."
+  "Errors with org-agenda-like follow. n/p move; f toggles follow; r refreshes; RET visits; q quits."
+  (add-hook 'kill-buffer-hook #'gtd-audit--unhighlight nil t)
   (add-hook 'post-command-hook #'gtd-audit--follow nil t))
 
 (defun gtd-audit-buffer ()

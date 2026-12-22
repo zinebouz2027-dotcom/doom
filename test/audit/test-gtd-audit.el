@@ -154,6 +154,97 @@ Pourquoi  : le rapport doit être lisible et naviguable comme l'agenda."
      (with-current-buffer "*GTD-Error*"
        (should (string-match-p "Aucune violation" (buffer-string)))))))
 
+;;;; Navigation dans *GTD-Error* : surbrillance et mise à jour
+
+(defun test-gtd-ligne-surlignee ()
+  "Texte de la ligne source en surbrillance, ou nil."
+  (when (and (overlayp gtd-audit--overlay) (overlay-buffer gtd-audit--overlay))
+    (with-current-buffer (overlay-buffer gtd-audit--overlay)
+      (string-trim (buffer-substring-no-properties (overlay-start gtd-audit--overlay)
+                                                   (overlay-end gtd-audit--overlay))))))
+
+(defmacro with-gtd-error (contenu &rest corps)
+  "Audite CONTENU, puis évalue CORPS dans *GTD-Error* affiché ; `source' = buffer audité."
+  (declare (indent 1))
+  `(with-gtd
+    (with-org-buffer ,contenu
+      (let ((source (current-buffer)))
+        (ignore source)
+        (save-window-excursion
+          (gtd-audit-buffer)
+          (switch-to-buffer "*GTD-Error*")
+          (unwind-protect (progn ,@corps)
+            (when (get-buffer "*GTD-Error*") (kill-buffer "*GTD-Error*"))))))))
+
+(defun test-gtd-deux-erreurs ()
+  (let ((date (concat "SCHEDULED: " (test-date 10) "\n")))
+    (concat "* TODO un\n" date "* TODO deux\n" date)))
+
+(ert-deftest gtd-audit/surbrillance-de-la-ligne-source ()
+  "Objectif : surbrillance de la ligne en erreur dans le fichier source.
+Attendu   : elle suit n et p, une seule ligne à la fois ; f la coupe puis la remet ; q, RET et la
+            fermeture du buffer la retirent ; le fichier n'est pas modifié.
+Pourquoi  : voir tout de suite quelle ligne corriger, sans laisser de trace."
+  (with-gtd-error (test-gtd-deux-erreurs)
+    (with-current-buffer source (set-buffer-modified-p nil))
+    (run-hooks 'post-command-hook)
+    (should (equal "* TODO un" (test-gtd-ligne-surlignee)))
+    (gtd-audit-next-error)
+    (should (equal "* TODO deux" (test-gtd-ligne-surlignee)))
+    (gtd-audit-previous-error)
+    (should (equal "* TODO un" (test-gtd-ligne-surlignee)))
+    (with-current-buffer source
+      (should (= 1 (length (seq-filter (lambda (o) (eq (overlay-get o 'face) 'gtd-audit-ligne-source))
+                                       (overlays-in (point-min) (point-max))))))
+      (should-not (buffer-modified-p)))
+    (gtd-audit-toggle-follow)
+    (should-not (test-gtd-ligne-surlignee))
+    (gtd-audit-toggle-follow)
+    (should (equal "* TODO un" (test-gtd-ligne-surlignee)))
+    (save-window-excursion (gtd-audit-quit))
+    (should-not (test-gtd-ligne-surlignee))
+    (gtd-audit--follow)
+    (save-window-excursion (push-button))
+    (should-not (test-gtd-ligne-surlignee))
+    ;; Retour dans *GTD-Error* sur la même erreur : la surbrillance revient.
+    (with-current-buffer "*GTD-Error*" (gtd-audit--follow))
+    (should (equal "* TODO un" (test-gtd-ligne-surlignee)))
+    (kill-buffer "*GTD-Error*")
+    (should-not (test-gtd-ligne-surlignee))))
+
+(ert-deftest gtd-audit/r-met-a-jour-les-erreurs ()
+  "Objectif : la touche r relance l'audit du fichier source.
+Attendu   : une erreur corrigée (même non enregistrée) disparaît ; le curseur et la surbrillance passent à
+            l'erreur restante ; à la fin « Aucune violation » ; le suivi coupé par f reste coupé.
+Pourquoi  : corriger puis vérifier sans quitter *GTD-Error*."
+  (with-gtd-error (test-gtd-deux-erreurs)
+    (should (eq (key-binding (kbd "r")) 'gtd-audit-refresh))
+    (gtd-audit-next-error)
+    (with-current-buffer source
+      (goto-char (point-min)) (search-forward "* TODO deux") (replace-match "* SOMEDAY deux" t)
+      (forward-line 1) (delete-region (point) (point-max)))
+    (call-interactively #'gtd-audit-refresh)
+    (should (equal (buffer-name) "*GTD-Error*"))
+    (should (= 1 (count-lines (point-min) (point-max))))
+    (should (equal "* TODO un" (test-gtd-ligne-surlignee)))
+    (gtd-audit-toggle-follow)
+    (with-current-buffer source (erase-buffer) (insert "* Note\n"))
+    (gtd-audit-refresh)
+    (should (string-match-p "Aucune violation" (buffer-string)))
+    (should-not gtd-audit--follow-enabled)
+    (should-not (test-gtd-ligne-surlignee))))
+
+(ert-deftest gtd-audit/r-fichier-ferme ()
+  "Objectif : r alors que le fichier audité est fermé.
+Attendu   : erreur utilisateur, liste conservée.
+Pourquoi  : un message clair vaut mieux qu'une erreur interne."
+  (with-gtd-error (test-gtd-deux-erreurs)
+    (let ((ferme (generate-new-buffer "ferme")))
+      (kill-buffer ferme)
+      (setq-local gtd-audit--source-buffer ferme)
+      (should-error (gtd-audit-refresh) :type 'user-error)
+      (should (= 2 (count-lines (point-min) (point-max)))))))
+
 (ert-deftest gtd-audit/refuse-hors-org ()
   "Objectif : audit lancé hors d'un buffer Org.
 Attendu   : erreur utilisateur.
