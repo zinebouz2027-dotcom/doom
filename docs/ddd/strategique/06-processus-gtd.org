@@ -83,9 +83,10 @@ Chaque étape GTD est représentée par une boîte qui indique les =TodoKeyword=
 * 1. Collecter
 | Source              | Commande                        | Résultat                                      | Contexte borné     |
 |---------------------+---------------------------------+-----------------------------------------------+--------------------|
-| Idée, tâche         | capture =t=                     | =TODO= dans Inbox (=AClasser.txt=)            | Capture            |
+| Idée, tâche         | capture =t=                     | =TODO= dans Inbox (=Tmp/AClasser.txt=)        | Capture            |
 | Action déjà claire  | capture =n=                     | =NEXT= dans Inbox                             | Capture            |
 | Réunion, point      | capture =T*=, =p=, =f=          | =TOREVIEW [date]…= dans le Journal, pointé    | Capture            |
+| Tâche, action ou réunion personnelle | capture =Pt=, =Pn=, =Pj=, =Pp= | comme =t=, =n=, =j=, =p=, dans =Tmp/PersoAClasser.txt= et =Tmp/PersoJournal.txt= (=@P=) | Capture |
 | Mails Outlook       | export puis ~fab/trie-inbox-mail~ | =NEXT= ou =DELEGATED= tagués (pas encore datés) | Ingestion InboxMail |
 Règle : *tout ce qui est capturé est à clarifier*. Un =TODO= ne porte pas de date (=RULE-TODO-Planification=).
 
@@ -135,14 +136,15 @@ Transitions *déduites* (le code ne définit pas =org-todo-keywords= ; les état
 | Rituel             | Déclencheur              | Outils                                                    | Ce qu'il contrôle                                 |
 |--------------------+--------------------------+-----------------------------------------------------------+---------------------------------------------------|
 | Audit formel       | à la demande (=M-x gtd-audit-buffer=) | =*GTD-Error*= (=n=, =p=, =f=, =RET=)                      | forme : règles =RULE-…=                           |
-| Revue quotidienne  | chaque jour (10-15 min)  | capture =D=, vues =ea=, =ep=, =et=                        | agenda, NEXT du jour, 1 à 3 actions clés          |
+| Revue quotidienne  | chaque jour (10-15 min)  | capture =D= (=PD= en perso), vues =ec=, =ea=, =ep=, =et=  | agenda, NEXT du jour, 1 à 3 actions clés          |
 | Revue par acteur   | un point avec une personne | =M-a= (vue), =M-A= (copie + =REVU=)                     | tout ce qui concerne =@Nom= et =Nom=              |
-| Revue hebdomadaire | chaque semaine (45-90 min) | capture =w=, vue =ew= (TOREVIEW, @ATrier, D non datés, échéances) | inbox vides, projets, délégations, horizon |
+| Revue hebdomadaire | chaque semaine (45-90 min) | capture =w= (=Pw= en perso), vue =ew= (TOREVIEW, @ATrier, D non datés, échéances) | inbox vides, projets, délégations, horizon |
 | Audit IA           | après la revue hebdomadaire | =WeeklyReview-AAAA-Www.org=                            | sens : [[file:../contextes/coeur/revue-critique-ia.org][revue critique]] |
 Invariant de rythme : un =TOREVIEW= daté d'une semaine passée est une violation
 (=RULE-TOREVIEW-DateReview=). Les notes de réunion doivent donc être clarifiées *dans la semaine*.
 
 * 5. Agir
+- Choix du jour : les =ActionDuJour= marquées =[#A]=, sans date ou à =DateEchue= (vue =ec=, INV-PIL-9).
 - Choix par contexte : =@P= / =@T= (vues =ep= / =et=), détente par durée (vue =ed=).
 - Choix par priorité : matrice d'Eisenhower (projets A+B, puis NEXT/DELEGATED A, B, puis projets C, puis les dates échues).
 - Le temps est pointé automatiquement à la capture des points et des revues (=:clock-in t=, =:clock-keep t=).
