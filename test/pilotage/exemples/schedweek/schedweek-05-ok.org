@@ -1,0 +1,11 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : SCHEDWEEK avant le tiroir de propriétés.
+# ATTENDU    : aucune violation
+# APRES-DONE : SCHEDWEEK: <2026-12-28 Mon +1d>
+# POURQUOI   : C'est l'ordre voulu par Org ; l'ID de l'action reste lisible.
+
+* HABIT Relire les alertes
+SCHEDWEEK: <2026-12-25 Fri +1d>
+:PROPERTIES:
+:ID: exemple-05
+:END:

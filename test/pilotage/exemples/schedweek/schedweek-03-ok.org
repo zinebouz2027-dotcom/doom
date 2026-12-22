@@ -1,0 +1,8 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : L'heure est conservée.
+# ATTENDU    : aucune violation
+# APRES-DONE : SCHEDWEEK: <2026-12-28 Mon 09:00 +1d>
+# POURQUOI   : Le créneau de 9 h ne doit pas être perdu.
+
+* HABIT Relire les alertes
+SCHEDWEEK: <2026-12-25 Fri 09:00 +1d>

@@ -152,7 +152,7 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | Sous-domaine        | Tests | Fichiers d'exemple |
 |---------------------+-------+--------------------|
 | audit               |    28 |                 50 |
-| pilotage            |    45 |                  5 |
+| pilotage            |    48 |                 16 |
 | capture             |    30 |                 15 |
 | ingestion           |    13 |                 15 |
 | environnement       |    16 |                  2 |
@@ -161,4 +161,4 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | connaissance        |     2 |                  1 |
 | poste-de-travail    |    31 |                  7 |
 | mcp                 |    55 |                  9 |
-| *Total*             |   245 |                108 |
+| *Total*             |   248 |                119 |

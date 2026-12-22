@@ -1,0 +1,7 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : SCHEDWEEK sans répéteur.
+# ATTENDU    : RULE-HABIT-ScheduledAvecRepetition
+# POURQUOI   : Il manque +1d : l'action ne se répéterait pas.
+
+* HABIT Relire les alertes
+SCHEDWEEK: <2026-12-22 Tue>

@@ -1,0 +1,8 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# OBJECTIF   : En semaine, la date avance d'un jour.
+# ATTENDU    : aucune violation
+# APRES-DONE : SCHEDWEEK: <2026-12-23 Wed +1d>
+# POURQUOI   : Mardi → mercredi : rien à sauter.
+
+* HABIT Relire les alertes
+SCHEDWEEK: <2026-12-22 Tue +1d>

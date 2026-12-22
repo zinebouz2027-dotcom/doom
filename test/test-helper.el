@@ -59,7 +59,7 @@
   (test-load-module m))
 (require 'org-drill)
 (dolist (m '("environnement/my-org-late" "capture/my-capture"
-             "pilotage/my-agenda-tag" "pilotage/my-schedweek" "versionnement/my-autocommit"
+             "pilotage/my-agenda-tag" "versionnement/my-autocommit"
              "audit/gtd-audit" "ingestion/inbox-mail"))
   (test-load-module m))
 ;; Couche MCP : avec le bouchon test/stubs/mcp-server-lib.el, sauf si le test

@@ -42,7 +42,7 @@ SCHEDWEEK: <2026-12-25 ven. +1d>
   - =C-c C-s= la remplace par un =SCHEDULED= ; =C-u C-c C-s= la supprime.
   - Les jours fériés ne sont pas gérés.
   - Ce mot-clé n'existe pas dans Org : =my-schedweek.el= complète ses motifs internes. Sans ce module (autre application, autre poste), la ligne n'est plus une planification.
-  - Exemples : =test/pilotage/exemples/schedweek.org=.
+  - Exemples ok / ko : [[file:../../../../test/pilotage/exemples/schedweek/README.org][test/pilotage/exemples/schedweek/]] ; dates après =DONE= : =test/pilotage/exemples/schedweek.org=.
 - Horizon :: ~my/agenda-date~ N = dimanche de la =SemaineCourante= + N semaines.
 
 ** Catalogue des vues

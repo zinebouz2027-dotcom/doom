@@ -1,5 +1,6 @@
 ;;; test-my-schedweek.el -*- lexical-binding: t; -*-
 (require 'test-helper)
+(unless (featurep 'my-schedweek) (test-load-module "pilotage/my-schedweek"))
 
 (defconst test-sw-todo "#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE\n")
 

@@ -59,6 +59,7 @@ Dans un tableau de réglages : ={{USER}}=, ={{GTD}}=, ={{ORG}}=, ={{TMP}}= = dos
 |------------------+----------------------------------------------+-------------------------------------------------------------------|
 | audit            | [[file:audit/exemples/README.org][audit/exemples/]]       | un exemple ok et ko par règle de l'AuditFormel (48 fichiers)      |
 | pilotage         | [[file:pilotage/exemples/][pilotage/exemples/]]   | BilanProjet, état des actions, priorités, masquage, REVU, vues    |
+| pilotage (SCHEDWEEK) | [[file:pilotage/exemples/schedweek/README.org][pilotage/exemples/schedweek/]] | 5 lignes SCHEDWEEK bien écrites (ok) et 5 mal écrites (ko) |
 | ingestion        | [[file:ingestion/exemples/][ingestion/exemples/]] | 7 cas de tri de l'InboxMail (entrée / attendu)                    |
 | capture          | [[file:capture/exemples/][capture/exemples/]]     | modèles de capture, M-p, préparation du Journal, capture MCP      |
 | environnement    | [[file:environnement/exemples/][environnement/exemples/]] | 6 profils (Windows / Linux, perso / travail, WHITE, RO), réglages |
