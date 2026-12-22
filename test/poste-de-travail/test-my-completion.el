@@ -158,3 +158,26 @@ Pourquoi  : complétion réelle dans un buffer."
       (my/completer-mot-gtd)
       (should (equal (buffer-string) "Bibliothèque")))))
 
+(ert-deftest my-completion/m-slash-defile-dans-la-liste ()
+  "Objectif : M-/ quand une liste de complétion est ouverte (tableau « defilement »).
+Attendu   : liste des mots GTD → mot suivant (corfu-next) ; autre liste ou aucune
+            liste → M-/ garde sa commande globale.
+Pourquoi  : sinon M-/ rouvre la liste sans jamais sélectionner de mot."
+  (require 'corfu)                         ; bouchon test/stubs/corfu.el
+  (with-roamnotes
+    (let ((lignes (test-exemple-table
+                   (expand-file-name "completion.org" (test-exemple-dir "poste-de-travail"))
+                   "defilement"))
+          (mots (my/completion-mots)))
+      (should lignes)
+      (dolist (l lignes)
+        (ert-info ((format "%S" l))
+          (let* ((liste (car l))
+                 (completion-in-region-mode (not (equal liste "aucune")))
+                 (completion-in-region--data
+                  (pcase liste
+                    ("mots GTD" (list 1 1 mots nil))
+                    ("autre source" (list 1 1 '("prologue" "propos") nil)))))
+            (should (eq (intern (nth 1 l))
+                        (or (lookup-key corfu-map (kbd "M-/"))
+                            (global-key-binding (kbd "M-/")))))))))))
