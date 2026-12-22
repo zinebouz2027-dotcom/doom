@@ -142,17 +142,67 @@ PROJET : masqué si toutes ses actions sont datées dans le futur."
 
 ;;;; Actions du jour
 
+(defconst my/agenda-actions-du-jour-ordre
+  '("NEXT" "TODELEGATE" "HABIT" "WAITING" "DELEGATED")
+  "Ordre d'affichage des types d'action dans « Actions du jour ».")
+
+(defun my/agenda--sans-arbre-de-dates (chemin)
+  "CHEMIN (titres, du plus haut au plus proche) sans l'arbre de dates du Journal.
+Retire en tête « Journal », l'année, puis le mois, la semaine et le jour.
+Un chemin qui ne commence pas par un tel arbre est renvoyé tel quel."
+  (let ((reste (if (equal (car chemin) "Journal") (cdr chemin) chemin)))
+    (if (not (and reste (string-match-p "\\`[0-9]\\{4\\}\\'" (car reste))))
+        chemin
+      (setq reste (cdr reste))
+      (while (and reste
+                  (string-match-p "\\`[0-9]\\{4\\}-\\(?:W[0-9]\\{2\\}\\|[0-9]\\{2\\}\\(?:-[0-9]\\{2\\}\\)? [^ ]+\\)\\'"
+                                  (car reste)))
+        (setq reste (cdr reste)))
+      reste)))
+
+(defun my/agenda--ligne-action-du-jour (ligne)
+  "LIGNE d'agenda réécrite : « TYPE titre :tags: (parent < grand-parent) ».
+La marque [#A] est retirée de l'affichage (toutes les lignes l'ont)."
+  (let* ((marqueur (get-text-property 0 'org-marker ligne))
+         (niveaux (and marqueur (marker-buffer marqueur)
+                       (with-current-buffer (marker-buffer marqueur)
+                         (org-with-wide-buffer
+                          (goto-char marqueur)
+                          (reverse (my/agenda--sans-arbre-de-dates
+                                    (org-get-outline-path))))))))
+    (when (string-match "\\[#A\\] *" ligne)
+      (setq ligne (concat (substring ligne 0 (match-beginning 0))
+                          (substring ligne (match-end 0)))))
+    ;; Org aligne les tags à droite : les ramener juste après le titre.
+    (when (string-match "[ \t]+\\(:[[:alnum:]_@#%:]+:\\)[ \t]*\\'" ligne)
+      (setq ligne (concat (substring ligne 0 (match-beginning 0)) " "
+                          (substring ligne (match-beginning 1) (match-end 1)))))
+    (if niveaux
+        (concat ligne " (" (string-join niveaux " < ") ")")
+      ligne)))
+
+(defun my/agenda--comparer-types (a b)
+  "Compare les lignes A et B selon `my/agenda-actions-du-jour-ordre'."
+  (let* ((rang (lambda (l) (or (seq-position my/agenda-actions-du-jour-ordre
+                                             (get-text-property 0 'todo-state l))
+                               (length my/agenda-actions-du-jour-ordre))))
+         (ra (funcall rang a)) (rb (funcall rang b)))
+    (cond ((< ra rb) -1) ((> ra rb) 1))))
+
 (defun my/agenda--bloc-actions-du-jour ()
   "Bloc `tags-todo' des actions du jour, détente comprise.
 Une action du jour porte elle-même la priorité [#A] (celle de son PROJET ne
 compte pas) et n'est pas datée uniquement dans le futur (voir
-`my/agenda-skip-actions-futures')."
+`my/agenda-skip-actions-futures').
+Affichage (INV-PIL-10) : voir `my/agenda--ligne-action-du-jour'."
   `(tags-todo ,(concat "+PRIORITY=\"A\"/!"
                        (string-join my/agenda--etats-actions "|"))
     ((org-agenda-overriding-header "Actions du jour (#A)")
-     (org-agenda-prefix-format "%b")
+     (org-agenda-prefix-format "")
      (org-agenda-skip-function '(my/agenda-skip-actions-futures))
-     (org-agenda-sorting-strategy '(category-keep)))))
+     (org-agenda-before-sorting-filter-function 'my/agenda--ligne-action-du-jour)
+     (org-agenda-cmp-user-defined 'my/agenda--comparer-types)
+     (org-agenda-sorting-strategy '(user-defined-up category-keep)))))
 
 ;;;; Projets : couleur selon l'état de leurs actions
 (defface my/agenda-projet-actif '((t :inherit success))
@@ -250,7 +300,8 @@ Seules comptent les actions dont ce PROJET est le parent le plus proche
         ("ea" "Eisenhower matrix all"       ,(my/agenda-eisenhower-blocks 'A) nil)
         ("et" "Eisenhower matrix Travail"   ,(my/agenda-eisenhower-blocks 'T) nil)
 
-        ("ec" "Actions du jour (#A)" (,(my/agenda--bloc-actions-du-jour)) nil)
+        ("ec" "Actions du jour (#A)" (,(my/agenda--bloc-actions-du-jour))
+         ((org-agenda-tags-column 0)))   ; tags juste après le titre
 
         ("ew" "Weekly review"
          (,(my/agenda--bloc "&+TOREVIEW")

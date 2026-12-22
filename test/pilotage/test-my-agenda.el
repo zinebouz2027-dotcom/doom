@@ -208,9 +208,67 @@ Pourquoi  : savoir quoi faire aujourd'hui, sans rien d'autre à l'écran."
           (let ((lignes (split-string (buffer-substring-no-properties (point-min) (point-max))
                                       "\n" t)))
             (should (equal "Actions du jour (#A)" (car lignes)))
-            (should (equal '("sans date" "en retard" "échéance du jour" "habitude" "hors projet" "détente")
-                           (mapcar (lambda (l) (and (string-match "\\[#A\\] Oui \\(.*?\\) *\\(?::@Detente:\\)?\\'" l)
-                                                    (match-string 1 l)))
-                                   (cdr lignes))))))
+            (should (equal '("NEXT Oui sans date (Projet C)"
+                             "NEXT Oui en retard (Projet C)"
+                             "NEXT Oui hors projet"
+                             "NEXT Oui détente :@Detente:"
+                             "HABIT Oui habitude (Projet C)"
+                             "WAITING Oui échéance du jour (Projet C)")
+                           (cdr lignes)))))
       (when (get-file-buffer src) (kill-buffer (get-file-buffer src)))
       (delete-directory dir t))))
+
+(ert-deftest my-agenda/ec-affichage ()
+  "Objectif : affichage de la vue ec (INV-PIL-10).
+Attendu   : TYPE titre :tags: (parent < grand-parent) ; ni [#A], ni arbre de dates ; tri par type ;
+            fichier Org inchangé.
+Pourquoi  : lire d'abord l'action, puis d'où elle vient."
+  (let* ((dir (make-temp-file "agenda-ec-" t))
+         (contenu (concat "#+TODO: AREA PROJET NEXT WAITING DELEGATED TODELEGATE HABIT | DONE\n"
+                          "* AREA Prévention\n"
+                          "** DELEGATED [#A] Réserver la salle :@Lea:\n"
+                          "** PROJET [#B] Fiche d'entreprise\n"
+                          "*** WAITING [#A] Recevoir le plan :@Bob:\n"
+                          "*** HABIT [#A] Relire\n"
+                          "*** TODELEGATE [#A] Imprimer\n"
+                          "*** NEXT [#A] Appeler\n"
+                          "* Journal\n** 2026\n*** 2026-W52\n**** 2026-12-22 Tuesday\n"
+                          "***** Revue\n****** NEXT [#A] Marcher\n"
+                          "* 2026\n** 2026-12 December\n*** 2026-12-22 Tuesday\n**** NEXT [#A] Noter\n"))
+         (src (test-write-file dir "src.org" contenu))
+         (org-agenda-files (list src))
+         (org-agenda-window-setup 'current-window)
+         (org-agenda-sticky nil))
+    (unwind-protect
+        (save-window-excursion
+          (org-agenda nil "ec")
+          (should (equal '("NEXT Appeler (Fiche d'entreprise < Prévention)"
+                           "NEXT Marcher (Revue)"
+                           "NEXT Noter"
+                           "TODELEGATE Imprimer (Fiche d'entreprise < Prévention)"
+                           "HABIT Relire (Fiche d'entreprise < Prévention)"
+                           "WAITING Recevoir le plan :@Bob: (Fiche d'entreprise < Prévention)"
+                           "DELEGATED Réserver la salle :@Lea: (Prévention)")
+                         (cdr (split-string (buffer-substring-no-properties (point-min) (point-max))
+                                            "\n" t))))
+          (should (equal contenu (with-current-buffer (get-file-buffer src) (buffer-string)))))
+      (when (get-file-buffer src) (kill-buffer (get-file-buffer src)))
+      (delete-directory dir t))))
+
+(ert-deftest my-agenda/ec-ordre-couvre-tous-les-types ()
+  "Objectif : ordre des types d'action de la vue ec.
+Attendu   : exactement les HeadingSuivi du noyau partagé.
+Pourquoi  : un type oublié serait rangé à la fin sans prévenir."
+  (should (equal (sort (copy-sequence my/agenda-actions-du-jour-ordre) #'string<)
+                 (sort (copy-sequence my/agenda--etats-actions) #'string<))))
+
+(ert-deftest my-agenda/sans-arbre-de-dates ()
+  "Objectif : retrait de l'arbre de dates du Journal.
+Attendu   : seulement en tête du chemin ; un projet nommé « Journal » ou « 2026-12 Budget » est gardé.
+Pourquoi  : ne jamais cacher un vrai projet."
+  (dolist (c '((("Journal" "2026" "2026-W52" "2026-12-22 Tuesday" "Revue") . ("Revue"))
+               (("2026" "2026-12 December" "2026-12-22 Tuesday") . nil)
+               (("Journal" "Idées") . ("Journal" "Idées"))
+               (("Travail" "2026" "2026-12 Budget") . ("Travail" "2026" "2026-12 Budget"))
+               (nil . nil)))
+    (should (equal (cdr c) (my/agenda--sans-arbre-de-dates (car c))))))
