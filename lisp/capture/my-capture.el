@@ -154,6 +154,7 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
 *** NEXT Vérifier qu’une Next Action claire existe pour chaque projet
 *** NEXT Identifier les projets bloqués ou en attente
 *** NEXT Fermer les projets terminés ou obsolètes
+*** NEXT Regrouper en PROJET les actions d’une même AREA qui visent le même résultat
 ** Revue des listes clés
 *** NEXT Waiting For
 *** NEXT Someday / Maybe

@@ -1,0 +1,12 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-AREA-ActionSansChildren
+# OBJECTIF : Une action sous une AREA découpée en étapes est signalée.
+# ATTENDU  : RULE-AREA-ActionSansChildren
+# POURQUOI : La NEXT contient deux autres actions : c'est un PROJET déguisé.
+
+* AREA Santé
+** OBJECTIF Rester en forme
+Courir trois fois par semaine.
+** NEXT Organiser le bilan de santé
+*** NEXT Prendre rendez-vous chez le médecin
+*** NEXT Préparer la liste des questions

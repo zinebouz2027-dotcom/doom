@@ -68,7 +68,7 @@ l'agent peut seulement *proposer* un statut (« à confirmer »).
 | =HABIT=      | 01 comportement récurrent, pas un résultat fini                                             |
 | Inbox        | 01 ne contient que des éléments à clarifier, pas d'anciens engagements                      |
 Analyses supplémentaires :
-- *cohérence verticale* : AREA → OBJECTIF → PROJET → action ;
+- *cohérence verticale* : AREA → OBJECTIF → PROJET → action, et projets cachés parmi les =ActionArea= d'une même AREA ;
 - *analyse transversale* : dispersion, cohérence, priorisation, charge, dépendances, redondance, obsolescence, facilité des revues ;
 - *dette organisationnelle*, avec la question obligatoire : « qu'est-ce qui cassera en premier dans dix ans ? ».
 

@@ -294,3 +294,12 @@ Pourquoi  : l'audit est à la demande, sans rappel il serait oublié."
     (dolist (k '("D" "PD"))
       (should-not (string-match-p "gtd-audit" (nth 4 (assoc k org-capture-templates)))))
     (should (commandp 'gtd-audit-buffer))))
+
+(ert-deftest my-capture/actions-area-dans-la-weekly ()
+  "Objectif : recherche des projets cachés sous une AREA (INV-CAP-5).
+Attendu   : une action NEXT « Regrouper en PROJET » dans w et Pw, sous « Revue complète des projets ».
+Pourquoi  : l'audit ne voit pas que plusieurs actions isolées visent le même résultat."
+  (dolist (k '("w" "Pw"))
+    (should (string-match-p
+             "^\\*\\* Revue complète des projets\n\\(?:\\*\\*\\* .*\n\\)*\\*\\*\\* NEXT Regrouper en PROJET"
+             (nth 4 (assoc k org-capture-templates))))))

@@ -39,7 +39,7 @@ ce registre dit *pourquoi il est ainsi*.
 | 0003 | 2026-12-05 | Code rangé par sous-domaine, avec un noyau partagé        | Acceptée |
 | 0004 | 2026-12-05 | Couche MCP : un serveur par contexte, écriture isolée     | Acceptée |
 | 0005 | 2026-12-06 | Une ligne =#+TODO:= par fichier GTD                       | Acceptée |
-| 0006 | 2026-12-06 | =Children= autorisés sous une =AREA=                      | Acceptée |
+| 0006 | 2026-12-06 | =Children= autorisés sous une =AREA=                      | Remplacée par ADR-0017 |
 | 0007 | 2026-12-06 | AuditFormel à la demande                                  | Acceptée |
 | 0008 | 2026-12-06 | Commit git asynchrone à la sauvegarde                     | Acceptée |
 | 0009 | 2026-12-06 | Tests par l'exemple, lisibles sans Lisp                   | Acceptée |
@@ -50,6 +50,7 @@ ce registre dit *pourquoi il est ainsi*.
 | 0014 | 2026-12-22 | Décisions consignées dans un fichier ADR unique           | Acceptée |
 | 0015 | 2026-12-22 | Consignes de travail pour Claude dans =CLAUDE.md=         | Acceptée |
 | 0016 | 2026-12-22 | =SCHEDWEEK:= comme mot-clé de planification               | Acceptée |
+| 0017 | 2026-12-22 | Actions isolées directement sous une =AREA=               | Acceptée |
 
 Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les PR et la documentation.
 
@@ -96,7 +97,7 @@ Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les 
 
 ** ADR-0006 — =Children= autorisés sous une =AREA=
 - Date :: 2026-12-06
-- Statut :: Acceptée
+- Statut :: Remplacée par ADR-0017
 - Source :: PR n° 8 et 9, [[file:../contextes/coeur/audit-gtd.org][audit formel]]
 - Contexte :: deux règles se contredisaient : « tous les TodoKeyword » et « seulement l'OBJECTIF et des HABIT ».
 - Décision :: =RULE-AREA-ChildrenAutorises= les remplace : seulement =OBJECTIF= (en premier), =HABIT=, =AREA= et =PROJET=.
@@ -181,3 +182,11 @@ Les ADR 0001 à 0013 ont été écrits après coup, le 2026-12-22, d'après les 
 - Contexte :: =+1d= tombe le samedi, et Org n'a pas de répéteur « jours ouvrés ». Autres solutions écartées : propriété sur l'action, règle par contexte =@T=, cinq actions =+1w=, date calculée. Motif de l'utilisateur : non consigné.
 - Décision :: une ligne =SCHEDWEEK:= suffit ; Org la lit comme =SCHEDULED:=, et une date de week-end est repoussée au lundi après =DONE=. =SCHEDULED:= ne change pas.
 - Conséquences :: fichiers simples à lire, mais dépendance aux fonctions internes d'Org (INV-ARCH-4) ; ligne ignorée hors de cette configuration ; jours fériés non gérés.
+
+** ADR-0017 — Actions isolées directement sous une =AREA=
+- Date :: 2026-12-22
+- Statut :: Acceptée (remplace ADR-0006)
+- Source :: PR n° 35, [[file:../contextes/coeur/audit-gtd.org][audit formel]]
+- Contexte :: ADR-0006 envoyait toute action sans projet dans un projet ou dans l'Inbox. Or une action isolée et déjà clarifiée n'a pas besoin de projet et n'a plus sa place dans l'Inbox. Motif : éviter les projets artificiels et vider l'Inbox.
+- Décision :: une action isolée et clarifiée (=NEXT=, =WAITING=, =DELEGATED=, =TODELEGATE=) peut être placée directement sous une =AREA=, sans enfant avec TodoKeyword (=RULE-AREA-ActionSansChildren=). =SOMEDAY=, =TODO=, =TOREVIEW= et =DONE= y restent interdits.
+- Conséquences :: la WeeklyReview vérifie qu'aucun projet ne se cache dans ces actions (INV-CAP-5) ; une action terminée est signalée par l'audit jusqu'à son archivage ; une =NEXT= sans date ni priorité =[#A]= ou =[#B]= n'apparaît pas dans =ea=, =ep= et =et= (voir la [[file:dette-de-modele.org][dette de modèle]]).

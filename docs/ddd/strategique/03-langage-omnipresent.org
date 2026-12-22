@@ -44,7 +44,7 @@ Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondan
 * Heading par TodoKeyword
 | Concept              | TodoKeyword    | Définition (Domain + GTD)                                                                                           |
 |----------------------+----------------+---------------------------------------------------------------------------------------------------------------------|
-| =HeadingArea=        | =AREA=         | Responsabilité permanente à maintenir, sans état final (GTD : /Area of focus/, horizon 2). Ses =Children= sont uniquement des =HeadingObjectif= (un seul, en premier), =HeadingRecurrent=, =HeadingArea= et =HeadingProjet=                           |
+| =HeadingArea=        | =AREA=         | Responsabilité permanente à maintenir, sans état final (GTD : /Area of focus/, horizon 2). Ses =Children= sont uniquement des =HeadingObjectif= (un seul, en premier), =HeadingRecurrent=, =HeadingArea=, =HeadingProjet= et =ActionArea=                           |
 | =HeadingObjectif=    | =OBJECTIF=     | Résultat mesurable et vérifiable qui dit *où arriver*, pas quoi faire. Premier des =Children= d'une =HeadingArea= ou d'un =HeadingProjet= |
 | =HeadingProjet=      | =PROJET=       | Résultat fini qui demande au moins une action, avec une situation observable « terminé » (GTD : horizon 1)          |
 | =HeadingTodo=        | =TODO=         | Élément *capturé mais pas encore clarifié* (GTD : /stuff/). Il est clarifié à la =WeeklyReview=, donc il n'a pas de date |
@@ -63,10 +63,11 @@ Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondan
 |---------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------------|
 | =HeadingAction=     | =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY=    | Catégorie de l'audit. =TODO=, =HABIT= et =PROJET= en sont exclus volontairement (=RULE-HABIT-ProjetPasUniquementHabit=) |
 | =HeadingDelegation= | =TODELEGATE=, =DELEGATED=, =WAITING=                       | Chacun exige un =TagActeur= unique et une =Planification=                                 |
+| =ActionArea=        | =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=               | Action isolée et clarifiée, placée *directement* sous une =HeadingArea=, sans Child avec TodoKeyword (=RULE-AREA-ActionSansChildren=). =SOMEDAY= en est exclu |
 | =HeadingSuivi=      | =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =HABIT=      | Ce qui compte dans le =BilanProjet= de l'agenda. *Différent* de =HeadingAction= : =SOMEDAY= n'y est pas, =HABIT= y est |
 | =ActionDuJour=      | =HeadingSuivi= marqué =[#A]=                               | Action à faire aujourd'hui : =[#A]= sur l'action elle-même, sans date ou à =DateEchue= ; jamais datée dans le futur ; =@Detente= comprise (vue =ec=) |
 | =SchedWeek=         | action avec une ligne =SCHEDWEEK:=                         | Action répétée du lundi au vendredi : =SCHEDWEEK:= se lit comme =SCHEDULED:=, mais une date de week-end est repoussée au lundi après =DONE= (INV-PIL-11) |
-| =HeadingStructure=  | =AREA=, =OBJECTIF=, =PROJET=                               | Ossature verticale : =HeadingArea= → =HeadingObjectif= → =HeadingProjet= → =HeadingAction= |
+| =HeadingStructure=  | =AREA=, =OBJECTIF=, =PROJET=                               | Ossature verticale : =HeadingArea= → =HeadingObjectif= → =HeadingProjet= → =HeadingAction= ; une =ActionArea= se rattache directement à la =HeadingArea= |
 
 * États déduits d'un HeadingProjet
 Ce ne sont pas des =TodoKeyword=. Deux calculs distincts existent :

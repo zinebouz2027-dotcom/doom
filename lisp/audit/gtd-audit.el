@@ -13,7 +13,8 @@
 (defvar-local gtd-audit--last-target nil)
 (require 'gtd-modele)
 (defconst gtd-audit--actions gtd-modele-heading-action "HeadingAction (noyau partagé).")
-(defconst gtd-audit--area-children '("OBJECTIF" "HABIT" "AREA" "PROJET")
+(defconst gtd-audit--area-children
+  (append '("OBJECTIF" "HABIT" "AREA" "PROJET") gtd-modele-heading-action-area)
   "TodoKeyword autorisés pour les Children d'une AREA (RULE-AREA-ChildrenAutorises).")
 
 (defun gtd-audit-load-tags ()
@@ -144,8 +145,15 @@
         (when stamps (push (gtd-audit--issue node "RULE-OBJECTIF-SansPlanification" "Planification interdite") issues))
         (when children (push (gtd-audit--issue node "RULE-OBJECTIF-SansChildren" "Enfants interdits") issues)))
        ((equal todo "AREA")
-        ;; RULE-AREA-ChildrenAutorises : seulement OBJECTIF, HABIT, AREA, PROJET.
+        ;; RULE-AREA-ChildrenAutorises : OBJECTIF, HABIT, AREA, PROJET et ActionArea.
+        ;; RULE-AREA-ActionSansChildren : une ActionArea avec des étapes est un PROJET.
         (dolist (child children)
+          (when (and (member (gtd-audit--todo child) gtd-modele-heading-action-area)
+                     (cl-some #'gtd-audit--todo (gtd-audit--children child)))
+            (push (gtd-audit--issue child "RULE-AREA-ActionSansChildren"
+                                    (format "%s sous une AREA avec des enfants a TodoKeyword : en faire un PROJET"
+                                            (gtd-audit--todo child)))
+                  issues))
           (unless (member (gtd-audit--todo child) gtd-audit--area-children)
             (push (gtd-audit--issue child "RULE-AREA-ChildrenAutorises"
                                     (format "Interdit directement sous une AREA : %s"

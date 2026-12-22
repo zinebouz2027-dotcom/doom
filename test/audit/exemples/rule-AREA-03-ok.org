@@ -1,0 +1,12 @@
+#+TODO: AREA PROJET OBJECTIF NEXT TODO WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE
+# RÈGLE    : RULE-AREA-ActionSansChildren
+# OBJECTIF : Une action directement sous une AREA n'a pas d'enfant avec TodoKeyword.
+# ATTENDU  : aucune violation
+# POURQUOI : La NEXT se fait en une seule fois ; le sous-titre sans mot-clé n'est qu'une note.
+
+* AREA Santé
+** OBJECTIF Rester en forme
+Courir trois fois par semaine.
+** NEXT Prendre rendez-vous chez le médecin
+*** Horaires du cabinet
+De 9 h à 18 h.

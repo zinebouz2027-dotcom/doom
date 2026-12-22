@@ -117,7 +117,8 @@ Pour `SCHEDULED`, `DEADLINE` ou un timestamp :
 ## Règles TodoKeyword AREA
 
 - `RULE-AREA-ObjectifUniqueEnPremier` : toute AREA doit posséder un unique OBJECTIF parmi ses Children directs, placé en premier. Les OBJECTIF de descendants indirects ne comptent pas pour cette unicité.
-- `RULE-AREA-ChildrenAutorises` : les Children d'une AREA sont uniquement des `OBJECTIF`, `HABIT`, `AREA` et `PROJET`. Tout autre Child direct (`NEXT`, `WAITING`, `DELEGATED`, `TODELEGATE`, `SOMEDAY`, `TODO`, `DONE`, `TOREVIEW`, Heading sans TodoKeyword) est une violation. Une action qui n'appartient à aucun projet va dans un projet ou dans l'Inbox. (Remplace `RULE-AREA-TousTodoKeywordsAutorises` et `RULE-HABIT-AreaUniquementHabitAutorise`, décision du 2026-12-06.)
+- `RULE-AREA-ChildrenAutorises` : les Children d'une AREA sont uniquement des `OBJECTIF`, `HABIT`, `AREA`, `PROJET`, `NEXT`, `WAITING`, `DELEGATED` et `TODELEGATE`. Tout autre Child direct (`SOMEDAY`, `TODO`, `DONE`, `TOREVIEW`, Heading sans TodoKeyword) est une violation. (Décision du 2026-12-22, ADR-0017 ; assouplit celle du 2026-12-06.)
+- `RULE-AREA-ActionSansChildren` : une action (`NEXT`, `WAITING`, `DELEGATED`, `TODELEGATE`) placée directement sous une AREA n'a aucun Child direct avec TodoKeyword. Si elle en a, c'est un PROJET. Un Child sans TodoKeyword (note) est permis.
 
 ## Règles TodoKeyword OBJECTIF
 

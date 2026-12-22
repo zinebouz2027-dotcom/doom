@@ -33,6 +33,7 @@ Module : =my-capture.el=.
 - Invariant INV-CAP-3 :: un fichier perso créé porte =#+FILETAGS: :@P:= (tout son contenu hérite du contexte Personnel) et une ligne =#+TODO:= toujours complète : celle de =AClasser.txt= ou de =journal.txt= si elle déclare tous les =TodoKeyword=, sinon la séquence de référence (~gtd-modele-todo-keywords~). Un fichier existant n'est jamais modifié.
 
 - Invariant INV-CAP-4 :: la WeeklyReview (=w= et =Pw=) contient une action =NEXT= « Lancer l’audit », en tête de « Clôture de la weekly » ; la DailyReview n'en contient pas.
+- Invariant INV-CAP-5 :: la WeeklyReview (=w= et =Pw=) contient, dans « Revue complète des projets », une action =NEXT= « Regrouper en PROJET les actions d’une même AREA qui visent le même résultat » (ADR-0017).
 
 *Interaction avec l'Audit* : les modèles =TOREVIEW= produisent =* TOREVIEW [horodatage]texte=, ce qui satisfait =RULE-TOREVIEW-Format= et, la semaine de la capture, =RULE-TOREVIEW-DateReview=.
 
