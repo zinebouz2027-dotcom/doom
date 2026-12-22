@@ -18,6 +18,8 @@
 ;;   f       Point FUTUR          Journal (semaine, date demandée)    non
 ;;   D       DailyReview          Journal (semaine)                   oui
 ;;   w       WeeklyReview         Journal (semaine)                   oui
+;;   Pt Pn   TODO, NEXT perso     Inbox de org-default-perso-travail-file  non
+;;   Pj Pp   Journal, Point perso org-default-perso-point-file        oui
 ;;
 ;; « Pointage » = :clock-in t :clock-keep t (l'horloge démarre sur l'entrée
 ;; capturée et continue après la fin de la capture).
@@ -45,9 +47,11 @@
   "Options : pointage à la capture, dans l'arbre de dates hebdomadaire."
   (list :clock-in t :clock-keep t :tree-type 'week))
 
-(defun my/capture--point-hebdo (touche description modele)
-  "Modèle TOUCHE/DESCRIPTION rangé sous « Journal », semaine du jour, pointé."
-  `(,touche ,description entry (file+datetree org-default-point-file "Journal") ,modele
+(defun my/capture--point-hebdo (touche description modele &optional fichier)
+  "Modèle TOUCHE/DESCRIPTION rangé sous « Journal », semaine du jour, pointé.
+FICHIER est la variable du fichier de destination (défaut : `org-default-point-file')."
+  `(,touche ,description entry
+    (file+datetree ,(or fichier 'org-default-point-file) "Journal") ,modele
     ,@(my/capture--pointage-hebdo)))
 
 ;;;; Corps des modèles
@@ -217,7 +221,19 @@
          entry
          (file+olp+datetree org-default-point-file "Journal")
          ,my/capture-modele-weekly-review
-         ,@(my/capture--pointage-hebdo))))
+         ,@(my/capture--pointage-hebdo))
+
+        ;; ── Perso : comme t, n, j et p, dans les fichiers personnels ───────
+        ("P" "Perso")
+        ("Pt" "Todo perso" entry (file+headline org-default-perso-travail-file "Inbox")
+         "* TODO %?\n  %i\n  %a")
+        ("Pn" "NEXT perso" entry (file+headline org-default-perso-travail-file "Inbox")
+         "* NEXT %?\n  %i\n  %a")
+        ("Pj" "Journal perso" entry (file+datetree org-default-perso-point-file) "* %U"
+         :clock-in t
+         :clock-keep t)
+        ,(my/capture--point-hebdo "Pp" "Point perso" my/capture-modele-point
+                                  'org-default-perso-point-file)))
 
 ;;; my-capture.el ends here
 
@@ -258,8 +274,44 @@
          (setq niveau (1+ niveau)))
        (when modifie (save-buffer))))))
 
+;; Fichiers perso : créés à la première capture. Chaque fichier GTD porte sa
+;; propre ligne #+TODO: ; sans elle, NEXT ou TOREVIEW ne seraient pas reconnus.
+(defconst my/capture-fichiers-perso
+  '((org-default-perso-travail-file . org-default-travail-file)
+    (org-default-perso-point-file   . org-default-point-file))
+  "(FICHIER-PERSO . FICHIER-SOURCE) : variables ; la source fournit les lignes #+TODO:.")
+
+(defun my/capture--lignes-todo (fichier)
+  "Lignes #+TODO: (et variantes SEQ_TODO, TYP_TODO) de FICHIER, ou \"\"."
+  (if (not (file-readable-p fichier)) ""
+    (with-temp-buffer
+      (insert-file-contents fichier)
+      (let ((case-fold-search t) lignes)
+        (while (re-search-forward "^#\\+\\(?:SEQ_\\|TYP_\\)?TODO:.*$" nil t)
+          (push (concat (match-string 0) "\n") lignes))
+        (apply #'concat (nreverse lignes))))))
+
+(defun my/capture-assurer-fichier-perso (variable)
+  "Crée le fichier perso désigné par VARIABLE s'il n'existe pas.
+En-tête : #+FILETAGS: :@P: et les lignes #+TODO: du fichier source.
+Un fichier existant n'est jamais modifié."
+  (when-let* ((source (cdr (assq variable my/capture-fichiers-perso)))
+              (fichier (symbol-value variable)))
+    (unless (or (file-exists-p fichier) (find-buffer-visiting fichier))
+      (make-directory (file-name-directory fichier) t)
+      (let ((entete (concat "#+FILETAGS: :@P:\n"
+                            (my/capture--lignes-todo (symbol-value source))))
+            (coding-system-for-write 'utf-8-unix))
+        (with-temp-file fichier (insert entete)))
+      ;; org-agenda-files est calculé au démarrage : ajouter le nouveau fichier.
+      (when (listp org-agenda-files)
+        (add-to-list 'org-agenda-files fichier t)))))
+
 (defun my/capture--avant-cible (&optional cible &rest _)
-  "Avant de placer la capture : crée les titres d'olp manquants de CIBLE."
+  "Avant de placer la capture : prépare le fichier perso et les titres d'olp de CIBLE."
+  (pcase (or cible (org-capture-get :target))
+    (`(,_ ,(and variable (pred symbolp)) . ,_)
+     (my/capture-assurer-fichier-perso variable)))
   (pcase (my/capture--olp-cible (or cible (org-capture-get :target)))
     (`(,fichier . ,olp)
      (make-directory (file-name-directory fichier) t)

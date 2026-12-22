@@ -4,16 +4,18 @@
 # POURQUOI : colonne « pourquoi ».
 
 #+NAME: reglages
-| variable                 | valeur                         | pourquoi                                                   |
-|--------------------------+--------------------------------+------------------------------------------------------------|
-| gtd-directory            | {{USER}}Perso/                 | espace perso du profil de test                             |
-| org-directory            | {{GTD}}RoamNotes/              | les fichiers GTD sont dans RoamNotes/                      |
-| org-default-notes-file   | {{TMP}}InboxMail.txt           | FichierInboxMail : mails Outlook à trier                   |
-| org-default-travail-file | {{ORG}}Tmp/AClasser.txt        | FichierInbox : toujours dans Tmp/ (captures t et n)        |
-| org-default-point-file   | {{ORG}}Tmp/journal.txt         | FichierJournal : toujours dans Tmp/ (points et revues)     |
-| org-archive-location     | {{GTD}}Archive/%s_archive.txt:: | un fichier d'archive par fichier source                   |
-| org-roam-directory       | {{ORG}}                        | Org-roam travaille sur les mêmes fichiers                  |
-| org-drill-directory      | {{ORG}}                        | révisions espacées dans le dossier du profil               |
-| org-drill-scope          | directory                      | révisions sur tout le dossier                              |
-| org-roam-db-location     | ~/org-roam-perso.db            | une base Org-roam par espace                               |
-| org-id-locations-file    | ~/.orgids-perso                | un index des identifiants par espace                       |
+| variable                       | valeur                          | pourquoi                                               |
+|--------------------------------+---------------------------------+--------------------------------------------------------|
+| gtd-directory                  | {{USER}}Perso/                  | espace perso du profil de test                         |
+| org-directory                  | {{GTD}}RoamNotes/               | les fichiers GTD sont dans RoamNotes/                  |
+| org-default-notes-file         | {{TMP}}InboxMail.txt            | FichierInboxMail : mails Outlook à trier               |
+| org-default-travail-file       | {{ORG}}Tmp/AClasser.txt         | FichierInbox : toujours dans Tmp/ (captures t et n)    |
+| org-default-point-file         | {{ORG}}Tmp/journal.txt          | FichierJournal : toujours dans Tmp/ (points et revues) |
+| org-default-perso-travail-file | {{ORG}}Tmp/PersoAClasser.txt    | Inbox personnelle (captures Pt et Pn)                  |
+| org-default-perso-point-file   | {{ORG}}Tmp/PersoJournal.txt     | Journal personnel (captures Pj et Pp)                  |
+| org-archive-location           | {{GTD}}Archive/%s_archive.txt:: | un fichier d'archive par fichier source                |
+| org-roam-directory             | {{ORG}}                         | Org-roam travaille sur les mêmes fichiers              |
+| org-drill-directory            | {{ORG}}                         | révisions espacées dans le dossier du profil           |
+| org-drill-scope                | directory                       | révisions sur tout le dossier                          |
+| org-roam-db-location           | ~/org-roam-perso.db             | une base Org-roam par espace                           |
+| org-id-locations-file          | ~/.orgids-perso                 | un index des identifiants par espace                   |

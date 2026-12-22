@@ -58,7 +58,7 @@ Les règles pas encore codées (=RULE-PROJECT-Deadline=, =DEADLINE= avec répét
 ** Le flux GTD dans Emacs
 | Étape        | Ce que je fais                                                   | Commandes                                                   |
 |--------------+------------------------------------------------------------------+-------------------------------------------------------------|
-| 1. Collecter | tâche → =TODO= ; réunion → =TOREVIEW= ; mails → =NEXT= ou =DELEGATED= | capture =t=, =n=, =T*=, =p=, =f= ; =fab/trie-inbox-mail=  |
+| 1. Collecter | tâche → =TODO= ; réunion → =TOREVIEW= ; mails → =NEXT= ou =DELEGATED= | capture =t=, =n=, =T*=, =p=, =f=, =P*= (perso) ; =fab/trie-inbox-mail=  |
 | 2. Clarifier | chaque =TODO= / =TOREVIEW= devient une action, un projet, une référence, ou il est supprimé | DailyReview =D=, WeeklyReview =w=      |
 | 3. Organiser | ranger sous la bonne =AREA= / le bon =PROJET=, poser tags et dates | =MesProjets.txt=                                           |
 | 4. Revoir    | audit à la demande (=M-x gtd-audit-buffer=) ; revue quotidienne, par personne, hebdomadaire ; AuditIA | =*GTD-Error*=, vues =ew=, =M-a= / =M-A=     |
@@ -150,8 +150,8 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | Sous-domaine        | Tests | Fichiers d'exemple |
 |---------------------+-------+--------------------|
 | audit               |    28 |                 50 |
-| pilotage            |    28 |                  4 |
-| capture             |    24 |                 15 |
+| pilotage            |    30 |                  4 |
+| capture             |    27 |                 15 |
 | ingestion           |    13 |                 15 |
 | environnement       |    16 |                  2 |
 | noyau               |     6 |                  1 |
@@ -159,4 +159,4 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | connaissance        |     2 |                  1 |
 | poste-de-travail    |    31 |                  7 |
 | mcp                 |    55 |                  9 |
-| *Total*             |   222 |                107 |
+| *Total*             |   227 |                107 |

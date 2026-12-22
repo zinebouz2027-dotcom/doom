@@ -19,6 +19,8 @@ Clé (Windows ?, Perso ?) → (racine, sous-dossier GTD, sous-dossiers séparés
 - ~org-default-notes-file~ = =Tmp/InboxMail.txt= ;
 - ~org-default-travail-file~ = =Tmp/AClasser.txt= (pour tous les profils) ;
 - ~org-default-point-file~ = =Tmp/journal.txt= (pour tous les profils) ;
+- ~org-default-perso-travail-file~ = =Tmp/PersoAClasser.txt= (pour tous les profils) ;
+- ~org-default-perso-point-file~ = =Tmp/PersoJournal.txt= (pour tous les profils) ;
 - ~org-agenda-files~ = tous les =*.txt= de =org-directory= (récursif) ;
 - ~org-archive-location~ = =Archive/<fichier>_archive::<horodatage du démarrage>.txt=.
 

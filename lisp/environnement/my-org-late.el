@@ -38,6 +38,9 @@
 (setq org-default-travail-file (concat org-directory "Tmp/AClasser.txt"))
 (make-directory (file-name-directory org-default-travail-file) t)
 (setq org-default-point-file (concat org-directory "Tmp/journal.txt"))
+;; Leurs équivalents personnels (captures Pt, Pn, Pj, Pp).
+(setq org-default-perso-travail-file (concat org-directory "Tmp/PersoAClasser.txt"))
+(setq org-default-perso-point-file (concat org-directory "Tmp/PersoJournal.txt"))
 
 ;; Tous les .txt sous org-directory, calculé une fois au démarrage.
 (setq org-agenda-files (directory-files-recursively org-directory "\\.txt$"))

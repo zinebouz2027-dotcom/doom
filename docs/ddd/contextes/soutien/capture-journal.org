@@ -22,6 +22,13 @@ Module : =my-capture.el=.
 | =f=             | Point FUTUR              | Journal, semaine              | demande la date ; *non* pointé                       |
 | =D=             | DailyReview              | Journal, semaine              | check-list GTD quotidienne                           |
 | =w=             | WeeklyReview             | Journal, semaine              | check-list GTD hebdomadaire                          |
+| =Pt=            | Todo perso               | =PersoAClasser.txt= > Inbox   | comme =t=                                            |
+| =Pn=            | NEXT perso               | =PersoAClasser.txt= > Inbox   | comme =n=                                            |
+| =Pj=            | Journal perso            | =PersoJournal.txt=, datetree *quotidien* | comme =j=, pointé                         |
+| =Pp=            | Point perso              | =PersoJournal.txt=, semaine   | comme =p=, pointé                                    |
+
+*Fichiers perso* (groupe =P=) : =Tmp/PersoAClasser.txt= et =Tmp/PersoJournal.txt= sont créés à la première capture (~my/capture-assurer-fichier-perso~).
+- Invariant INV-CAP-3 :: un fichier perso créé porte =#+FILETAGS: :@P:= (tout son contenu hérite du contexte Personnel) et les lignes =#+TODO:= de =AClasser.txt= ou de =journal.txt=. Un fichier existant n'est jamais modifié.
 
 *Interaction avec l'Audit* : les modèles =TOREVIEW= produisent =* TOREVIEW [horodatage]texte=, ce qui satisfait =RULE-TOREVIEW-Format= et, la semaine de la capture, =RULE-TOREVIEW-DateReview=.
 

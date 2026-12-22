@@ -14,10 +14,10 @@ Pourquoi  : deux modèles sur la même touche : seul le premier serait accessibl
 
 (ert-deftest my-capture/touches-attendues ()
   "Objectif : présence de toutes les touches.
-Attendu   : T, TX…TD, S, Sk…Ss, t, n, j, p, f, D et w existent.
+Attendu   : T, TX…TD, S, Sk…Ss, t, n, j, p, f, D, w, P et Pt, Pn, Pj, Pp existent.
 Pourquoi  : ce sont les captures utilisées au quotidien."
   (dolist (k '("T" "TX" "TN" "TH" "TC" "TV" "TD" "S" "Sk" "Sd" "Sm" "Ss"
-               "t" "n" "j" "p" "f" "D" "w"))
+               "t" "n" "j" "p" "f" "D" "w" "P" "Pt" "Pn" "Pj" "Pp"))
     (should (assoc k org-capture-templates))))
 
 (ert-deftest my-capture/groupes-avant-sous-touches ()
@@ -171,3 +171,75 @@ Pourquoi  : de bout en bout : plus d'erreur « Heading not found on level 1: Jou
         (should (string-match-p "^\\* Journal$" c))
         (should (string-match-p "^\\*\\* [0-9]\\{4\\}$" c))
         (should (string-match-p "Detente" c))))))
+
+;;;; Captures perso (Pt, Pn, Pj, Pp)
+
+(defmacro with-fichiers-perso (&rest corps)
+  "CORPS avec AClasser.txt et journal.txt existants et les fichiers perso absents."
+  (declare (indent 0))
+  `(let* ((dir (file-name-as-directory (make-temp-file "perso-" t)))
+          (org-directory dir) (org-agenda-files nil) (org-clock-persist nil)
+          (org-default-travail-file (concat dir "Tmp/AClasser.txt"))
+          (org-default-point-file (concat dir "Tmp/journal.txt"))
+          (org-default-perso-travail-file (concat dir "Tmp/PersoAClasser.txt"))
+          (org-default-perso-point-file (concat dir "Tmp/PersoJournal.txt")))
+     (require 'org-capture) (require 'org-clock)
+     (make-directory (concat dir "Tmp/"))
+     (with-temp-file org-default-travail-file (insert "#+TODO: NEXT TODO | DONE\n* Inbox\n"))
+     (with-temp-file org-default-point-file (insert "#+TODO: TOREVIEW | REVU\n* Journal\n"))
+     (unwind-protect (progn ,@corps)
+       (dolist (f (directory-files (concat dir "Tmp/") t "txt\\'"))
+         (when-let* ((b (find-buffer-visiting f)))
+           (with-current-buffer b (set-buffer-modified-p nil))
+           (kill-buffer b))))))
+
+(defun test-perso-capturer (touche)
+  (org-capture nil touche)
+  (when (org-clocking-p) (org-clock-out nil t))
+  (org-capture-finalize)
+  (when (org-clocking-p) (org-clock-out nil t)))
+
+(defun test-perso-lire (f) (with-temp-buffer (insert-file-contents f) (buffer-string)))
+
+(ert-deftest my-capture/perso-memes-gabarits ()
+  "Objectif : Pt, Pn, Pj, Pp sont les mêmes captures que t, n, j, p.
+Attendu   : même gabarit et mêmes options ; seul le fichier change.
+Pourquoi  : une évolution de t, n, j ou p doit aussi s'appliquer côté perso."
+  (dolist (k '("t" "n" "j" "p"))
+    (let ((pro (assoc k org-capture-templates))
+          (perso (assoc (concat "P" k) org-capture-templates)))
+      (should (equal (nthcdr 4 pro) (nthcdr 4 perso)))
+      (should (equal (nthcdr 2 (nth 3 pro)) (nthcdr 2 (nth 3 perso)))))))
+
+(ert-deftest my-capture/perso-captures-reelles ()
+  "Objectif : vraies captures Pn, Pt, Pj, Pp alors que les fichiers perso n'existent pas.
+Attendu   : fichiers créés avec @P et la ligne #+TODO: ; mots-clés reconnus ; fichiers pro intacts.
+Pourquoi  : première utilisation, sans mélanger perso et travail."
+  (with-fichiers-perso
+    (let ((pro (mapcar #'test-perso-lire (list org-default-travail-file org-default-point-file))))
+      (mapc #'test-perso-capturer '("Pn" "Pt" "Pj" "Pp"))
+      (let ((inbox (test-perso-lire org-default-perso-travail-file))
+            (journal (test-perso-lire org-default-perso-point-file)))
+        (should (string-prefix-p "#+FILETAGS: :@P:\n#+TODO: NEXT TODO | DONE\n" inbox))
+        (should (string-match-p "^\\* Inbox\n\\*\\* NEXT" inbox))
+        (should (string-match-p "^\\*\\* TODO" inbox))
+        (should (string-prefix-p "#+FILETAGS: :@P:\n#+TODO: TOREVIEW | REVU\n" journal))
+        (should (string-match-p "^\\* Journal$" journal))
+        (should (string-match-p "^\\*+ TOREVIEW \\[" journal)))
+      (with-current-buffer (find-file-noselect org-default-perso-travail-file)
+        (goto-char (point-min)) (re-search-forward "^\\*\\* NEXT")
+        (should (equal "NEXT" (org-get-todo-state)))
+        (should (member "@P" (org-get-tags))))
+      (should (member org-default-perso-travail-file org-agenda-files))
+      (should (member org-default-perso-point-file org-agenda-files))
+      (should (equal pro (mapcar #'test-perso-lire
+                                 (list org-default-travail-file org-default-point-file)))))))
+
+(ert-deftest my-capture/perso-fichier-existant-conserve ()
+  "Objectif : fichier perso déjà présent.
+Attendu   : son contenu n'est pas modifié par la préparation.
+Pourquoi  : ne jamais écraser un en-tête personnalisé."
+  (with-fichiers-perso
+    (with-temp-file org-default-perso-travail-file (insert "* Inbox\n** Existant\n"))
+    (my/capture-assurer-fichier-perso 'org-default-perso-travail-file)
+    (should (equal "* Inbox\n** Existant\n" (test-perso-lire org-default-perso-travail-file)))))
