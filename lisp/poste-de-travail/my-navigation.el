@@ -90,7 +90,7 @@
 
 (defun switch-to-inbox ()
   (interactive)
-  (find-file org-default-notes-file))
+  (find-file org-default-travail-file))
 
 ;;;; Raccourcis globaux
 
