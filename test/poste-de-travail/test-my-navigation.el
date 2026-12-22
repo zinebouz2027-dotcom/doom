@@ -43,12 +43,12 @@ Pourquoi  : C-) ouvre « Points » à l'endroit où l'on ajoute."
 
 (ert-deftest my-navigation/switch-to-inbox ()
   "Objectif : C-- ouvre l'Inbox.
-Attendu   : le fichier ouvert est org-default-notes-file.
+Attendu   : le fichier ouvert est org-default-travail-file.
 Pourquoi  : accès direct à la collecte."
-  (let ((org-default-notes-file (make-temp-file "inbox-" nil ".txt")))
+  (let ((org-default-travail-file (make-temp-file "inbox-" nil ".txt")))
     (save-window-excursion
       (switch-to-inbox)
-      (should (equal buffer-file-name org-default-notes-file))
+      (should (equal buffer-file-name org-default-travail-file))
       (kill-buffer))))
 
 (ert-deftest my-navigation/dogears-hooks-corriges ()

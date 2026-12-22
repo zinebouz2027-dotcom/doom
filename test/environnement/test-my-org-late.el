@@ -3,10 +3,10 @@
 
 (ert-deftest my-org-late/fichiers-par-defaut ()
   "Objectif : fichiers GTD par défaut.
-Attendu   : InboxMail.txt, AClasser.txt et journal.txt dans le dossier Tmp du profil.
+Attendu   : InboxMail.txt et journal.txt dans org-tmp-directory ; AClasser.txt toujours dans RoamNotes/Tmp/.
 Pourquoi  : ce sont l'InboxMail, l'Inbox et le Journal."
   (should (equal org-default-notes-file (concat org-tmp-directory "InboxMail.txt")))
-  (should (equal org-default-travail-file (concat org-tmp-directory "AClasser.txt")))
+  (should (equal org-default-travail-file (concat org-directory "Tmp/AClasser.txt")))
   (should (equal org-default-point-file (concat org-tmp-directory "journal.txt"))))
 
 (ert-deftest my-org-late/roam-et-drill ()
