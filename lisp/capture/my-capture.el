@@ -120,6 +120,7 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
 *** NEXT [#A] Faire 30min Anglais
 *** NEXT [#A] Me répéter la liste des réponse génériques
 *** NEXT [#A] Respirer dans le dos
+*** NEXT [#A] Vérifier que je fais ma méditation sur les genoux pour pouvoir plier mes jambes 
 Je réfléchi, laisse moi quelques instants
 Si je comprends bien, tu me demandes
 Que veux tu dire par
