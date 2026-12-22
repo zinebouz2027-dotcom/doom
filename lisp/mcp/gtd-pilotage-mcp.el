@@ -108,7 +108,7 @@ MCP Parameters:
   "Texte d'une vue d'agenda personnalisée.
 
 MCP Parameters:
-  touche - ea (Eisenhower tout), ep (Personnel), et (Travail), ec (Projets C), ew (Weekly review), ed (Détente)"
+  touche - ea (Eisenhower tout), ep (Personnel), et (Travail), ec (Actions du jour #A), ew (Weekly review), ed (Détente)"
   (mcp-gtd-commun-protege
     (unless (member touche gtd-pilotage-mcp-vues)
       (mcp-gtd-commun-erreur "Vue inconnue : %s (attendu : %s)" touche

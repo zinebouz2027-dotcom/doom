@@ -4,7 +4,7 @@
 ;; Vues d'agenda (touche e… dans le dispatcher d'agenda) :
 ;;
 ;;   ep / ea / et   Matrice d'Eisenhower : Personnel (@P) / tout / Travail (@T)
-;;   ec             Projets de priorité C
+;;   ec             Actions du jour : actions [#A], sauf datées dans le futur
 ;;   ew             Weekly review
 ;;   ed             Tâches de détente (@Detente) par priorité et durée
 ;;
@@ -140,6 +140,20 @@ PROJET : masqué si toutes ses actions sont datées dans le futur."
                           ('sans-date my/agenda-actions-sans-date)))))
       (save-excursion (or (outline-next-heading) (point-max))))))
 
+;;;; Actions du jour
+
+(defun my/agenda--bloc-actions-du-jour ()
+  "Bloc `tags-todo' des actions du jour, hors détente.
+Une action du jour porte elle-même la priorité [#A] (celle de son PROJET ne
+compte pas) et n'est pas datée uniquement dans le futur (voir
+`my/agenda-skip-actions-futures')."
+  `(tags-todo ,(concat "-@Detente+PRIORITY=\"A\"/!"
+                       (string-join my/agenda--etats-actions "|"))
+    ((org-agenda-overriding-header "Actions du jour (#A)")
+     (org-agenda-prefix-format "%b")
+     (org-agenda-skip-function '(my/agenda-skip-actions-futures))
+     (org-agenda-sorting-strategy '(category-keep)))))
+
 ;;;; Projets : couleur selon l'état de leurs actions
 (defface my/agenda-projet-actif '((t :inherit success))
   "PROJET ayant une action due (aujourd'hui ou en retard) ou sans date.")
@@ -236,11 +250,7 @@ Seules comptent les actions dont ce PROJET est le parent le plus proche
         ("ea" "Eisenhower matrix all"       ,(my/agenda-eisenhower-blocks 'A) nil)
         ("et" "Eisenhower matrix Travail"   ,(my/agenda-eisenhower-blocks 'T) nil)
 
-        ;; NB : sans l'état HABIT, contrairement aux vues Eisenhower.
-        ("ec" "Projets C"
-         (,(my/agenda--bloc-projets "-@Detente/!PROJET|NEXT|DELEGATED|TODELEGATE|WAITING"
-                                    "Projets C" '("C")))
-         nil)
+        ("ec" "Actions du jour (#A)" (,(my/agenda--bloc-actions-du-jour)) nil)
 
         ("ew" "Weekly review"
          (,(my/agenda--bloc "&+TOREVIEW")

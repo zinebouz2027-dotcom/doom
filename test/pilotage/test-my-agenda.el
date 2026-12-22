@@ -176,3 +176,41 @@ Pourquoi  : les lignes d'action et les autres blocs ne doivent pas changer."
                 (should (string-match-p "^PROJET \\[#C\\] Projet C" texte)))))
         (when (get-file-buffer src) (kill-buffer (get-file-buffer src)))
         (delete-directory dir t)))))
+
+(ert-deftest my-agenda/ec-actions-du-jour ()
+  "Objectif : vue ec = ActionDuJour (INV-PIL-9).
+Attendu   : actions [#A] sans date, du jour ou en retard, de tout projet ou hors projet ; ni date future,
+            ni autre priorité, ni détente, ni TODO, ni DONE, ni ligne PROJET.
+Pourquoi  : savoir quoi faire aujourd'hui, sans rien d'autre à l'écran."
+  (let* ((dir (make-temp-file "agenda-ec-" t))
+         (src (test-write-file
+               dir "src.org"
+               (concat "#+TODO: PROJET NEXT TODO WAITING DELEGATED TODELEGATE HABIT | DONE\n"
+                       "* PROJET [#C] Projet C\n"
+                       "** NEXT [#A] Oui sans date\n"
+                       "** NEXT [#A] Oui en retard\nSCHEDULED: " (test-date -2) "\n"
+                       "** WAITING [#A] Oui échéance du jour\nDEADLINE: " (test-date 0) "\n"
+                       "** HABIT [#A] Oui habitude\nSCHEDULED: " (test-date 0) "\n"
+                       "** NEXT [#A] Non future\nSCHEDULED: " (test-date 3) "\n"
+                       "** TODO [#A] Non à clarifier\n"
+                       "** DONE [#A] Non terminée\n"
+                       "* PROJET [#A] Non projet A\n"
+                       "** NEXT Non sans priorité\n"
+                       "** NEXT [#B] Non priorité B\nSCHEDULED: " (test-date 0) "\n"
+                       "* NEXT [#A] Oui hors projet\n"
+                       "* NEXT [#A] Non détente :@Detente:\n")))
+         (org-agenda-files (list src))
+         (org-agenda-window-setup 'current-window)
+         (org-agenda-sticky nil))
+    (unwind-protect
+        (save-window-excursion
+          (org-agenda nil "ec")
+          (let ((lignes (split-string (buffer-substring-no-properties (point-min) (point-max))
+                                      "\n" t)))
+            (should (equal "Actions du jour (#A)" (car lignes)))
+            (should (equal '("sans date" "en retard" "échéance du jour" "habitude" "hors projet")
+                           (mapcar (lambda (l) (and (string-match "\\[#A\\] Oui \\(.*?\\) *\\'" l)
+                                                    (match-string 1 l)))
+                                   (cdr lignes))))))
+      (when (get-file-buffer src) (kill-buffer (get-file-buffer src)))
+      (delete-directory dir t))))

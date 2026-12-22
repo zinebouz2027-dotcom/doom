@@ -9,7 +9,7 @@
 | ea     | Eisenhower — tout       | toutes les actions, hors détente                 |
 | ep     | Eisenhower — Personnel  | filtrée sur le contexte @P                       |
 | et     | Eisenhower — Travail    | filtrée sur le contexte @T                       |
-| ec     | Projets C               | projets de priorité C                            |
+| ec     | Actions du jour (#A)    | actions [#A], sauf datées dans le futur          |
 | ew     | Weekly review           | ce qu'il faut revoir chaque semaine              |
 | ed     | Détente                 | activités @Detente, par durée                    |
 

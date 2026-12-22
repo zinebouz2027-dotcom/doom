@@ -62,7 +62,7 @@ Les règles pas encore codées (=RULE-PROJECT-Deadline=, =DEADLINE= avec répét
 | 2. Clarifier | chaque =TODO= / =TOREVIEW= devient une action, un projet, une référence, ou il est supprimé | DailyReview =D=, WeeklyReview =w=      |
 | 3. Organiser | ranger sous la bonne =AREA= / le bon =PROJET=, poser tags et dates | =MesProjets.txt=                                           |
 | 4. Revoir    | audit à la demande (=M-x gtd-audit-buffer=) ; revue quotidienne, par personne, hebdomadaire ; AuditIA | =*GTD-Error*=, vues =ew=, =M-a= / =M-A=     |
-| 5. Agir      | choisir selon le contexte et la priorité                         | vues =ea=, =ep=, =et= (Eisenhower), =ed= (détente)          |
+| 5. Agir      | choisir selon le contexte et la priorité                         | vues =ec= (actions du jour), =ea=, =ep=, =et= (Eisenhower), =ed= (détente)          |
 Graphique détaillé : [[file:docs/ddd/strategique/06-processus-gtd.org][processus GTD]].
 
 ** Deux espaces : perso et pro
@@ -150,7 +150,7 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | Sous-domaine        | Tests | Fichiers d'exemple |
 |---------------------+-------+--------------------|
 | audit               |    28 |                 50 |
-| pilotage            |    30 |                  4 |
+| pilotage            |    31 |                  4 |
 | capture             |    27 |                 15 |
 | ingestion           |    13 |                 15 |
 | environnement       |    16 |                  2 |
@@ -159,4 +159,4 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | connaissance        |     2 |                  1 |
 | poste-de-travail    |    31 |                  7 |
 | mcp                 |    55 |                  9 |
-| *Total*             |   227 |                107 |
+| *Total*             |   228 |                107 |
