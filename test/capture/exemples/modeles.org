@@ -10,29 +10,31 @@
 # pointage: oui = le temps est pointé dès l'ouverture de la capture et après validation.
 
 #+NAME: modeles
-| touche | description       | fichier       | titre   | commence par | arbre   | pointage | pourquoi                                                 |
-|--------+-------------------+---------------+---------+--------------+---------+----------+----------------------------------------------------------|
-| TX     | XGZ               | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel : compte rendu à relire dans la semaine |
-| TN     | NSF               | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
-| TH     | HJL               | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
-| TC     | CSN               | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
-| TV     | EVX               | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
-| TD     | DVL               | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
-| Sk     | Pause/kf          | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
-| Sd     | Detente           | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
-| Sm     | Mail, trie GTD... | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
-| Ss     | Suivi avec texte  | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
-| t      | Todo              | inbox         | Inbox   | * TODO       | —       | non      | collecte : élément à clarifier, sans date                |
-| n      | NEXT              | inbox         | Inbox   | * NEXT       | —       | non      | collecte : action déjà claire                            |
-| j      | Journal           | journal       | —       | * %U         | jour    | oui      | note de journal du jour                                  |
-| p      | Point             | journal       | Journal | * TOREVIEW   | semaine | oui      | réunion : compte rendu à relire                          |
-| f      | Point FUTUR       | journal       | Journal | * TOREVIEW   | semaine | non      | réunion à venir : rien à pointer maintenant              |
-| D      | DailyReview       | journal       | Journal | * %U         | semaine | oui      | revue quotidienne                                        |
-| w      | WeeklyReview      | journal       | Journal | * %U         | semaine | oui      | revue hebdomadaire                                       |
-| Pt     | Todo perso        | inbox-perso   | Inbox   | * TODO       | —       | non      | comme t, espace personnel                                |
-| Pn     | NEXT perso        | inbox-perso   | Inbox   | * NEXT       | —       | non      | comme n, espace personnel                                |
-| Pj     | Journal perso     | journal-perso | —       | * %U         | jour    | oui      | comme j, espace personnel                                |
-| Pp     | Point perso       | journal-perso | Journal | * TOREVIEW   | semaine | oui      | comme p, espace personnel                                |
+| touche | description        | fichier       | titre   | commence par | arbre   | pointage | pourquoi                                                 |
+|--------+--------------------+---------------+---------+--------------+---------+----------+----------------------------------------------------------|
+| TX     | XGZ                | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel : compte rendu à relire dans la semaine |
+| TN     | NSF                | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
+| TH     | HJL                | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
+| TC     | CSN                | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
+| TV     | EVX                | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
+| TD     | DVL                | journal       | Journal | * TOREVIEW   | semaine | oui      | point individuel                                         |
+| Sk     | Pause/kf           | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
+| Sd     | Detente            | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
+| Sm     | Mail, trie GTD...  | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
+| Ss     | Suivi avec texte   | journal       | Journal | * %U         | semaine | oui      | suivi du temps                                           |
+| t      | Todo               | inbox         | Inbox   | * TODO       | —       | non      | collecte : élément à clarifier, sans date                |
+| n      | NEXT               | inbox         | Inbox   | * NEXT       | —       | non      | collecte : action déjà claire                            |
+| j      | Journal            | journal       | —       | * %U         | jour    | oui      | note de journal du jour                                  |
+| p      | Point              | journal       | Journal | * TOREVIEW   | semaine | oui      | réunion : compte rendu à relire                          |
+| f      | Point FUTUR        | journal       | Journal | * TOREVIEW   | semaine | non      | réunion à venir : rien à pointer maintenant              |
+| D      | DailyReview        | journal       | Journal | * %U         | semaine | oui      | revue quotidienne                                        |
+| w      | WeeklyReview       | journal       | Journal | * %U         | semaine | oui      | revue hebdomadaire                                       |
+| Pt     | Todo perso         | inbox-perso   | Inbox   | * TODO       | —       | non      | comme t, espace personnel                                |
+| Pn     | NEXT perso         | inbox-perso   | Inbox   | * NEXT       | —       | non      | comme n, espace personnel                                |
+| Pj     | Journal perso      | journal-perso | —       | * %U         | jour    | oui      | comme j, espace personnel                                |
+| Pp     | Point perso        | journal-perso | Journal | * TOREVIEW   | semaine | oui      | comme p, espace personnel                                |
+| PD     | DailyReview perso  | journal-perso | Journal | * %U         | semaine | oui      | comme D, espace personnel                                |
+| Pw     | WeeklyReview perso | journal-perso | Journal | * %U         | semaine | oui      | comme w, espace personnel                                |
 
 * Groupes de touches
 #+NAME: groupes

@@ -20,6 +20,7 @@
 ;;   w       WeeklyReview         Journal (semaine)                   oui
 ;;   Pt Pn   TODO, NEXT perso     Inbox de org-default-perso-travail-file  non
 ;;   Pj Pp   Journal, Point perso org-default-perso-point-file        oui
+;;   PD Pw   Daily, WeeklyReview perso  org-default-perso-point-file  oui
 ;;
 ;; « Pointage » = :clock-in t :clock-keep t (l'horloge démarre sur l'entrée
 ;; capturée et continue après la fin de la capture).
@@ -223,7 +224,7 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
          ,my/capture-modele-weekly-review
          ,@(my/capture--pointage-hebdo))
 
-        ;; ── Perso : comme t, n, j et p, dans les fichiers personnels ───────
+        ;; ── Perso : comme t, n, j, p, D et w, dans les fichiers personnels ─
         ("P" "Perso")
         ("Pt" "Todo perso" entry (file+headline org-default-perso-travail-file "Inbox")
          "* TODO %?\n  %i\n  %a")
@@ -233,7 +234,17 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
          :clock-in t
          :clock-keep t)
         ,(my/capture--point-hebdo "Pp" "Point perso" my/capture-modele-point
-                                  'org-default-perso-point-file)))
+                                  'org-default-perso-point-file)
+        ("PD" "DailyReview perso"
+         entry
+         (file+olp+datetree org-default-perso-point-file "Journal")
+         ,my/capture-modele-daily-review
+         ,@(my/capture--pointage-hebdo))
+        ("Pw" "WeeklyReview perso"
+         entry
+         (file+olp+datetree org-default-perso-point-file "Journal")
+         ,my/capture-modele-weekly-review
+         ,@(my/capture--pointage-hebdo))))
 
 ;;; my-capture.el ends here
 
