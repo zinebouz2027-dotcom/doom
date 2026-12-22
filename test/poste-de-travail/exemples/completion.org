@@ -40,10 +40,28 @@ image.png et un sous-dossier Tmp/.
 | Photographie  | non             | dans image.png : seuls les .txt et .org sont lus              |
 | et            | non             | moins de 4 lettres                                            |
 
-* M-/ : appuis répétés
+* M-. et M-§ : lien inséré au curseur
+Nœuds de l'exemple : « Migration SIRH » (MesProjets.txt, ID prj1), « Plan de charge »
+(ReferenceStago.txt, ID ref1), « Oiseaux migrateurs » (Personnes.txt, ID per1).
+#+NAME: lien
+| texte avant | touche | texte après                          | pourquoi                                             |
+|-------------+--------+--------------------------------------+------------------------------------------------------|
+| Voir Migr   | M-.    | Voir [[id:prj1][Migration SIRH]]     | un seul nœud possible : lien inséré tout de suite    |
+| Voir Oise   | M-§    | Voir [[id:per1][Oiseaux migrateurs]] | M-§ cherche dans tous les fichiers                   |
+| Voir Oise   | M-.    | Voir Oise                            | Personnes.txt n'est pas proposé par M-. : rien ne change |
+
+* M-/, M-. et M-§ : appuis répétés
 #+NAME: defilement
-| liste ouverte | commande lancée par M-/ | pourquoi                                                        |
-|---------------+-------------------------+-----------------------------------------------------------------|
-| aucune        | my/completer-mot-gtd    | premier appui : ouvre la liste des mots de GTD/RoamNotes        |
-| mots GTD      | corfu-next              | appuis suivants : mot suivant de la liste                       |
-| autre source  | my/completer-mot-gtd    | liste ouverte par Doom pendant la frappe : M-/ la remplace      |
+| liste ouverte | touche | commande lancée            | pourquoi                                                   |
+|---------------+--------+----------------------------+------------------------------------------------------------|
+| aucune        | M-/    | my/completer-mot-gtd       | premier appui : ouvre la liste des mots de GTD/RoamNotes   |
+| mots GTD      | M-/    | corfu-next                 | appuis suivants : mot suivant                              |
+| autre source  | M-/    | my/completer-mot-gtd       | liste ouverte par Doom pendant la frappe : M-/ la remplace |
+| aucune        | M-.    | my/roam-inserer-lien-gtd   | premier appui : ouvre la liste des nœuds restreints        |
+| nœuds M-.     | M-.    | corfu-next                 | appuis suivants : nœud suivant                             |
+| aucune        | M-§    | my/roam-inserer-lien-tous  | premier appui : ouvre la liste de tous les nœuds           |
+| nœuds M-§     | M-§    | corfu-next                 | appuis suivants : nœud suivant                             |
+| nœuds M-.     | M-§    | my/roam-inserer-lien-tous  | passe de la liste restreinte à la liste complète           |
+| nœuds M-§     | M-.    | my/roam-inserer-lien-gtd   | passe de la liste complète à la liste restreinte           |
+| mots GTD      | M-§    | my/roam-inserer-lien-tous  | chaque touche ouvre sa propre liste                        |
+| autre source  | M-.    | my/roam-inserer-lien-gtd   | liste ouverte par Doom pendant la frappe : M-. la remplace |

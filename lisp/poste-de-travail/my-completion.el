@@ -11,7 +11,10 @@
 ;;  Dans les fichiers Org
 ;;    M-.   insérer un lien Org-roam vers un nœud de MesProjets.txt ou
 ;;          Reference*.txt seulement
-;;    M-§   insérer un lien Org-roam vers n'importe quel nœud (recherche complète)
+;;    M-§   insérer un lien Org-roam vers n'importe quel nœud
+;;    La liste s'ouvre au curseur, filtrée par le mot déjà tapé ; la même touche
+;;    passe au nœud suivant, RET insère le lien. Si du texte est sélectionné :
+;;    choix dans le minibuffer, et la sélection devient le texte du lien.
 ;;
 ;;  Partout
 ;;    M-/   compléter un mot avec les mots des fichiers de `org-directory'
@@ -56,15 +59,94 @@ Un ~ seul reste un caractère ordinaire."
   "Filtre Org-roam : NOEUD appartient à MesProjets.txt ou à un Reference*.txt."
   (my/completion--fichier-restreint-p (org-roam-node-file noeud)))
 
+(defvar my/completion--liste-roam nil
+  "(COMMANDE . TABLE) : dernière liste de nœuds ouverte par M-. ou M-§.")
+
+(defun my/completion--noeuds-table (noeuds)
+  "Alist (TITRE . NOEUD) de NOEUDS, titres rendus uniques.
+Un titre porté par plusieurs nœuds est suivi du nom de son fichier, puis, si
+cela ne suffit pas, du début de son ID."
+  (let ((nb-titres (make-hash-table :test #'equal))
+        (vus (make-hash-table :test #'equal))
+        table)
+    (dolist (n noeuds)
+      (cl-incf (gethash (org-roam-node-title n) nb-titres 0)))
+    (dolist (n noeuds (nreverse table))
+      (let ((nom (org-roam-node-title n)))
+        (when (> (gethash nom nb-titres) 1)
+          (setq nom (format "%s (%s)" nom
+                            (file-name-nondirectory (org-roam-node-file n)))))
+        (when (gethash nom vus)
+          (setq nom (format "%s #%s" nom
+                            (substring (org-roam-node-id n)
+                                       0 (min 8 (length (org-roam-node-id n)))))))
+        (puthash nom t vus)
+        (push (cons nom n) table)))))
+
+(defun my/completion--inserer-lien (nom table)
+  "Remplace NOM, juste avant le point, par un lien vers son nœud dans TABLE."
+  (when-let ((noeud (cdr (assoc nom table))))
+    (let ((id (org-roam-node-id noeud))
+          (texte (org-roam-node-formatted noeud)))
+      (delete-region (- (point) (length nom)) (point))
+      (insert (org-link-make-string (concat "id:" id) texte))
+      (run-hook-with-args 'org-roam-post-node-insert-hook id texte))))
+
+(defun my/completion--liste-roam-p (commande)
+  "Non nil si la liste de complétion ouverte est celle de COMMANDE (M-. ou M-§)."
+  (and completion-in-region-mode
+       (eq commande (car my/completion--liste-roam))
+       (eq (nth 2 completion-in-region--data) (cdr my/completion--liste-roam))))
+
+(defun my/completion--debut-saisie ()
+  "Début du texte qui filtre la liste des nœuds.
+Début du mot avant le point, sinon le point. Si une liste de nœuds est déjà
+ouverte (passage de M-. à M-§ ou l'inverse), son début est conservé."
+  (let ((bornes (bounds-of-thing-at-point 'word)))
+    (cond ((my/completion--liste-roam-p (car my/completion--liste-roam))
+           (car completion-in-region--data))
+          ((and bornes (< (car bornes) (point))) (car bornes))
+          (t (point)))))
+
+(defun my/completion--noeuds-capf (debut table)
+  "Source `completion-at-point' : nœuds de TABLE filtrés par le texte depuis DEBUT.
+DEBUT est fixé à l'ouverture de la liste : un titre contient des espaces, et la
+liste se fermerait si le début était recalculé à chaque mot."
+  (when (<= debut (point))
+    (list debut (point) table
+          :annotation-function
+          (lambda (nom)
+            (when-let ((noeud (cdr (assoc nom table))))
+              (concat "  " (file-name-nondirectory (org-roam-node-file noeud)))))
+          :exit-function
+          (lambda (nom _etat) (my/completion--inserer-lien nom table)))))
+
+(defun my/completion--ouvrir-liste-roam (commande &optional filtre)
+  "Ouvre au curseur la liste des nœuds acceptés par FILTRE (nil : tous).
+COMMANDE est la commande appelante : sa touche fait défiler cette liste.
+Si du texte est sélectionné, `org-roam-node-insert' en fait le texte du lien."
+  (require 'org-roam nil t)
+  (if (use-region-p)
+      (org-roam-node-insert filtre)
+    (let* ((noeuds (org-roam-node-list))
+           (table (my/completion--noeuds-table
+                   (if filtre (cl-remove-if-not filtre noeuds) noeuds)))
+           (debut (my/completion--debut-saisie))
+           (completion-at-point-functions
+            (list (lambda () (my/completion--noeuds-capf debut table)))))
+      (setq my/completion--liste-roam (cons commande table))
+      (completion-at-point))))
+
 (defun my/roam-inserer-lien-gtd ()
   "Insère un lien Org-roam vers un nœud de MesProjets.txt ou de Reference*.txt."
   (interactive)
-  (org-roam-node-insert #'my/completion--noeud-restreint-p))
+  (my/completion--ouvrir-liste-roam #'my/roam-inserer-lien-gtd
+                                    #'my/completion--noeud-restreint-p))
 
 (defun my/roam-inserer-lien-tous ()
-  "Insère un lien Org-roam vers n'importe quel nœud (recherche complète)."
+  "Insère un lien Org-roam vers n'importe quel nœud."
   (interactive)
-  (org-roam-node-insert))
+  (my/completion--ouvrir-liste-roam #'my/roam-inserer-lien-tous))
 
 (after! org
   (define-key org-mode-map (kbd "M-.") #'my/roam-inserer-lien-gtd)
@@ -134,21 +216,32 @@ Seule source utilisée : ni liens Org-roam, ni autres complétions."
 
 (global-set-key (kbd "M-/") #'my/completer-mot-gtd)
 
-;; Liste Corfu ouverte : M-/ passe au mot suivant. Sans cela, M-/ relance la
-;; complétion et Corfu rouvre la liste sans mot sélectionné.
 (defun my/completion--liste-gtd-p ()
   "Non nil si la liste de complétion ouverte est celle des mots de M-/."
   (and completion-in-region-mode
        my/completion--cache
        (eq (nth 2 completion-in-region--data) (cddr my/completion--cache))))
 
-;; Le filtre laisse M-/ global sur les autres listes (ouvertes par Doom pendant
-;; la frappe) : le premier M-/ y propose les mots GTD, les suivants défilent.
+;;;; Liste Corfu ouverte : la touche qui l'a ouverte passe au suivant
+
+;; Sans cela, la touche relance la complétion et Corfu rouvre la liste sans
+;; élément sélectionné. Sur une autre liste (ouverte par Doom pendant la frappe,
+;; ou par une autre de ces touches), le filtre laisse la touche à sa commande
+;; habituelle : elle ouvre sa propre liste.
+(defun my/completion--suivant-si (test)
+  "Liaison de touche : `corfu-next' si TEST (sans argument) est non nil."
+  `(menu-item "Suivant" corfu-next
+    :filter ,(lambda (commande) (when (funcall test) commande))))
+
 (after! corfu
   (define-key corfu-map (kbd "M-/")
-              `(menu-item "Mot GTD suivant" corfu-next
-                :filter ,(lambda (commande)
-                           (when (my/completion--liste-gtd-p) commande)))))
+              (my/completion--suivant-si #'my/completion--liste-gtd-p))
+  (define-key corfu-map (kbd "M-.")
+              (my/completion--suivant-si
+               (lambda () (my/completion--liste-roam-p #'my/roam-inserer-lien-gtd))))
+  (define-key corfu-map (kbd "M-§")
+              (my/completion--suivant-si
+               (lambda () (my/completion--liste-roam-p #'my/roam-inserer-lien-tous)))))
 
 (provide 'my-completion)
 ;;; my-completion.el ends here

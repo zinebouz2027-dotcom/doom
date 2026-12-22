@@ -57,21 +57,87 @@ Pourquoi  : M-. ne propose que les projets et les références."
                "/x/ReferenceGeneral.org" nil))
     (should-not (my/completion--fichier-restreint-p f))))
 
+;; Un nœud de test = (TITRE FICHIER ID) ; org-roam n'est pas chargé ici.
+(defvar org-roam-post-node-insert-hook nil)
+(defmacro with-noeuds (noeuds &rest body)
+  "Exécute BODY avec NOEUDS, liste de (TITRE FICHIER ID), comme base Org-roam."
+  (declare (indent 1))
+  `(cl-letf (((symbol-function 'org-roam-node-list) (lambda () ,noeuds))
+             ((symbol-function 'org-roam-node-title) (lambda (n) (nth 0 n)))
+             ((symbol-function 'org-roam-node-formatted) (lambda (n) (nth 0 n)))
+             ((symbol-function 'org-roam-node-file) (lambda (n) (nth 1 n)))
+             ((symbol-function 'org-roam-node-id) (lambda (n) (nth 2 n))))
+     (let ((my/completion--liste-roam nil)) ,@body)))
+
+(defconst test-noeuds
+  '(("Migration SIRH" "/r/MesProjets.txt" "prj1")
+    ("Plan de charge" "/r/ReferenceStago.txt" "ref1")
+    ("Oiseaux migrateurs" "/r/Personnes.txt" "per1")))
+
 (ert-deftest my-completion/m-point-filtre-les-noeuds ()
-  "Objectif : filtre transmis à l'insertion de lien.
-Attendu   : M-. passe un filtre qui garde MesProjets et ReferenceStago et écarte Personnes ; M-§ ne passe aucun filtre.
+  "Objectif : nœuds proposés par M-. et M-§.
+Attendu   : M-. propose MesProjets et ReferenceStago, pas Personnes ; M-§ propose les trois.
 Pourquoi  : M-. restreint, M-§ propose tout."
-  (let (filtre-recu)
+  (with-noeuds test-noeuds
+    (cl-letf (((symbol-function 'completion-at-point) #'ignore))
+      (with-temp-buffer
+        (my/roam-inserer-lien-gtd)
+        (should (equal (mapcar #'car (cdr my/completion--liste-roam))
+                       '("Migration SIRH" "Plan de charge")))
+        (my/roam-inserer-lien-tous)
+        (should (= 3 (length (cdr my/completion--liste-roam))))))))
+
+(ert-deftest my-completion/lien-insere-au-curseur ()
+  "Objectif : M-§ et M-. de bout en bout, avec un seul nœud possible.
+Attendu   : le mot tapé est remplacé par le lien vers le nœud (tableau « lien »).
+Pourquoi  : le lien doit viser l'ID du nœud, pas seulement écrire son titre."
+  (let ((lignes (test-exemple-table
+                 (expand-file-name "completion.org" (test-exemple-dir "poste-de-travail"))
+                 "lien")))
+    (should lignes)
+    (with-noeuds test-noeuds
+      (dolist (l lignes)
+        (ert-info ((format "%S" l))
+          (with-temp-buffer
+            (insert (nth 0 l))
+            (funcall (lookup-key org-mode-map (kbd (nth 1 l))))
+            ;; Pas de boucle de commandes en batch : fermer la liste nous-mêmes.
+            (completion-in-region-mode -1)
+            (should (equal (buffer-string) (nth 2 l)))))))))
+
+(ert-deftest my-completion/titres-en-double ()
+  "Objectif : plusieurs nœuds de même titre.
+Attendu   : le fichier est ajouté au titre ; dans un même fichier, le début de l'ID aussi.
+Pourquoi  : sinon on ne pourrait pas choisir le bon nœud."
+  (with-noeuds nil
+    (should (equal (mapcar #'car (my/completion--noeuds-table
+                                  '(("Point" "/r/A.txt" "id-a") ("Point" "/r/B.txt" "id-b")
+                                    ("Point" "/r/B.txt" "id-c") ("Seul" "/r/A.txt" "id-d"))))
+                   '("Point (A.txt)" "Point (B.txt)" "Point (B.txt) #id-c" "Seul")))))
+
+(ert-deftest my-completion/debut-fixe-malgre-les-espaces ()
+  "Objectif : titres de plusieurs mots.
+Attendu   : après « Migration S », la zone complétée commence toujours à « Migration ».
+Pourquoi  : sinon la liste se ferme dès le premier espace."
+  (with-noeuds test-noeuds
+    (with-temp-buffer
+      (insert "Voir Migr")
+      (let ((debut (my/completion--debut-saisie)))
+        (insert "ation S")
+        (pcase-let ((`(,beg ,end . ,_) (my/completion--noeuds-capf debut nil)))
+          (should (equal (buffer-substring beg end) "Migration S")))))))
+
+(ert-deftest my-completion/selection-devient-texte-du-lien ()
+  "Objectif : M-. et M-§ avec du texte sélectionné.
+Attendu   : org-roam-node-insert est appelé, avec le filtre de M-. ou sans filtre pour M-§.
+Pourquoi  : la sélection reste le texte du lien, comme avant."
+  (let (appels)
     (cl-letf (((symbol-function 'org-roam-node-insert)
-               (lambda (&optional filtre &rest _) (setq filtre-recu filtre)))
-              ((symbol-function 'org-roam-node-file) #'identity))
+               (lambda (&optional filtre &rest _) (push filtre appels)))
+              ((symbol-function 'use-region-p) (lambda () t)))
       (my/roam-inserer-lien-gtd)
-      (should (functionp filtre-recu))
-      (should (funcall filtre-recu "/r/MesProjets.txt"))
-      (should (funcall filtre-recu "/r/ReferenceStago.txt"))
-      (should-not (funcall filtre-recu "/r/Personnes.txt"))
       (my/roam-inserer-lien-tous)
-      (should-not filtre-recu))))
+      (should (equal appels '(nil my/completion--noeud-restreint-p))))))
 
 (ert-deftest my-completion/raccourcis ()
   "Objectif : raccourcis de complétion.
@@ -158,26 +224,35 @@ Pourquoi  : complétion réelle dans un buffer."
       (my/completer-mot-gtd)
       (should (equal (buffer-string) "Bibliothèque")))))
 
-(ert-deftest my-completion/m-slash-defile-dans-la-liste ()
-  "Objectif : M-/ quand une liste de complétion est ouverte (tableau « defilement »).
-Attendu   : liste des mots GTD → mot suivant (corfu-next) ; autre liste ou aucune
-            liste → M-/ garde sa commande globale.
-Pourquoi  : sinon M-/ rouvre la liste sans jamais sélectionner de mot."
+(ert-deftest my-completion/defilement-dans-la-liste ()
+  "Objectif : M-/, M-. et M-§ quand une liste est ouverte (tableau « defilement »).
+Attendu   : liste ouverte par la même touche → élément suivant (corfu-next) ; autre
+            liste ou aucune liste → la touche garde sa commande.
+Pourquoi  : sinon la touche rouvre la liste sans jamais rien sélectionner."
   (require 'corfu)                         ; bouchon test/stubs/corfu.el
   (with-roamnotes
-    (let ((lignes (test-exemple-table
-                   (expand-file-name "completion.org" (test-exemple-dir "poste-de-travail"))
-                   "defilement"))
-          (mots (my/completion-mots)))
+    (let* ((lignes (test-exemple-table
+                    (expand-file-name "completion.org" (test-exemple-dir "poste-de-travail"))
+                    "defilement"))
+           (mots (my/completion-mots))
+           (noeuds (list (cons "Migration" nil))))
       (should lignes)
       (dolist (l lignes)
         (ert-info ((format "%S" l))
-          (let* ((liste (car l))
-                 (completion-in-region-mode (not (equal liste "aucune")))
-                 (completion-in-region--data
-                  (pcase liste
-                    ("mots GTD" (list 1 1 mots nil))
-                    ("autre source" (list 1 1 '("prologue" "propos") nil)))))
-            (should (eq (intern (nth 1 l))
-                        (or (lookup-key corfu-map (kbd "M-/"))
-                            (global-key-binding (kbd "M-/")))))))))))
+          (pcase-let* ((`(,liste ,touche ,commande . ,_) l)
+                       (touche (kbd touche))
+                       (completion-in-region-mode (not (equal liste "aucune")))
+                       (my/completion--liste-roam
+                        (pcase liste
+                          ("nœuds M-." (cons 'my/roam-inserer-lien-gtd noeuds))
+                          ("nœuds M-§" (cons 'my/roam-inserer-lien-tous noeuds))))
+                       (completion-in-region--data
+                        (list 1 1 (pcase liste
+                                    ("mots GTD" mots)
+                                    ((or "nœuds M-." "nœuds M-§") noeuds)
+                                    (_ '("prologue" "propos")))
+                              nil)))
+            (should (eq (intern commande)
+                        (or (lookup-key corfu-map touche)
+                            (lookup-key org-mode-map touche)
+                            (global-key-binding touche))))))))))
