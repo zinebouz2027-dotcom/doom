@@ -144,7 +144,7 @@ Invariant de rythme : un =TOREVIEW= daté d'une semaine passée est une violatio
 (=RULE-TOREVIEW-DateReview=). Les notes de réunion doivent donc être clarifiées *dans la semaine*.
 
 * 5. Agir
-- Choix du jour : les =ActionDuJour= marquées =[#A]=, sans date ou à =DateEchue= (vue =ec=, INV-PIL-9).
+- Choix du jour : les =ActionDuJour= marquées =[#A]=, sans date ou à =DateEchue=, détente comprise (vue =ec=, INV-PIL-9).
 - Choix par contexte : =@P= / =@T= (vues =ep= / =et=), détente par durée (vue =ed=).
 - Choix par priorité : matrice d'Eisenhower (projets A+B, puis NEXT/DELEGATED A, B, puis projets C, puis les dates échues).
 - Le temps est pointé automatiquement à la capture des points et des revues (=:clock-in t=, =:clock-keep t=).
