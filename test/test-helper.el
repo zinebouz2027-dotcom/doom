@@ -277,6 +277,8 @@ carte = global ou le nom d'une keymap (ex. org-mode-map)."
 
 (defvar org-default-travail-file nil)
 (defvar org-default-point-file nil)
+(defvar org-default-perso-travail-file nil)
+(defvar org-default-perso-point-file nil)
 (defvar org-default-notes-file nil)
 (defvar gtd-directory nil)
 

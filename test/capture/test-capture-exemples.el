@@ -35,8 +35,11 @@ Pourquoi  : le tableau est la référence lisible des captures (voir sa colonne 
       (ert-info ((format "%S" l))
         (should m)
         (should (equal desc (nth 1 m)))
-        (should (eq (nth 1 cible) (if (equal fichier "inbox") 'org-default-travail-file
-                                    'org-default-point-file)))
+        (should (eq (nth 1 cible)
+                    (cdr (assoc fichier '(("inbox" . org-default-travail-file)
+                                          ("journal" . org-default-point-file)
+                                          ("inbox-perso" . org-default-perso-travail-file)
+                                          ("journal-perso" . org-default-perso-point-file))))))
         (should (equal (nth 2 cible) (unless (equal titre "—") titre)))
         (should (string-prefix-p debut (nth 4 m)))
         (should (equal (plist-get options :tree-type) (and (equal arbre "semaine") 'week)))
@@ -53,7 +56,7 @@ Pourquoi  : un modèle ajouté sans être décrit ne serait pas vérifiable."
 
 (ert-deftest capture-exemples/groupes ()
   "Objectif : entrées de groupe du menu de capture.
-Attendu   : tableau « groupes » : T = Personnes, S = Suivi, sans modèle propre.
+Attendu   : tableau « groupes » : T = Personnes, S = Suivi, P = Perso, sans modèle propre.
 Pourquoi  : un groupe n'est qu'un sous-menu qui rassemble des touches à 2 lettres."
   (dolist (l (test-exemple-table (test-capture-fichier "modeles.org") "groupes"))
     (ert-info ((car l))

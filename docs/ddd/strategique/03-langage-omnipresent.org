@@ -54,7 +54,7 @@ Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondan
 | =HeadingWaiting=     | =WAITING=      | Attente d'un événement ou d'un =TagActeur= *sur qui je n'ai pas autorité* (GTD : /Waiting For/)                     |
 | =HeadingSomeday=     | =SOMEDAY=      | Action non engagée (GTD : /Someday/Maybe/), formulée comme un =HeadingNext=                                         |
 | =HeadingRecurrent=   | =HABIT=        | Comportement récurrent, sans fin après une occurrence réussie                                                       |
-| =HeadingToReview=    | =TOREVIEW=     | Note de réunion ou de journal à clarifier en =DailyReview= ou =WeeklyReview=. Présent uniquement dans le =FichierJournal= |
+| =HeadingToReview=    | =TOREVIEW=     | Note de réunion ou de journal à clarifier en =DailyReview= ou =WeeklyReview=. Présent uniquement dans le =FichierJournal= et le =FichierJournalPerso= |
 | =HeadingDone=        | =DONE=         | Engagement terminé, sans action ni suivi restant                                                                    |
 | =HeadingRevu=        | =REVU [date]=  | =HeadingToReview= relu et laissé dans le Journal (résultat de ~fpe-org-agenda-tag-copy~). Ce n'est pas un =TodoKeyword= |
 
@@ -98,6 +98,8 @@ Ce ne sont pas des =TodoKeyword=. Deux calculs distincts existent :
 | =FichierInbox=             | =Tmp/AClasser.txt= > « Inbox »                  | Collecte                                               |
 | =FichierInboxMail=         | =Tmp/InboxMail.txt=                             | Mails Outlook à trier                                  |
 | =FichierJournal=           | =Tmp/journal.txt= > « Journal » (arbre hebdomadaire) | Points, revues, pointage du temps                 |
+| =FichierInboxPerso=        | =Tmp/PersoAClasser.txt= > « Inbox »             | Collecte personnelle (=@P=)                            |
+| =FichierJournalPerso=      | =Tmp/PersoJournal.txt= > « Journal »            | Journal et points personnels (=@P=)                    |
 | =FichierWeeklyReview=      | =WeeklyReview-AAAA-Www.org=                     | Livrable de l'=AuditIA= ; ce n'est *pas* un fichier GTD |
 
 * Revues et audits
