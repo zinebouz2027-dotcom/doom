@@ -282,3 +282,15 @@ Pourquoi  : Org ne reconnaît une action que si son mot-clé est déclaré dans 
           (goto-char (point-min))
           (ert-info ((format "%S" (car cas)))
             (should (eq (cdr cas) (and (re-search-forward "^NEXT Faire Tchigong" nil t) t)))))))))
+
+(ert-deftest my-capture/audit-dans-la-weekly ()
+  "Objectif : rappel de l'AuditFormel dans les revues (INV-CAP-4).
+Attendu   : une action NEXT « Lancer l’audit » dans w et Pw, sous « Clôture de la weekly » ; rien dans D et PD ;
+            la commande citée existe.
+Pourquoi  : l'audit est à la demande, sans rappel il serait oublié."
+  (let ((ligne "^\\*\\* Clôture de la weekly\n\\*\\*\\* NEXT Lancer l’audit .*(M-x gtd-audit-buffer)"))
+    (dolist (k '("w" "Pw"))
+      (should (string-match-p ligne (nth 4 (assoc k org-capture-templates)))))
+    (dolist (k '("D" "PD"))
+      (should-not (string-match-p "gtd-audit" (nth 4 (assoc k org-capture-templates)))))
+    (should (commandp 'gtd-audit-buffer))))

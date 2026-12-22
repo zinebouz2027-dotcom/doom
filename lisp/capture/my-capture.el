@@ -169,6 +169,7 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
 *** NEXT Préparer mentalement les réunions importantes
 *** NEXT Ajuster les listes d’actions en conséquence
 ** Clôture de la weekly
+*** NEXT Lancer l’audit sur chaque fichier GTD (M-x gtd-audit-buffer) et corriger les violations
 *** NEXT Vérifier que le système est complet et fiable
 *** NEXT Noter un point de vigilance ou d’amélioration
 *** NEXT Se déclarer prêt pour la semaine suivante
