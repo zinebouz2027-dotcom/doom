@@ -44,7 +44,7 @@
 (load! "lisp/environnement/my-org-late")     ; fichiers Org, org-drill, org-roam (écrase Doom)
 (load! "lisp/capture/my-capture")            ; modèles de capture
 (load! "lisp/pilotage/my-agenda-tag")        ; agenda par TagActeur (M-a / M-A)
-(load! "lisp/pilotage/my-schedweek")         ; M-x schedweek : répétition les jours ouvrés
+(load! "lisp/pilotage/my-schedweek")         ; SCHEDWEEK: = SCHEDULED: sans le week-end
 (load! "lisp/versionnement/my-autocommit")   ; commit git automatique à chaque sauvegarde
 (load! "lisp/audit/gtd-audit")               ; AuditFormel (RULE-…)
 (load! "lisp/ingestion/inbox-mail")          ; tri de l'InboxMail

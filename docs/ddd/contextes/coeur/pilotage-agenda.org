@@ -31,10 +31,17 @@ Modules : =my-agenda.el=, =my-agenda-tag.el=, =my-schedweek.el=.
 NEXT Appeler le responsable HSE (Fiche d'entreprise < Prévention)
 WAITING Recevoir le plan :@Bob: (Visite des locaux < Fiche d'entreprise < Prévention)
 #+end_example
-- INV-PIL-11 :: une action =SchedWeek= se répète du lundi au vendredi. Après =DONE=, Org avance la date selon le répéteur ; si elle tombe un samedi ou un dimanche, elle est repoussée au lundi (~schedweek-reporter-weekend~).
-  - Elle se pose avec ~M-x schedweek~, dans un fichier ou dans l'agenda : =SCHEDULED= avec =+1d= (~schedweek-repeteur~), propriétés =SCHEDWEEK= et =REPEAT_TO_STATE= (l'action revient à son =TodoKeyword=, et non au premier de =#+TODO:=).
-  - La propriété ne vaut que pour l'action qui la porte : elle n'est pas héritée. ~C-u M-x schedweek~ la retire.
+- INV-PIL-11 :: =SCHEDWEEK:= est un mot-clé de planification lu partout comme =SCHEDULED:= (agenda, retards, vues, audit, MCP), pour une répétition du lundi au vendredi. Après =DONE=, la date avance selon le répéteur ; si elle tombe un samedi ou un dimanche, elle est repoussée au lundi.
+#+begin_example
+,* HABIT Relire les alertes
+SCHEDWEEK: <2026-12-25 ven. +1d>
+#+end_example
+  - La ligne suffit, sans propriété. Elle se tape à la main ou s'écrit avec ~M-x schedweek~ (fichier ou agenda).
+  - Après =DONE=, l'action retrouve son =TodoKeyword= (à défaut =HABIT=), et non le premier de =#+TODO:=.
+  - L'agenda n'annonce pas la répétition les samedis et dimanches à venir.
+  - =C-c C-s= la remplace par un =SCHEDULED= ; =C-u C-c C-s= la supprime.
   - Les jours fériés ne sont pas gérés.
+  - Ce mot-clé n'existe pas dans Org : =my-schedweek.el= complète ses motifs internes. Sans ce module (autre application, autre poste), la ligne n'est plus une planification.
   - Exemples : =test/pilotage/exemples/schedweek.org=.
 - Horizon :: ~my/agenda-date~ N = dimanche de la =SemaineCourante= + N semaines.
 

@@ -107,7 +107,7 @@
                   ((member s '(":PROPERTIES:" ":LOGBOOK:")) (setq in-drawer t))
                   ((and in-drawer (equal s ":END:")) (setq in-drawer nil))
                   ((or in-drawer (string-empty-p s)
-                       (string-match-p "\\`\\(SCHEDULED:\\|DEADLINE:\\|CLOSED:\\|#\\+\\)" s)) nil)
+                       (string-match-p "\\`\\(SCHEDULED:\\|SCHEDWEEK:\\|DEADLINE:\\|CLOSED:\\|#\\+\\)" s)) nil)
                   (t (setq found t)))))
              found)))))
 
