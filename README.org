@@ -82,7 +82,7 @@ Le profil est choisi par la variable d'environnement =MY_ENV= (=PERSO= ou non), 
 | =~mepr=         | dans le minibuffer : recherche approximative (=mes pro= : recherche exacte multi-mots) |
 | =M-.=           | dans un fichier Org : lien Org-roam vers =MesProjets.txt= ou =Reference*.txt= seulement |
 | =M-§=           | dans un fichier Org : lien Org-roam vers n'importe quel nœud                        |
-| =M-/=           | compléter un mot avec les mots de =GTD/RoamNotes= (sans sous-dossiers ni liens roam) |
+| =M-/=           | compléter un mot avec les mots de =GTD/RoamNotes= (sans sous-dossiers ni liens roam) ; =M-/= de nouveau : mot suivant, =RET= : insérer |
 
 * Organisation du code par sous-domaine
 | Dossier                   | Sous-domaine (type)                  | Rôle                                                        |

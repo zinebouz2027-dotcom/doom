@@ -16,7 +16,7 @@
 ;;  Partout
 ;;    M-/   compléter un mot avec les mots des fichiers de `org-directory'
 ;;          (GTD/RoamNotes, SANS les sous-dossiers), sans proposer de liens
-;;          Org-roam ni le texte des liens
+;;          Org-roam ni le texte des liens ; M-/ de nouveau : mot suivant
 
 ;;; Code:
 
@@ -133,6 +133,22 @@ Seule source utilisée : ni liens Org-roam, ni autres complétions."
     (completion-at-point)))
 
 (global-set-key (kbd "M-/") #'my/completer-mot-gtd)
+
+;; Liste Corfu ouverte : M-/ passe au mot suivant. Sans cela, M-/ relance la
+;; complétion et Corfu rouvre la liste sans mot sélectionné.
+(defun my/completion--liste-gtd-p ()
+  "Non nil si la liste de complétion ouverte est celle des mots de M-/."
+  (and completion-in-region-mode
+       my/completion--cache
+       (eq (nth 2 completion-in-region--data) (cddr my/completion--cache))))
+
+;; Le filtre laisse M-/ global sur les autres listes (ouvertes par Doom pendant
+;; la frappe) : le premier M-/ y propose les mots GTD, les suivants défilent.
+(after! corfu
+  (define-key corfu-map (kbd "M-/")
+              `(menu-item "Mot GTD suivant" corfu-next
+                :filter ,(lambda (commande)
+                           (when (my/completion--liste-gtd-p) commande)))))
 
 (provide 'my-completion)
 ;;; my-completion.el ends here

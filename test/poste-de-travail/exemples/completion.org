@@ -39,3 +39,11 @@ image.png et un sous-dossier Tmp/.
 | Souterrain    | non             | dans Tmp/ : les sous-dossiers sont ignorés                    |
 | Photographie  | non             | dans image.png : seuls les .txt et .org sont lus              |
 | et            | non             | moins de 4 lettres                                            |
+
+* M-/ : appuis répétés
+#+NAME: defilement
+| liste ouverte | commande lancée par M-/ | pourquoi                                                        |
+|---------------+-------------------------+-----------------------------------------------------------------|
+| aucune        | my/completer-mot-gtd    | premier appui : ouvre la liste des mots de GTD/RoamNotes        |
+| mots GTD      | corfu-next              | appuis suivants : mot suivant de la liste                       |
+| autre source  | my/completer-mot-gtd    | liste ouverte par Doom pendant la frappe : M-/ la remplace      |
