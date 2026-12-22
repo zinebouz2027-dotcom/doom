@@ -64,7 +64,7 @@ Colonne « Org / GTD » : la notion Org mode (=org-element=) ou GTD correspondan
 | =HeadingAction=     | =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =SOMEDAY=    | Catégorie de l'audit. =TODO=, =HABIT= et =PROJET= en sont exclus volontairement (=RULE-HABIT-ProjetPasUniquementHabit=) |
 | =HeadingDelegation= | =TODELEGATE=, =DELEGATED=, =WAITING=                       | Chacun exige un =TagActeur= unique et une =Planification=                                 |
 | =HeadingSuivi=      | =NEXT=, =TODELEGATE=, =DELEGATED=, =WAITING=, =HABIT=      | Ce qui compte dans le =BilanProjet= de l'agenda. *Différent* de =HeadingAction= : =SOMEDAY= n'y est pas, =HABIT= y est |
-| =ActionDuJour=      | =HeadingSuivi= marqué =[#A]=                               | Action à faire aujourd'hui : =[#A]= sur l'action elle-même, sans date ou à =DateEchue= ; jamais datée dans le futur (vue =ec=) |
+| =ActionDuJour=      | =HeadingSuivi= marqué =[#A]=                               | Action à faire aujourd'hui : =[#A]= sur l'action elle-même, sans date ou à =DateEchue= ; jamais datée dans le futur ; =@Detente= comprise (vue =ec=) |
 | =HeadingStructure=  | =AREA=, =OBJECTIF=, =PROJET=                               | Ossature verticale : =HeadingArea= → =HeadingObjectif= → =HeadingProjet= → =HeadingAction= |
 
 * États déduits d'un HeadingProjet

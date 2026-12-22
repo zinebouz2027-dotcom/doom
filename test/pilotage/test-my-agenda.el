@@ -179,8 +179,8 @@ Pourquoi  : les lignes d'action et les autres blocs ne doivent pas changer."
 
 (ert-deftest my-agenda/ec-actions-du-jour ()
   "Objectif : vue ec = ActionDuJour (INV-PIL-9).
-Attendu   : actions [#A] sans date, du jour ou en retard, de tout projet ou hors projet ; ni date future,
-            ni autre priorité, ni détente, ni TODO, ni DONE, ni ligne PROJET.
+Attendu   : actions [#A] sans date, du jour ou en retard, de tout projet ou hors projet, détente comprise ;
+            ni date future, ni autre priorité, ni TODO, ni DONE, ni ligne PROJET.
 Pourquoi  : savoir quoi faire aujourd'hui, sans rien d'autre à l'écran."
   (let* ((dir (make-temp-file "agenda-ec-" t))
          (src (test-write-file
@@ -198,7 +198,7 @@ Pourquoi  : savoir quoi faire aujourd'hui, sans rien d'autre à l'écran."
                        "** NEXT Non sans priorité\n"
                        "** NEXT [#B] Non priorité B\nSCHEDULED: " (test-date 0) "\n"
                        "* NEXT [#A] Oui hors projet\n"
-                       "* NEXT [#A] Non détente :@Detente:\n")))
+                       "* NEXT [#A] Oui détente :@Detente:\n")))
          (org-agenda-files (list src))
          (org-agenda-window-setup 'current-window)
          (org-agenda-sticky nil))
@@ -208,8 +208,8 @@ Pourquoi  : savoir quoi faire aujourd'hui, sans rien d'autre à l'écran."
           (let ((lignes (split-string (buffer-substring-no-properties (point-min) (point-max))
                                       "\n" t)))
             (should (equal "Actions du jour (#A)" (car lignes)))
-            (should (equal '("sans date" "en retard" "échéance du jour" "habitude" "hors projet")
-                           (mapcar (lambda (l) (and (string-match "\\[#A\\] Oui \\(.*?\\) *\\'" l)
+            (should (equal '("sans date" "en retard" "échéance du jour" "habitude" "hors projet" "détente")
+                           (mapcar (lambda (l) (and (string-match "\\[#A\\] Oui \\(.*?\\) *\\(?::@Detente:\\)?\\'" l)
                                                     (match-string 1 l)))
                                    (cdr lignes))))))
       (when (get-file-buffer src) (kill-buffer (get-file-buffer src)))

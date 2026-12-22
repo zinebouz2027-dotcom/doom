@@ -245,3 +245,19 @@ Pourquoi  : ne jamais écraser un en-tête personnalisé."
     (with-temp-file org-default-perso-travail-file (insert "* Inbox\n** Existant\n"))
     (my/capture-assurer-fichier-perso 'org-default-perso-travail-file)
     (should (equal "* Inbox\n** Existant\n" (test-perso-lire org-default-perso-travail-file)))))
+
+(ert-deftest my-capture/perso-daily-dans-la-vue-ec ()
+  "Objectif : les NEXT [#A] de PersoJournal.txt dans la vue ec (actions du jour).
+Attendu   : après une capture PD, elles y sont si la ligne #+TODO: du fichier contient NEXT, sinon non.
+Pourquoi  : Org ne reconnaît une action que si son mot-clé est déclaré dans le fichier."
+  (dolist (cas '(("#+TODO: NEXT TOREVIEW | DONE\n" . t) ("#+TODO: TOREVIEW | REVU\n" . nil)))
+    (with-fichiers-perso
+      (with-temp-file org-default-point-file (insert (car cas) "* Journal\n"))
+      (test-perso-capturer "PD")
+      (with-current-buffer (find-buffer-visiting org-default-perso-point-file) (save-buffer))
+      (let ((org-agenda-window-setup 'current-window) (org-agenda-sticky nil))
+        (save-window-excursion
+          (org-agenda nil "ec")
+          (goto-char (point-min))
+          (ert-info ((car cas))
+            (should (eq (cdr cas) (and (re-search-forward "NEXT \\[#A\\]" nil t) t)))))))))

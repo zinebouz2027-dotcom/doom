@@ -143,7 +143,7 @@ PROJET : masqué si toutes ses actions sont datées dans le futur."
 ;;;; Actions du jour
 
 (defun my/agenda--bloc-actions-du-jour ()
-  "Bloc `tags-todo' des actions du jour, hors détente.
+  "Bloc `tags-todo' des actions du jour, détente comprise.
 Une action du jour porte elle-même la priorité [#A] (celle de son PROJET ne
 compte pas) et n'est pas datée uniquement dans le futur (voir
 `my/agenda-skip-actions-futures')."
