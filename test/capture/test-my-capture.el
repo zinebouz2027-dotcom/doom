@@ -14,10 +14,10 @@ Pourquoi  : deux modèles sur la même touche : seul le premier serait accessibl
 
 (ert-deftest my-capture/touches-attendues ()
   "Objectif : présence de toutes les touches.
-Attendu   : T, TX…TD, S, Sk…Ss, t, n, j, p, f, D, w, P et Pt, Pn, Pj, Pp existent.
+Attendu   : T, TX…TD, S, Sk…Ss, t, n, j, p, f, D, w, P et Pt, Pn, Pj, Pp, PD, Pw existent.
 Pourquoi  : ce sont les captures utilisées au quotidien."
   (dolist (k '("T" "TX" "TN" "TH" "TC" "TV" "TD" "S" "Sk" "Sd" "Sm" "Ss"
-               "t" "n" "j" "p" "f" "D" "w" "P" "Pt" "Pn" "Pj" "Pp"))
+               "t" "n" "j" "p" "f" "D" "w" "P" "Pt" "Pn" "Pj" "Pp" "PD" "Pw"))
     (should (assoc k org-capture-templates))))
 
 (ert-deftest my-capture/groupes-avant-sous-touches ()
@@ -172,7 +172,7 @@ Pourquoi  : de bout en bout : plus d'erreur « Heading not found on level 1: Jou
         (should (string-match-p "^\\*\\* [0-9]\\{4\\}$" c))
         (should (string-match-p "Detente" c))))))
 
-;;;; Captures perso (Pt, Pn, Pj, Pp)
+;;;; Captures perso (Pt, Pn, Pj, Pp, PD, Pw)
 
 (defmacro with-fichiers-perso (&rest corps)
   "CORPS avec AClasser.txt et journal.txt existants et les fichiers perso absents."
@@ -202,22 +202,22 @@ Pourquoi  : de bout en bout : plus d'erreur « Heading not found on level 1: Jou
 (defun test-perso-lire (f) (with-temp-buffer (insert-file-contents f) (buffer-string)))
 
 (ert-deftest my-capture/perso-memes-gabarits ()
-  "Objectif : Pt, Pn, Pj, Pp sont les mêmes captures que t, n, j, p.
+  "Objectif : Pt, Pn, Pj, Pp, PD, Pw sont les mêmes captures que t, n, j, p, D, w.
 Attendu   : même gabarit et mêmes options ; seul le fichier change.
-Pourquoi  : une évolution de t, n, j ou p doit aussi s'appliquer côté perso."
-  (dolist (k '("t" "n" "j" "p"))
+Pourquoi  : une évolution de t, n, j, p, D ou w doit aussi s'appliquer côté perso."
+  (dolist (k '("t" "n" "j" "p" "D" "w"))
     (let ((pro (assoc k org-capture-templates))
           (perso (assoc (concat "P" k) org-capture-templates)))
       (should (equal (nthcdr 4 pro) (nthcdr 4 perso)))
       (should (equal (nthcdr 2 (nth 3 pro)) (nthcdr 2 (nth 3 perso)))))))
 
 (ert-deftest my-capture/perso-captures-reelles ()
-  "Objectif : vraies captures Pn, Pt, Pj, Pp alors que les fichiers perso n'existent pas.
+  "Objectif : vraies captures Pn, Pt, Pj, Pp, PD, Pw alors que les fichiers perso n'existent pas.
 Attendu   : fichiers créés avec @P et la ligne #+TODO: ; mots-clés reconnus ; fichiers pro intacts.
 Pourquoi  : première utilisation, sans mélanger perso et travail."
   (with-fichiers-perso
     (let ((pro (mapcar #'test-perso-lire (list org-default-travail-file org-default-point-file))))
-      (mapc #'test-perso-capturer '("Pn" "Pt" "Pj" "Pp"))
+      (mapc #'test-perso-capturer '("Pn" "Pt" "Pj" "Pp" "PD" "Pw"))
       (let ((inbox (test-perso-lire org-default-perso-travail-file))
             (journal (test-perso-lire org-default-perso-point-file)))
         (should (string-prefix-p "#+FILETAGS: :@P:\n#+TODO: NEXT TODO | DONE\n" inbox))
@@ -225,7 +225,9 @@ Pourquoi  : première utilisation, sans mélanger perso et travail."
         (should (string-match-p "^\\*\\* TODO" inbox))
         (should (string-prefix-p "#+FILETAGS: :@P:\n#+TODO: TOREVIEW | REVU\n" journal))
         (should (string-match-p "^\\* Journal$" journal))
-        (should (string-match-p "^\\*+ TOREVIEW \\[" journal)))
+        (should (string-match-p "^\\*+ TOREVIEW \\[" journal))
+        (should (string-match-p "^\\*+ \\[.*\\[DailyReview\\]\\]" journal))
+        (should (string-match-p "^\\*+ \\[.*\\[WeeklyReview\\]\\]" journal)))
       (with-current-buffer (find-file-noselect org-default-perso-travail-file)
         (goto-char (point-min)) (re-search-forward "^\\*\\* NEXT")
         (should (equal "NEXT" (org-get-todo-state)))

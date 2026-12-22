@@ -38,7 +38,7 @@
 (setq org-default-travail-file (concat org-directory "Tmp/AClasser.txt"))
 (make-directory (file-name-directory org-default-travail-file) t)
 (setq org-default-point-file (concat org-directory "Tmp/journal.txt"))
-;; Leurs équivalents personnels (captures Pt, Pn, Pj, Pp).
+;; Leurs équivalents personnels (captures Pt, Pn, Pj, Pp, PD, Pw).
 (setq org-default-perso-travail-file (concat org-directory "Tmp/PersoAClasser.txt"))
 (setq org-default-perso-point-file (concat org-directory "Tmp/PersoJournal.txt"))
 

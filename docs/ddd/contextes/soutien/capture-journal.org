@@ -26,6 +26,8 @@ Module : =my-capture.el=.
 | =Pn=            | NEXT perso               | =PersoAClasser.txt= > Inbox   | comme =n=                                            |
 | =Pj=            | Journal perso            | =PersoJournal.txt=, datetree *quotidien* | comme =j=, pointé                         |
 | =Pp=            | Point perso              | =PersoJournal.txt=, semaine   | comme =p=, pointé                                    |
+| =PD=            | DailyReview perso        | =PersoJournal.txt=, semaine   | comme =D=, même check-list, pointé                   |
+| =Pw=            | WeeklyReview perso       | =PersoJournal.txt=, semaine   | comme =w=, même check-list, pointé                   |
 
 *Fichiers perso* (groupe =P=) : =Tmp/PersoAClasser.txt= et =Tmp/PersoJournal.txt= sont créés à la première capture (~my/capture-assurer-fichier-perso~).
 - Invariant INV-CAP-3 :: un fichier perso créé porte =#+FILETAGS: :@P:= (tout son contenu hérite du contexte Personnel) et les lignes =#+TODO:= de =AClasser.txt= ou de =journal.txt=. Un fichier existant n'est jamais modifié.

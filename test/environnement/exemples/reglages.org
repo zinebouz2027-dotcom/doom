@@ -12,7 +12,7 @@
 | org-default-travail-file       | {{ORG}}Tmp/AClasser.txt         | FichierInbox : toujours dans Tmp/ (captures t et n)    |
 | org-default-point-file         | {{ORG}}Tmp/journal.txt          | FichierJournal : toujours dans Tmp/ (points et revues) |
 | org-default-perso-travail-file | {{ORG}}Tmp/PersoAClasser.txt    | Inbox personnelle (captures Pt et Pn)                  |
-| org-default-perso-point-file   | {{ORG}}Tmp/PersoJournal.txt     | Journal personnel (captures Pj et Pp)                  |
+| org-default-perso-point-file   | {{ORG}}Tmp/PersoJournal.txt     | Journal personnel (captures Pj, Pp, PD et Pw)          |
 | org-archive-location           | {{GTD}}Archive/%s_archive.txt:: | un fichier d'archive par fichier source                |
 | org-roam-directory             | {{ORG}}                         | Org-roam travaille sur les mêmes fichiers              |
 | org-drill-directory            | {{ORG}}                         | révisions espacées dans le dossier du profil           |

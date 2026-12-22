@@ -99,7 +99,7 @@ Ce ne sont pas des =TodoKeyword=. Deux calculs distincts existent :
 | =FichierInboxMail=         | =Tmp/InboxMail.txt=                             | Mails Outlook à trier                                  |
 | =FichierJournal=           | =Tmp/journal.txt= > « Journal » (arbre hebdomadaire) | Points, revues, pointage du temps                 |
 | =FichierInboxPerso=        | =Tmp/PersoAClasser.txt= > « Inbox »             | Collecte personnelle (=@P=)                            |
-| =FichierJournalPerso=      | =Tmp/PersoJournal.txt= > « Journal »            | Journal et points personnels (=@P=)                    |
+| =FichierJournalPerso=      | =Tmp/PersoJournal.txt= > « Journal »            | Journal, points et revues personnels (=@P=)            |
 | =FichierWeeklyReview=      | =WeeklyReview-AAAA-Www.org=                     | Livrable de l'=AuditIA= ; ce n'est *pas* un fichier GTD |
 
 * Revues et audits
