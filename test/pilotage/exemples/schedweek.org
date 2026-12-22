@@ -1,0 +1,11 @@
+# OBJECTIF : SCHEDWEEK, répétition du lundi au vendredi (INV-PIL-11)
+# LECTURE  : une ligne = une action posée avec M-x schedweek, puis passée à DONE.
+#            Dates fixes, car le cas dépend du jour de la semaine (le 2026-12-22 est un mardi).
+
+| date choisie | date écrite | après DONE | pourquoi                                   |
+|--------------+-------------+------------+--------------------------------------------|
+| 2026-12-22   | 2026-12-22  | 2026-12-23 | mardi → mercredi                           |
+| 2026-12-24   | 2026-12-24  | 2026-12-25 | jeudi → vendredi (jours fériés non gérés)  |
+| 2026-12-25   | 2026-12-25  | 2026-12-28 | vendredi → lundi                           |
+| 2026-12-26   | 2026-12-28  | 2026-12-29 | samedi choisi : commence le lundi          |
+| 2026-12-27   | 2026-12-28  | 2026-12-29 | dimanche choisi : commence le lundi        |

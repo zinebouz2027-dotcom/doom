@@ -99,7 +99,7 @@ Question GTD : « Est-ce actionnable ? »
   - je la fais moi-même : =NEXT= (date facultative ; si elle est datée, la date doit être après cette semaine) ;
   - je la confie à quelqu'un sur qui j'ai autorité : =TODELEGATE= (avant la délégation) puis =DELEGATED= (après), avec un =TagActeur= =@Nom= et une date ;
   - elle dépend de quelqu'un sur qui je n'ai pas autorité : =WAITING=, avec un =TagActeur= et une date ;
-  - c'est un comportement à répéter : =HABIT=, avec répéteur.
+  - c'est un comportement à répéter : =HABIT=, avec répéteur (jours ouvrés seulement : ~M-x schedweek~).
 - Note de réunion (=TOREVIEW=) :: transformer son contenu en éléments GTD, puis la marquer =REVU [date]= (~M-A~) ou la supprimer.
 
 * 3. Organiser
