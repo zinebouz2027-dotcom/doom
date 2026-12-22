@@ -151,7 +151,7 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 |---------------------+-------+--------------------|
 | audit               |    28 |                 50 |
 | pilotage            |    31 |                  4 |
-| capture             |    28 |                 15 |
+| capture             |    29 |                 15 |
 | ingestion           |    13 |                 15 |
 | environnement       |    16 |                  2 |
 | noyau               |     6 |                  1 |
@@ -159,4 +159,4 @@ attendu et sa raison. Mode d'emploi : [[file:test/README.org][test/README.org]].
 | connaissance        |     2 |                  1 |
 | poste-de-travail    |    31 |                  7 |
 | mcp                 |    55 |                  9 |
-| *Total*             |   229 |                107 |
+| *Total*             |   230 |                107 |

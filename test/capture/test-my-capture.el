@@ -220,10 +220,10 @@ Pourquoi  : première utilisation, sans mélanger perso et travail."
       (mapc #'test-perso-capturer '("Pn" "Pt" "Pj" "Pp" "PD" "Pw"))
       (let ((inbox (test-perso-lire org-default-perso-travail-file))
             (journal (test-perso-lire org-default-perso-point-file)))
-        (should (string-prefix-p "#+FILETAGS: :@P:\n#+TODO: NEXT TODO | DONE\n" inbox))
+        (should (string-prefix-p (concat "#+FILETAGS: :@P:\n" test-mcp-todo) inbox))
         (should (string-match-p "^\\* Inbox\n\\*\\* NEXT" inbox))
         (should (string-match-p "^\\*\\* TODO" inbox))
-        (should (string-prefix-p "#+FILETAGS: :@P:\n#+TODO: TOREVIEW | REVU\n" journal))
+        (should (string-prefix-p (concat "#+FILETAGS: :@P:\n" test-mcp-todo) journal))
         (should (string-match-p "^\\* Journal$" journal))
         (should (string-match-p "^\\*+ TOREVIEW \\[" journal))
         (should (string-match-p "^\\*+ \\[.*\\[DailyReview\\]\\]" journal))
@@ -246,18 +246,39 @@ Pourquoi  : ne jamais écraser un en-tête personnalisé."
     (my/capture-assurer-fichier-perso 'org-default-perso-travail-file)
     (should (equal "* Inbox\n** Existant\n" (test-perso-lire org-default-perso-travail-file)))))
 
+(ert-deftest my-capture/perso-entete-todo-toujours-complet ()
+  "Objectif : ligne #+TODO: d'un fichier perso créé (INV-CAP-3).
+Attendu   : celle du fichier source si elle est complète, sinon la séquence de référence.
+Pourquoi  : sans NEXT déclaré, les actions perso n'apparaissent dans aucune vue d'agenda."
+  (let ((complete "#+TODO: AREA PROJET OBJECTIF NEXT(n) TODO(t) WAITING DELEGATED TODELEGATE SOMEDAY HABIT TOREVIEW | DONE(d!) KILL\n"))
+    (dolist (cas `((,complete . ,complete)              ; complète, personnalisée : copiée
+                   ("#+TODO: TOREVIEW | REVU\n" . ,test-mcp-todo)
+                   ("" . ,test-mcp-todo)
+                   (nil . ,test-mcp-todo)))             ; fichier source absent
+      (with-fichiers-perso
+        (if (car cas)
+            (with-temp-file org-default-point-file (insert (car cas) "* Journal\n"))
+          (delete-file org-default-point-file))
+        (my/capture-assurer-fichier-perso 'org-default-perso-point-file)
+        (ert-info ((format "%S" (car cas)))
+          (should (equal (concat "#+FILETAGS: :@P:\n" (cdr cas))
+                         (test-perso-lire org-default-perso-point-file))))))))
+
 (ert-deftest my-capture/perso-daily-dans-la-vue-ec ()
   "Objectif : les NEXT [#A] de PersoJournal.txt dans la vue ec (actions du jour).
-Attendu   : après une capture PD, elles y sont si la ligne #+TODO: du fichier contient NEXT, sinon non.
+Attendu   : après une capture PD, elles y sont si le fichier vient d'être créé ; elles n'y sont
+            pas si un fichier existant n'a pas de ligne #+TODO: avec NEXT.
 Pourquoi  : Org ne reconnaît une action que si son mot-clé est déclaré dans le fichier."
-  (dolist (cas '(("#+TODO: NEXT TOREVIEW | DONE\n" . t) ("#+TODO: TOREVIEW | REVU\n" . nil)))
+  (dolist (cas '((nil . t) ("* Journal\n" . nil)))
     (with-fichiers-perso
-      (with-temp-file org-default-point-file (insert (car cas) "* Journal\n"))
+      (when (car cas)
+        (with-temp-file org-default-perso-point-file (insert (car cas)))
+        (setq org-agenda-files (list org-default-perso-point-file)))
       (test-perso-capturer "PD")
       (with-current-buffer (find-buffer-visiting org-default-perso-point-file) (save-buffer))
       (let ((org-agenda-window-setup 'current-window) (org-agenda-sticky nil))
         (save-window-excursion
           (org-agenda nil "ec")
           (goto-char (point-min))
-          (ert-info ((car cas))
+          (ert-info ((format "%S" (car cas)))
             (should (eq (cdr cas) (and (re-search-forward "NEXT \\[#A\\]" nil t) t)))))))))

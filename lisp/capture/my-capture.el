@@ -285,6 +285,8 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
          (setq niveau (1+ niveau)))
        (when modifie (save-buffer))))))
 
+(require 'gtd-modele)
+
 ;; Fichiers perso : créés à la première capture. Chaque fichier GTD porte sa
 ;; propre ligne #+TODO: ; sans elle, NEXT ou TOREVIEW ne seraient pas reconnus.
 (defconst my/capture-fichiers-perso
@@ -302,16 +304,33 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
           (push (concat (match-string 0) "\n") lignes))
         (apply #'concat (nreverse lignes))))))
 
+(defun my/capture--lignes-todo-completes-p (lignes)
+  "Non nil si LIGNES (#+TODO:) déclarent tous les TodoKeyword de référence."
+  (let (mots)
+    (dolist (ligne (split-string lignes "\n" t))
+      (dolist (mot (split-string (replace-regexp-in-string "\\`[^:]*:" "" ligne)))
+        (push (replace-regexp-in-string "(.*\\'" "" mot) mots))) ; NEXT(n) → NEXT
+    (cl-subsetp (remove "|" gtd-modele-todo-keywords) mots :test #'equal)))
+
+(defun my/capture--entete-todo (source)
+  "Lignes #+TODO: d'un nouveau fichier perso.
+Celles du fichier SOURCE si elles sont complètes, sinon la séquence de
+référence `gtd-modele-todo-keywords'."
+  (let ((lignes (my/capture--lignes-todo source)))
+    (if (my/capture--lignes-todo-completes-p lignes) lignes
+      (format "#+TODO: %s\n" (string-join gtd-modele-todo-keywords " ")))))
+
 (defun my/capture-assurer-fichier-perso (variable)
   "Crée le fichier perso désigné par VARIABLE s'il n'existe pas.
-En-tête : #+FILETAGS: :@P: et les lignes #+TODO: du fichier source.
+En-tête : #+FILETAGS: :@P: et une ligne #+TODO: toujours complète (voir
+`my/capture--entete-todo').
 Un fichier existant n'est jamais modifié."
   (when-let* ((source (cdr (assq variable my/capture-fichiers-perso)))
               (fichier (symbol-value variable)))
     (unless (or (file-exists-p fichier) (find-buffer-visiting fichier))
       (make-directory (file-name-directory fichier) t)
       (let ((entete (concat "#+FILETAGS: :@P:\n"
-                            (my/capture--lignes-todo (symbol-value source))))
+                            (my/capture--entete-todo (symbol-value source))))
             (coding-system-for-write 'utf-8-unix))
         (with-temp-file fichier (insert entete)))
       ;; org-agenda-files est calculé au démarrage : ajouter le nouveau fichier.
