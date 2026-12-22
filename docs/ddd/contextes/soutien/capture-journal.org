@@ -21,7 +21,7 @@ Module : =my-capture.el=.
 | =p=             | Point                    | Journal, semaine              | =TOREVIEW= + questionnaire de préparation de réunion |
 | =f=             | Point FUTUR              | Journal, semaine              | demande la date ; *non* pointé                       |
 | =D=             | DailyReview              | Journal, semaine              | check-list GTD quotidienne                           |
-| =w=             | WeeklyReview             | Journal, semaine              | check-list GTD hebdomadaire                          |
+| =w=             | WeeklyReview             | Journal, semaine              | check-list GTD hebdomadaire, dont l'AuditFormel (INV-CAP-4) |
 | =Pt=            | Todo perso               | =PersoAClasser.txt= > Inbox   | comme =t=                                            |
 | =Pn=            | NEXT perso               | =PersoAClasser.txt= > Inbox   | comme =n=                                            |
 | =Pj=            | Journal perso            | =PersoJournal.txt=, datetree *quotidien* | comme =j=, pointé                         |
@@ -31,6 +31,8 @@ Module : =my-capture.el=.
 
 *Fichiers perso* (groupe =P=) : =Tmp/PersoAClasser.txt= et =Tmp/PersoJournal.txt= sont créés à la première capture (~my/capture-assurer-fichier-perso~).
 - Invariant INV-CAP-3 :: un fichier perso créé porte =#+FILETAGS: :@P:= (tout son contenu hérite du contexte Personnel) et une ligne =#+TODO:= toujours complète : celle de =AClasser.txt= ou de =journal.txt= si elle déclare tous les =TodoKeyword=, sinon la séquence de référence (~gtd-modele-todo-keywords~). Un fichier existant n'est jamais modifié.
+
+- Invariant INV-CAP-4 :: la WeeklyReview (=w= et =Pw=) contient une action =NEXT= « Lancer l’audit », en tête de « Clôture de la weekly » ; la DailyReview n'en contient pas.
 
 *Interaction avec l'Audit* : les modèles =TOREVIEW= produisent =* TOREVIEW [horodatage]texte=, ce qui satisfait =RULE-TOREVIEW-Format= et, la semaine de la capture, =RULE-TOREVIEW-DateReview=.
 

@@ -28,7 +28,7 @@
 | p      | Point              | journal       | Journal | * TOREVIEW   | semaine | oui      | réunion : compte rendu à relire                          |
 | f      | Point FUTUR        | journal       | Journal | * TOREVIEW   | semaine | non      | réunion à venir : rien à pointer maintenant              |
 | D      | DailyReview        | journal       | Journal | * %U         | semaine | oui      | revue quotidienne                                        |
-| w      | WeeklyReview       | journal       | Journal | * %U         | semaine | oui      | revue hebdomadaire                                       |
+| w      | WeeklyReview       | journal       | Journal | * %U         | semaine | oui      | revue hebdomadaire, avec rappel de l'audit              |
 | Pt     | Todo perso         | inbox-perso   | Inbox   | * TODO       | —       | non      | comme t, espace personnel                                |
 | Pn     | NEXT perso         | inbox-perso   | Inbox   | * NEXT       | —       | non      | comme n, espace personnel                                |
 | Pj     | Journal perso      | journal-perso | —       | * %U         | jour    | oui      | comme j, espace personnel                                |
