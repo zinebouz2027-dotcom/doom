@@ -121,27 +121,6 @@ FICHIER est la variable du fichier de destination (défaut : `org-default-point-
 *** NEXT [#A] Me répéter la liste des réponse génériques
 *** NEXT [#A] Respirer dans le dos
 *** NEXT [#A] Vérifier que je fais ma méditation sur les genoux pour pouvoir plier mes jambes 
-Je réfléchi, laisse moi quelques instants
-Si je comprends bien, tu me demandes
-Que veux tu dire par
-Tu veux dire que ?
-Ce que tu veux savoir, c’est ?
-Tu peux reformuler ? Juste pour être sûr(e) de bien répondre.
-Je veux être sûr(e) de bien te suivre.
-Attends, je veux être sûr(e) de bien m’exprimer
-C’est une question intéressante, je veux y répondre avec justesse
-C’est un sujet délicat, je vais essayer d’être clair(e).
-Reformuler la question, si je comprends bien/pour faire<la qestion>il faut/
-Je vais prendre un peu de recul avant de te répondre.
-Alors attends
-Laisse-moi deux secondes
-Comment dire ça simplement
-Bon, déjà
-C’est pas évident, mais
-Je vais essayer d’être clair(e)
-C’est une bonne remarque
-Tu soulèves un point important
-Je ne l’avais pas vu comme ça
 *** NEXT [#A] Souffler dans une paille et bouteille pendant 5s
 *** NEXT Ignorer les projets (ne regarder que les actions)
 ** Choix du focus du jour
@@ -188,6 +167,7 @@ Je ne l’avais pas vu comme ça
 *** NEXT Engagements transverses / inter-équipes
 ** Revue de l’horizon proche
 *** NEXT Priorités de la semaine à venir
+*** NEXT Revoir les [[id:d111b964-7966-40dc-bdce-6e97a1c85c1e][Horizons]]
 *** NEXT Jalons importants ou livrables attendus
 *** NEXT Risques ou tensions à anticiper
 *** NEXT Capacité réelle vs charge prévue
