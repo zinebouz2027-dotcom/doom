@@ -9,6 +9,8 @@ Module : =my-autocommit.el=.
   - INV-GIT-2 : le dépôt est le =.git= le plus proche ; =git add -A= sur *tout* le dépôt ;
   - INV-GIT-3 : pas de commit si l'arbre est propre ;
   - INV-GIT-4 : message court = titre (=auto: fichiers (+ajouts -retraits)=) + détail selon ~my/autocommit-style~ ; le diff complet n'est pas recopié, il reste dans git (=git show=).
+- Échec visible (2026-12-27) ::
+  - INV-GIT-13 : si =add=, =status= ou =commit= échoue, un avertissement (tampon =*Warnings*=) donne le dépôt, l'étape et le message de git, même hors mode debug ; un seul par dépôt, jusqu'au prochain cycle réussi. La sauvegarde n'est jamais bloquée et la suivante réessaie.
 - Traces :: ~my/autocommit-debug~ ou =--debug-init= → =~/.cache/my-autocommit.log=.
 - Asynchrone (2026-12-06) ::
   - INV-GIT-5 : la sauvegarde rend la main immédiatement ; =add=, =status=, =diff= et =commit= tournent en arrière-plan, enchaînés par des sentinelles de processus ;

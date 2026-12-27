@@ -13,8 +13,23 @@
   "Fichier CSV Tag;Mail;Type;"
   :type 'file)
 
+;; Formules de politesse : la ligne ENTIÈRE doit être la formule (INV-INB-9).
+;; « Merci de renvoyer le devis » ou « Bonjour, la réunion est déplacée » restent.
+(defconst fab-inbox--bonjour-re
+  (concat "^[[:space:]]*Bonjour"
+          "\\(?:[[:space:]]+\\(?:à\\|et\\|tous\\|toutes\\|tout le monde\\|l['’]équipe"
+          "\\|M\\.\\|[[:upper:]][^[:space:],;:.!?]*\\)\\)\\{0,5\\}"
+          "[[:space:]]*[,.!]*[[:space:]]*$")
+  "Ligne réduite à « Bonjour », suivi au plus d'un destinataire.")
+(defconst fab-inbox--merci-re
+  (concat "^[[:space:]]*Merci"
+          "\\(?:[[:space:]]+\\(?:beaucoup\\|bien\\|d['’]avance\\|par avance\\|à tous\\|à toutes"
+          "\\|à vous\\|à toi\\|et\\|bonne journée\\|[[:upper:]][^[:space:],;:.!?]*\\)\\)\\{0,4\\}"
+          "[[:space:]]*[,.!]*[[:space:]]*$")
+  "Ligne réduite à un remerciement, sans demande ni autre information.")
+
 (defcustom fab-inbox-delete-patterns
-  '("C1 - General" "Bonjour" "Merci" "Fabien Prestavoine"
+  '("C1 - General" "Fabien Prestavoine"
     "Directeur Opérationnel R&D Applications Logicielles"
     "125 Avenue Louis Roche" "Fabien\\.prestavoine@stago\\.com"
     "www\\.stago\\.fr" "^Avant d'imprimer" "^Always think "
@@ -121,6 +136,9 @@
 (defun fab-inbox--delete-reason (line in-body)
   (cond ((string-match-p "\\`#\\+" line) "en-tête #+ dupliqué")
         ((member (string-trim-right line) fab-inbox-delete-exact-lines) "ligne exacte")
+        ((or (string-match-p fab-inbox--bonjour-re line)
+             (string-match-p fab-inbox--merci-re line))
+         "formule de politesse")
         ((cl-find-if (lambda (re) (string-match-p re line)) fab-inbox-delete-patterns)
          (format "motif « %s »"
                  (cl-find-if (lambda (re) (string-match-p re line)) fab-inbox-delete-patterns)))

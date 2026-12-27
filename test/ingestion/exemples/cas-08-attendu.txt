@@ -1,0 +1,11 @@
+** NEXT Devis
+*** Body
+Bonjour, la réunion est déplacée au 12.
+Merci de renvoyer le devis avant vendredi.
+Peux-tu relire le plan ? Merci
+* Output
+** OK — {{...}}
+** Changements (3)
+- Titre : « ** TODO Devis » → « ** NEXT Devis »
+- Ligne effacée (formule de politesse) : Bonjour à tous,
+- Ligne effacée (formule de politesse) : Merci d'avance.

@@ -60,6 +60,22 @@ Pourquoi  : on garde le contenu utile et on retire le bruit des mails."
   (should-not (fab-inbox--delete-reason "" nil))
   (should-not (fab-inbox--delete-reason "Texte utile" t)))
 
+(ert-deftest inbox-mail/formules-de-politesse ()
+  "Objectif : distinguer une formule de politesse d'une phrase utile.
+Attendu   : une ligne réduite à la formule est effacée ; toute autre ligne est conservée.
+Pourquoi  : « Merci de renvoyer le devis » est une demande, pas du bruit (INV-INB-9)."
+  (let ((case-fold-search nil))
+    (dolist (l '("Bonjour" "Bonjour," "Bonjour Paul," "Bonjour Jean-Paul Martin !"
+                 "Bonjour M. Martin," "Bonjour à toutes et à tous," "Bonjour tout le monde,"
+                 "Merci" "Merci !" "Merci beaucoup." "Merci d'avance," "Merci d’avance"
+                 "Merci par avance." "Merci Paul." "Merci et bonne journée"))
+      (ert-info (l) (should (fab-inbox--delete-reason l t))))
+    (dolist (l '("Bonjour, la réunion est déplacée au 12." "Bonjour Paul, peux-tu relire ?"
+                 "Bonjour le devis est signé" "Merci de renvoyer le devis avant vendredi."
+                 "Merci Paul de valider le plan" "Merci pour ton retour sur le budget"
+                 "Peux-tu relire le plan ? Merci"))
+      (ert-info (l) (should-not (fab-inbox--delete-reason l t))))))
+
 (ert-deftest inbox-mail/nettoyage-lignes ()
   "Objectif : nettoyage du Body.
 Attendu   : « Bonjour Paul, », la ligne vide et « Cordialement » disparaissent ; la ligne avant le premier titre et la section Output ne sont pas touchées.
