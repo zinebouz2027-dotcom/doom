@@ -153,6 +153,43 @@ Pourquoi  : un échec de git ne doit pas bloquer les commits suivants."
     (should (my/autocommit-attendre 20))
     (should-not (my/autocommit-en-cours-p dir))))
 
+(ert-deftest my-autocommit/echec-signale-une-fois ()
+  "Objectif : commit impossible (.git/index.lock resté en place), hors mode debug.
+Attendu   : un seul avertissement pour deux échecs ; après un commit réussi, un nouvel échec est de nouveau signalé.
+Pourquoi  : un échec ne doit pas passer inaperçu, sans déranger à chaque sauvegarde (INV-GIT-13)."
+  (let* ((repo (test-git-repo)) (verrou (expand-file-name ".git/index.lock" repo))
+         (my/autocommit-debug nil) avertissements)
+    (cl-letf (((symbol-function 'display-warning)
+               (lambda (_type message &rest _) (push message avertissements))))
+      (with-temp-file verrou)
+      (test-git-ecrire repo "a.txt" "un\n")
+      (test-git-ecrire repo "a.txt" "deux\n")
+      (should (= 0 (test-git-count repo)))
+      (should (= 1 (length avertissements)))
+      (should (string-match-p (regexp-quote repo) (car avertissements)))
+      (should (string-match-p "index\\.lock" (car avertissements)))
+      ;; verrou retiré : la sauvegarde suivante commite, sans avertissement
+      (delete-file verrou)
+      (test-git-ecrire repo "a.txt" "trois\n")
+      (should (= 1 (test-git-count repo)))
+      (should (= 1 (length avertissements)))
+      ;; nouvel échec : signalé de nouveau
+      (with-temp-file verrou)
+      (test-git-ecrire repo "a.txt" "quatre\n")
+      (should (= 2 (length avertissements))))))
+
+(ert-deftest my-autocommit/reussite-silencieuse ()
+  "Objectif : commit réussi, puis sauvegarde sans changement.
+Attendu   : aucun avertissement.
+Pourquoi  : en fonctionnement normal, le commit automatique ne dérange pas."
+  (let ((repo (test-git-repo)) avertissements)
+    (cl-letf (((symbol-function 'display-warning)
+               (lambda (_type message &rest _) (push message avertissements))))
+      (test-git-ecrire repo "a.txt" "un\n")
+      (test-git-ecrire repo)
+      (should (= 1 (test-git-count repo)))
+      (should-not avertissements))))
+
 (ert-deftest my-autocommit/sortie-d-emacs ()
   "Objectif : fermeture d'Emacs pendant un commit.
 Attendu   : le hook de sortie est installé et attend la fin du commit (1 commit créé).

@@ -1,0 +1,12 @@
+# OBJECTIF : Une phrase utile qui commence par « Bonjour » ou « Merci » est conservée.
+# ATTENDU  : « Bonjour à tous, » et « Merci d'avance. » effacés ; les phrases qui disent
+#            autre chose sont conservées entières.
+# POURQUOI : seule une ligne réduite à la formule de politesse est du bruit. Correction du
+#            2026-12-27 : toute ligne contenant « Merci » ou « Bonjour » était effacée.
+** TODO Devis
+*** Body
+Bonjour à tous,
+Bonjour, la réunion est déplacée au 12.
+Merci de renvoyer le devis avant vendredi.
+Peux-tu relire le plan ? Merci
+Merci d'avance.

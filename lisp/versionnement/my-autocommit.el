@@ -18,7 +18,9 @@
 ;; #'my/autocommit-after-save).
 ;;
 ;; Traces : uniquement en mode debug, c'est-à-dire avec `emacs --debug-init'
-;; ou si `my/autocommit-debug' vaut t. En mode normal, le hook est silencieux.
+;; ou si `my/autocommit-debug' vaut t. En mode normal, le hook est silencieux,
+;; sauf si git échoue : un avertissement s'affiche (tampon *Warnings*), une seule
+;; fois par dépôt jusqu'au prochain cycle réussi.
 
 ;;; Code:
 
@@ -58,6 +60,29 @@ Les traces sont aussi activées par `emacs --debug-init'.")
       (make-directory (file-name-directory my/autocommit-log-file) t)
       (write-region ligne nil my/autocommit-log-file 'append 'silent)
       (message "%s" (string-trim-right ligne)))))
+
+;;;; Échecs visibles
+
+(defvar my/autocommit--en-echec (make-hash-table :test #'equal)
+  "Dépôts dont l'échec est déjà signalé ; retirés au premier cycle réussi.")
+
+(defun my/autocommit--echec (root etape sortie)
+  "Signale que git ETAPE a échoué dans ROOT, avec le message SORTIE de git.
+Un seul avertissement par dépôt, jusqu'au prochain cycle réussi."
+  (my/autocommit--trace "git %s a échoué : %s" etape (string-trim sortie))
+  (unless (gethash root my/autocommit--en-echec)
+    (puthash root t my/autocommit--en-echec)
+    (display-warning
+     'my-autocommit
+     (format (concat "Commit automatique en échec dans %s (git %s) :\n%s\n"
+                     "Le fichier est enregistré, mais pas commité. "
+                     "La prochaine sauvegarde réessaiera.")
+             root etape (string-trim sortie))
+     :warning)))
+
+(defun my/autocommit--reussite (root)
+  "Cycle réussi pour ROOT : un nouvel échec sera de nouveau signalé."
+  (remhash root my/autocommit--en-echec))
 
 ;;;; Racine du dépôt
 
@@ -184,8 +209,9 @@ Une paire donne « -avant => +après » ; les lignes en surplus restent seules."
                           (- nb my/autocommit-max-fichiers)))))
       (buffer-string))))
 
-(defun my/autocommit--commit (root statut diff)
-  "Écrit le message court (d'après DIFF) et lance git commit dans ROOT."
+(defun my/autocommit--commit (root statut diff ajout-ok)
+  "Écrit le message court (d'après DIFF) et lance git commit dans ROOT.
+STATUT est la sortie de git status ; AJOUT-OK est nil si git add a échoué."
   (let ((nb (length (split-string statut "\n" t)))
         (fichier-message (make-temp-file "autocommit-msg-")))
     (let ((coding-system-for-write 'utf-8-unix))
@@ -196,8 +222,9 @@ Une paire donne « -avant => +après » ; les lignes en surplus restent seules."
      (lambda (code sortie)
        (ignore-errors (delete-file fichier-message))
        (if (zerop code)
-           (my/autocommit--trace "commit créé : %d fichier(s)" nb)
-         (my/autocommit--trace "commit échoué : %s" (string-trim sortie)))
+           (progn (my/autocommit--trace "commit créé : %d fichier(s)" nb)
+                  (when ajout-ok (my/autocommit--reussite root)))
+         (my/autocommit--echec root "commit" sortie))
        (my/autocommit--fin root)))))
 
 (defun my/autocommit--cycle (root)
@@ -206,19 +233,26 @@ Une paire donne « -avant => +après » ; les lignes en surplus restent seules."
   (my/autocommit--git-async
    root '("add" "-A")
    (lambda (code sortie)
-     (unless (zerop code)
-       (my/autocommit--trace "git add a échoué : %s" (string-trim sortie)))
-     (my/autocommit--git-async
-      root '("status" "--porcelain")
-      (lambda (_code sortie)
-        (let ((statut (string-trim-right sortie)))
-          (if (string-empty-p statut)
-              (progn (my/autocommit--trace "aucun changement à commiter")
-                     (my/autocommit--fin root))
-            (my/autocommit--git-async
-             root '("-c" "core.quotePath=false" "diff" "--cached" "-U0"
-                     "--no-color" "--no-ext-diff" "--src-prefix=a/" "--dst-prefix=b/")
-             (lambda (_code diff) (my/autocommit--commit root statut diff))))))))))
+     (let ((ajout-ok (zerop code)))
+       (unless ajout-ok (my/autocommit--echec root "add" sortie))
+       (my/autocommit--git-async
+        root '("status" "--porcelain")
+        (lambda (code sortie)
+          (let ((statut (string-trim-right sortie)))
+            (cond
+             ((not (zerop code))
+              (my/autocommit--echec root "status" sortie)
+              (my/autocommit--fin root))
+             ((string-empty-p statut)
+              (my/autocommit--trace "aucun changement à commiter")
+              (when ajout-ok (my/autocommit--reussite root))
+              (my/autocommit--fin root))
+             (t
+              (my/autocommit--git-async
+               root '("-c" "core.quotePath=false" "diff" "--cached" "-U0"
+                      "--no-color" "--no-ext-diff" "--src-prefix=a/" "--dst-prefix=b/")
+               (lambda (_code diff)
+                 (my/autocommit--commit root statut diff ajout-ok))))))))))))
 
 (defun my/autocommit-lancer (root)
   "Demande un commit asynchrone de ROOT (regroupé si un cycle tourne déjà)."
@@ -228,7 +262,7 @@ Une paire donne « -avant => +après » ; les lignes en surplus restent seules."
     (condition-case err
         (my/autocommit--cycle root)
       (error (remhash root my/autocommit--etat)
-             (my/autocommit--trace "lancement impossible : %s" (error-message-string err))))))
+             (my/autocommit--echec root "(lancement)" (error-message-string err))))))
 
 (defun my/autocommit-en-cours-p (&optional root)
   "Non nil si un commit tourne (pour ROOT, ou pour n'importe quel dépôt)."
