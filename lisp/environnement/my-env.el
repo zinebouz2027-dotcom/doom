@@ -48,6 +48,7 @@ Les colonnes sont, dans l'ordre :
    gtd-directory        (concat user-directory gtd)
    org-directory        (concat gtd-directory "RoamNotes/")
    org-perso-directory  (concat user-directory "Perso/")
+   org-travail-directory  (concat user-directory "Travail/")
    org-data-directory   (concat org-directory (if sous-dossiers "Data/" ""))
    org-roam-db-location base-roam
    org-id-locations-file fichier-orgids))
