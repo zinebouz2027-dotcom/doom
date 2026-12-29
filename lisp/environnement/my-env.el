@@ -48,7 +48,7 @@ Les colonnes sont, dans l'ordre :
    gtd-directory        (concat user-directory gtd)
    org-directory        (concat gtd-directory "RoamNotes/")
    org-tmp-directory    (concat org-directory (if sous-dossiers "Tmp/" ""))
-   org-perso-directory  (concat org-directory (if sous-dossiers "Perso/" ""))
+   org-perso-directory  (concat user-directory "Perso/"))
    org-data-directory   (concat org-directory (if sous-dossiers "Data/" ""))
    org-roam-db-location base-roam
    org-id-locations-file fichier-orgids))
@@ -58,7 +58,7 @@ Les colonnes sont, dans l'ordre :
   (add-to-list 'org-link-abbrev-alist `("img" . ,(expand-file-name "db/img/%s" gtd-directory)))
   (add-to-list 'org-link-abbrev-alist `("DbTravail" . ,(expand-file-name "db/DbTravail/%s" gtd-directory)))
   (add-to-list 'org-link-abbrev-alist `("DbPerso" . ,(expand-file-name "db/DbPerso/%s" gtd-directory)))
-  (add-to-list 'org-link-abbrev-alist `("PersoInfoWeb" . ,(expand-file-name "db/DbPerso/%s" gtd-directory)))
+  (add-to-list 'org-link-abbrev-alist `("PersoInfoWeb" . ,(expand-file-name "db/DbPerso/%s" user-directory)))
   )
 
 (mylog "user-directory:%s" user-directory)
