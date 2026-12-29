@@ -57,7 +57,7 @@ Les colonnes sont, dans l'ordre :
   (add-to-list 'org-link-abbrev-alist `("img" . ,(expand-file-name "db/img/%s" gtd-directory)))
   (add-to-list 'org-link-abbrev-alist `("DbTravail" . ,(expand-file-name "db/DbTravail/%s" travail-directory)))
   (add-to-list 'org-link-abbrev-alist `("DbPerso" . ,(expand-file-name "db/DbPerso/%s" perso-directory)))
-  (add-to-list 'org-link-abbrev-alist `("PersoInfoWeb" . ,(expand-file-name "db/DbPerso/%s" user-directory)))
+  (add-to-list 'org-link-abbrev-alist `("PersoInfoWeb" . ,(expand-file-name "db/DbPerso/%s" perso-directory)))
   )
 
 (mylog "user-directory:%s" user-directory)
