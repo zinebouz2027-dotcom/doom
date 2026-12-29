@@ -44,13 +44,13 @@ Les colonnes sont, dans l'ordre :
        (base-roam     (nth 3 profil))
        (fichier-orgids (nth 4 profil)))
 
-(setq
+  (setq
    user-directory       racine
    gtd-directory        (concat user-directory gtd)
    org-directory        (concat gtd-directory "RoamNotes/")
    perso-directory  (concat user-directory "Perso/")
    travail-directory  (concat user-directory "Travail/")
-  org-tmp-directory    (concat org-directory (if sous-dossiers "Tmp/" ""))
+   org-tmp-directory    (concat org-directory (if sous-dossiers "Tmp/" ""))
    org-perso-directory  (concat org-directory (if sous-dossiers "Perso/" ""))
    org-data-directory   (concat org-directory (if sous-dossiers "Data/" ""))
    org-roam-db-location base-roam
