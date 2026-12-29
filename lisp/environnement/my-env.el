@@ -48,9 +48,9 @@ Les colonnes sont, dans l'ordre :
    gtd-directory        (concat user-directory gtd)
    org-directory        (concat gtd-directory "RoamNotes/")
    org-perso-directory  (concat user-directory "Perso/")
-  org-data-directory   (concat org-directory (if sous-dossiers "Data/" ""))
-  org-roam-db-location base-roam
-  org-id-locations-file fichier-orgids))
+   org-data-directory   (concat org-directory (if sous-dossiers "Data/" ""))
+   org-roam-db-location base-roam
+   org-id-locations-file fichier-orgids))
 
 (after! org
   (add-to-list 'org-link-abbrev-alist `("db" . ,(expand-file-name "db/%s" gtd-directory)))
